@@ -19,6 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--paper:light-dark(#fbfaf7,#1b1a18);--ink:light-dark(#141210,#f3efe8);--mute:light-dark(#625d55,#aaa298);--rule:light-dark(#e6e1d8,#33302b);--or:#f26b1d;--or-ink:light-dark(#b4470a,#ff9b5c);--sea:light-dark(#0b7a83,#4cc3cc);--cover-ink:#1a0d04}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 h1,h2,h3,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
@@ -121,13 +122,26 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adside{margin-top:10px}
 .adside .ad{grid-template-columns:minmax(0,1fr);min-height:180px;align-content:end}
 .advertise{background:var(--paper);border-top:1px solid var(--rule)}
-.advertise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.advertise .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .advertise h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
-.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
-.slots div{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:14px}
-.slots b{display:block;font-family:"Readex Pro",sans-serif;font-size:17px}
-.slots span{color:var(--mute);font-size:14px}
+.adplan{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px;align-items:start}
+.mock{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:10px;display:grid;gap:6px;font-size:13px}
+.m-cover{background:var(--or);color:var(--cover-ink);border-radius:8px;padding:14px 8px;text-align:center;font-weight:700}
+.m-body{display:grid;grid-template-columns:34% minmax(0,1fr);gap:6px}
+.m-side,.m-list{display:grid;gap:5px;align-content:start}
+.m-tab{height:12px;border-radius:4px;background:var(--rule)}
+.m-row{height:14px;border-radius:4px;background:light-dark(#ece7de,#2a2723)}
+.m-slot{border-radius:8px;padding:8px 6px;color:#fff;font-weight:700;display:flex;gap:6px;align-items:center;line-height:1.25}
+.m-slot b,.slots i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#141210;font:700 13px "Readex Pro",sans-serif;flex:none;font-style:normal}
+.s1{background:#7048e8;padding:12px 8px}.s2{background:#1864ab;min-height:70px}.s3{background:#e8590c}.s4{background:#343a40}
+.slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.slots li{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+.slots b{font-family:"Readex Pro",sans-serif;font-size:17px;display:flex;gap:8px;align-items:center}
+.slots span{color:var(--mute);font-size:14px;grid-column:1}
+.slots em{font-style:normal;font:700 17px "Readex Pro",sans-serif;color:var(--sea);white-space:nowrap;grid-column:2;grid-row:1/3;align-self:center}
+.n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
 @media(max-width:900px){.adside{display:none}}
+@media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.ad{grid-template-columns:minmax(0,1fr)}.ad .go{justify-self:start}}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
@@ -194,15 +208,25 @@ dialog{max-height:calc(100svh - 32px)}
   <div class="wrap">
     <div>
       <h2>احجز إعلانك في الدليل</h2>
-      <div class="price" style="margin:6px 0 10px"><span class="big" style="color:var(--sea)">20 ₪</span><span class="per">فقط<br>في الأسبوع</span></div>
-      <p style="margin:0 0 14px">إعلانك أمام الباحثين عن نشاطك في منطقتهم. اختر مكان الإعلان من الأماكن الأربعة.</p>
+      <div class="price" style="margin:6px 0 10px;flex-wrap:nowrap"><span class="per">يبدأ من</span><span class="big" style="color:var(--sea);white-space:nowrap">20 ₪</span><span class="per">في<br>الأسبوع</span></div>
+      <p style="margin:0 0 14px">إعلانك أمام الباحثين عن نشاطك في منطقتهم. السعر حسب مكان الإعلان: كلما كان أبرز كان أعلى.</p>
       <a class="btn sea" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%202027">احجز إعلانك عبر واتساب</a>
     </div>
-    <div class="slots">
-      <div><b>البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف، يراه كل زائر</span></div>
-      <div><b>إعلان داخل القسم</b><span>بين أنشطة قسم تختاره، مثل المطاعم أو الجوالات</span></div>
-      <div><b>إعلان جانبي</b><span>بجانب أقسام الدليل على شاشة الكمبيوتر</span></div>
-      <div><b>إعلان حسب المحافظة</b><span>يظهر فقط لمن يتصفح محافظة معيّنة</span></div>
+    <div class="adplan">
+      <div class="mock" aria-hidden="true">
+        <div class="m-cover">الغلاف والبحث</div>
+        <div class="m-slot s1"><b>1</b> البانر الرئيسي</div>
+        <div class="m-body">
+          <div class="m-side"><span class="m-tab"></span><span class="m-tab"></span><span class="m-tab"></span><div class="m-slot s2"><b>2</b> جانبي</div></div>
+          <div class="m-list"><span class="m-row"></span><span class="m-row"></span><span class="m-row"></span><span class="m-row"></span><div class="m-slot s3"><b>3</b> بعد كل 8 أنشطة</div><span class="m-row"></span><span class="m-row"></span><div class="m-slot s4"><b>4</b> لمحافظة واحدة</div></div>
+        </div>
+      </div>
+      <ol class="slots">
+        <li><b><i class="n1">1</i> البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف مباشرة، أول ما يراه كل زائر في كل المحافظات.</span><em>60 ₪ / أسبوع</em></li>
+        <li><b><i class="n2">2</i> الإعلان الجانبي</b><span>ثابت بجانب أقسام الدليل على شاشة الكمبيوتر، يبقى ظاهراً أثناء التصفح.</span><em>40 ₪ / أسبوع</em></li>
+        <li><b><i class="n3">3</i> إعلان داخل القسم</b><span>بين أنشطة القسم الذي تختاره (مثل المطاعم)، بعد كل 8 أنشطة.</span><em>20 ₪ / أسبوع</em></li>
+        <li><b><i class="n4">4</i> إعلان المحافظة</b><span>يظهر داخل القائمة فقط لمن يتصفح محافظتك، مثل خانيونس.</span><em>30 ₪ / أسبوع</em></li>
+      </ol>
     </div>
   </div>
 </section>
@@ -328,7 +352,7 @@ function render(){
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
   if(state.view==="map"){$("maplist").innerHTML=rows.length?rows.map(entry).join(""):`<div class="empty">لا توجد نتائج.</div>`;drawMap()}
   const la=listAds();
-  $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0&&la[(i+1)/8-1]?adHtml(la[(i+1)/8-1]):"")).join("")+(rest.length<8&&la[0]?adHtml(la[0]):""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0&&la[(i+1)/8-1]?adHtml(la[(i+1)/8-1]):"")).join(""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
   $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
   renderGovs();
 }
