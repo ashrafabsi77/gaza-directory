@@ -68,6 +68,17 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adminbar button{border:0;background:#2a1d00;color:#fff;border-radius:8px;padding:4px 10px;cursor:pointer;font:inherit}
 #login form{padding:22px;display:grid;gap:12px}
 #login input{border:1px solid var(--rule);border-radius:10px;padding:10px 12px;font-size:16px;background:var(--bg);color:var(--ink)}
+.adform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.adform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.adform .wide{grid-column:1/-1}
+.adform input,.adform select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px}
+.adrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
+.adrow .sw{width:14px;height:40px;border-radius:6px}
+.adrow small{color:var(--mute);display:block}
+.adrow .acts{display:flex;flex-wrap:wrap;gap:6px}
+.adrow .acts button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 10px;cursor:pointer;font:inherit;font-size:13px;min-height:36px}
+.st-on{color:#2b8a3e}.st-off{color:#c92a2a}
+@media(max-width:600px){.adform{grid-template-columns:minmax(0,1fr)}.adrow{grid-template-columns:auto minmax(0,1fr)}.adrow .acts{grid-column:1/-1}}
 .linky{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
 .leaflet-container{font:inherit;border-radius:18px}
 .glbl{font:700 14px "Readex Pro",sans-serif;color:#141210;text-align:center;text-shadow:0 0 3px #fff,0 0 6px #fff;white-space:nowrap}
@@ -228,7 +239,7 @@ dialog{max-height:calc(100svh - 32px)}
         </div>
       </div>
       <ol class="slots">
-        <li><b><i class="n1">1</i> البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف، أول ما يراه كل زائر. يتبدّل كل 3 ثوانٍ: مع 20 معلناً يظهر إعلانك مرة كل دقيقة.</span><em>100 ₪ / أسبوع</em></li>
+        <li><b><i class="n1">1</i> البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف، أول ما يراه كل زائر. يتبدّل كل 3 ثوانٍ.</span><em>100 ₪ / أسبوع</em></li>
         <li><b><i class="n2">2</i> الإعلان الجانبي</b><span>بجانب أقسام الدليل على شاشة الكمبيوتر، ظاهر طوال التصفح. يتبدّل كل 4 ثوانٍ.</span><em>40 ₪ / أسبوع</em></li>
         <li><b><i class="n3">3</i> إعلان داخل القسم</b><span>بين أنشطة القسم الذي تختاره (مثل المطاعم)، بعد كل 8 أنشطة. يتبدّل كل 5 ثوانٍ.</span><em>20 ₪ / أسبوع</em></li>
         <li><b><i class="n4">4</i> إعلان المحافظة</b><span>داخل القائمة لمن يتصفح محافظتك فقط، مثل خانيونس، ويُعرض قبل إعلانات الأقسام. يتبدّل كل 5 ثوانٍ.</span><em>30 ₪ / أسبوع</em></li>
@@ -265,7 +276,24 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="card" aria-labelledby="cardName"></dialog>
 <dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الإدارة</h3><p style="margin:0;color:var(--mute);font-size:14px">بكود حساب المدير وكلمة السر في أفراح غزة.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="logout">خروج</button></div>
+<dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<form id="adForm" class="adform">
+ <label>المكان<select id="f_slot"><option value="top">البانر الرئيسي</option><option value="side">الإعلان الجانبي</option><option value="cat">إعلان داخل القسم</option><option value="gov">إعلان المحافظة</option></select></label>
+ <label id="w_cat" hidden>القسم<select id="f_cat"></select></label>
+ <label id="w_gov" hidden>المحافظة<select id="f_gov"></select></label>
+ <label class="wide">اسم المعلن أو العنوان<input id="f_title" required maxlength="60" placeholder="مثلاً: مطعم الميناء"></label>
+ <label class="wide">سطر العرض<input id="f_sub" maxlength="90" placeholder="مثلاً: وجبة العائلة بـ 45 ₪ وتوصيل مجاني"></label>
+ <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
+ <label>أو رابط صفحته<input id="f_link" dir="ltr" type="url" placeholder="https://facebook.com/..."></label>
+ <label>صورة الإعلان<input id="f_img" type="file" accept="image/*"></label>
+ <label>لون الإعلان<input id="f_color" type="color" value="#7048e8"></label>
+ <label>من تاريخ<input id="f_from" type="date" required></label>
+ <label>حتى تاريخ<input id="f_to" type="date" required></label>
+ <button class="btn sea wide" type="submit" id="f_save">إضافة الإعلان</button>
+</form>
+<div id="adsList"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -327,7 +355,17 @@ function buildAds(){
        ...DATA.filter((b,i)=>i%5===1||i%5===3).map(b=>mk(b,"cat",{cat:b.cat})),
        ...GOVS.flatMap(g=>DATA.filter(b=>b.gov===g.id).slice(0,3).map(b=>mk(b,"gov",{gov:g.id,s:"في "+g.n+" · "+OFFER[b.cat]})))];
 }
-const adHtml=a=>{const b=DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg"><img alt="" src="${photoUrl(b,240)}" data-fb="${b.id}"></span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
+const adHtml=a=>{
+  if(a.real){const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
+    return `<a class="ad" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.img?`<span class="adimg"><img alt="" src="${esc(a.img)}"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
+  const b=DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg"><img alt="" src="${photoUrl(b,240)}" data-fb="${b.id}"></span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
+let DBADS=[];
+const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,phone:r.phone,link:r.link,real:true});
+function mergeDbAds(){const live=DBADS.filter(r=>r.active&&r.starts_on<=today()&&r.ends_on>=today()).map(fromDb);
+  const slots=new Set(live.map(a=>a.slot));buildAds();ADS=[...ADS.filter(a=>!slots.has(a.slot)),...live];
+  {const t=targetAd(),a=t&&live.find(x=>x.id===t);if(a?.cat)state.cat=a.cat;if(a?.gov)state.gov=a.gov}
+  for(const r of [...ROTS])if(r.el.id==="adTop")ROTS.delete(r);rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);render()}
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const ROTS=new Set();
 const targetAd=()=>location.hash.startsWith("#ad-")?location.hash.slice(4):null;
 function rotator(el,items,ms,offset=0,rand=true){
@@ -422,7 +460,7 @@ function openCard(id){
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("تعذّر النسخ")}}
 document.addEventListener("click",e=>{
-  const ad=e.target.closest("[data-ad]");if(ad){e.preventDefault();if(!ADS.find(x=>x.id===ad.dataset.ad))return;const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
+  const ad=e.target.closest("[data-ad]");if(ad){const ra=ADS.find(x=>x.id===ad.dataset.ad);if(ra?.real&&!ad.getAttribute("href").startsWith("#")){track("ad_click",{ad:ra.id});return}e.preventDefault();if(!ra||!ra.biz)return;const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
   const soc=e.target.closest(".social a");if(soc){track("contact_click",{via:soc.textContent.trim()});return}
   const vw=e.target.closest("[data-view]");if(vw){state.view=vw.dataset.view;track("view_mode",{mode:state.view});render();return}
   const mo=e.target.closest("[data-track]");if(mo){track(mo.dataset.track,{});return}
@@ -451,6 +489,7 @@ const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{co
 async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;adminId=null;
   if(u){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();isAdmin=p?.role==="ADMIN";adminId=u.id;if(!isAdmin){await sb.auth.signOut();toast("هذا الحساب ليس حساب مدير")}}
   $("adminbar").hidden=!isAdmin;render()}
+async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 async function initSupa(){
   if(!SUPA.key)return;
   await new Promise((r,j)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}).catch(()=>{});
@@ -458,7 +497,7 @@ async function initSupa(){
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
   $("adminLink").hidden=false;
   const{data}=await sb.from("directory_photos").select("business_id,url");(data||[]).forEach(r=>OVR[r.business_id]=r.url);
-  await checkAdmin();
+  await checkAdmin();await loadAds();
 }
 $("adminLink").addEventListener("click",()=>{$("lerr").textContent="";$("login").showModal()});
 document.querySelector("[data-lclose]").addEventListener("click",()=>$("login").close());
@@ -476,6 +515,35 @@ $("penFile").addEventListener("change",async()=>{const f=$("penFile").files[0];i
     const{error}=await sb.from("directory_photos").upsert({business_id:penFor,url,updated_at:new Date().toISOString()});if(error)throw error;
     OVR[penFor]=url;render();if($("card").open)openCard(penFor);toast("تم تغيير الصورة")}
   catch(err){toast("تعذّر رفع الصورة")}});
+/* ---------- Ads manager (admin) ---------- */
+const SLOTN={top:"البانر الرئيسي",side:"الإعلان الجانبي",cat:"داخل القسم",gov:"المحافظة"};
+$("f_cat").innerHTML=CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");
+$("f_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
+const syncSlot=()=>{$("w_cat").hidden=$("f_slot").value!=="cat";$("w_gov").hidden=$("f_slot").value!=="gov"};
+$("f_slot").addEventListener("change",syncSlot);
+const plus=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+function renderAdsAdmin(){
+  const t=today(),stat=r=>!r.active?["موقوف","st-off"]:r.ends_on<t?["منتهٍ","st-off"]:r.starts_on>t?["يبدأ "+r.starts_on,""]:["يعمل","st-on"];
+  const counts=Object.keys(SLOTN).map(k=>`${SLOTN[k]}: ${DBADS.filter(r=>r.slot===k&&stat(r)[0]==="يعمل").length}`).join(" · ");
+  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(r.starts_on)} حتى ${esc(r.ends_on)}</small></div><div class="acts"><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
+}
+$("openAds").addEventListener("click",()=>{$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();renderAdsAdmin();$("adsAdmin").showModal()});
+document.querySelector("[data-adclose]").addEventListener("click",()=>$("adsAdmin").close());
+$("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;$("f_save").disabled=true;
+  try{let image_url=null;const f=$("f_img").files[0];
+    if(f){const blob=await compress(f),path=`${adminId}/directory/ad-${Date.now()}.jpg`;const up=await sb.storage.from("banners").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;image_url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl}
+    const slot=$("f_slot").value,row={slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value};
+    if(row.ends_on<row.starts_on)throw new Error("dates");
+    const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
+    $("adForm").reset();$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
+  catch(err){toast(err?.message==="dates"?"تاريخ النهاية قبل البداية":"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
+$("adsList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!isAdmin)return;
+  const id=b.dataset.adlink||b.dataset.adext||b.dataset.adtog||b.dataset.addel,r=DBADS.find(x=>x.id===id);if(!r)return;
+  if(b.dataset.adlink)return copy(`${location.origin}/#ad-${r.id}`,"تم نسخ رابط المعلن");
+  let q;if(b.dataset.adext)q=sb.from("directory_ads").update({ends_on:plus(r.ends_on<today()?today():r.ends_on,7)}).eq("id",id);
+  else if(b.dataset.adtog)q=sb.from("directory_ads").update({active:!r.active}).eq("id",id);
+  else{if(!confirm(`حذف إعلان «${r.title}» نهائياً؟`))return;q=sb.from("directory_ads").delete().eq("id",id)}
+  const{error}=await q;if(error)return toast("تعذّر الحفظ");toast("تم");await loadAds()});
 initSupa();
 }
 </script>
