@@ -112,7 +112,13 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .tiers div{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--t) 22%,transparent);border:1px solid var(--t)}
 .tiers b{display:block}
 .tiers span{font:500 13px "Readex Pro",sans-serif;direction:ltr;display:block;text-align:end;opacity:.85}
-.ad{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:16px;padding:16px 18px;color:#fff;text-decoration:none;background:linear-gradient(120deg,var(--a1),var(--a2));min-height:96px;break-inside:avoid;margin:14px 0}
+.ad{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:16px;padding:16px 18px;color:#fff;text-decoration:none;background:linear-gradient(120deg,var(--a1),color-mix(in srgb,var(--a1) 55%,#000));min-height:96px;break-inside:avoid;margin:14px 0}
+.ad.fade{animation:adin .5s ease}
+@keyframes adin{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.adimg{width:84px;height:64px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.2);display:block}
+.adimg img,.adimg svg{width:100%;height:100%;object-fit:cover;display:block}
+.adtop .adimg{width:120px;height:88px}
+.adslot{break-inside:avoid}
 .ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
 .ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
 .ad span.s{font-size:14px;opacity:.9}
@@ -121,6 +127,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adtop .ad{min-height:120px;margin:0}
 .adside{margin-top:10px}
 .adside .ad{grid-template-columns:minmax(0,1fr);min-height:180px;align-content:end}
+.adside .adimg{width:100%;height:90px}
 .advertise{background:var(--paper);border-top:1px solid var(--rule)}
 .advertise .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
 .advertise h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
@@ -142,7 +149,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
 @media(max-width:900px){.adside{display:none}}
 @media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.ad{grid-template-columns:minmax(0,1fr)}.ad .go{justify-self:start}}
+@media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}.adtop .adimg{width:84px;height:64px}}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 dialog{border:0;padding:0;border-radius:22px;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -164,7 +171,7 @@ dialog{max-height:calc(100svh - 32px)}
 @media(max-width:900px){html{scroll-padding-top:84px}.book{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(5vw,16px);max-height:none;scroll-snap-type:x proximity}.tab{flex:none;border-radius:12px;border-inline-start:0;border-bottom:5px solid var(--c);scroll-snap-align:start}.page{border:0}}
 @media(max-width:800px){.mapwrap{grid-template-columns:minmax(0,1fr)}.map{min-height:440px}.maplist{max-height:none}}
 @media(max-width:700px){.cover .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}.year{text-align:start;font-size:clamp(72px,24vw,120px)}.stats{justify-content:flex-start}.list{columns:1}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}.ad.fade{animation:none}}
 </style>
 </head>
 <body>
@@ -221,10 +228,10 @@ dialog{max-height:calc(100svh - 32px)}
         </div>
       </div>
       <ol class="slots">
-        <li><b><i class="n1">1</i> البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف مباشرة، أول ما يراه كل زائر في كل المحافظات.</span><em>100 ₪ / أسبوع</em></li>
-        <li><b><i class="n2">2</i> الإعلان الجانبي</b><span>ثابت بجانب أقسام الدليل على شاشة الكمبيوتر، يبقى ظاهراً أثناء التصفح.</span><em>40 ₪ / أسبوع</em></li>
-        <li><b><i class="n3">3</i> إعلان داخل القسم</b><span>بين أنشطة القسم الذي تختاره (مثل المطاعم)، بعد كل 8 أنشطة.</span><em>20 ₪ / أسبوع</em></li>
-        <li><b><i class="n4">4</i> إعلان المحافظة</b><span>يظهر داخل القائمة فقط لمن يتصفح محافظتك، مثل خانيونس.</span><em>30 ₪ / أسبوع</em></li>
+        <li><b><i class="n1">1</i> البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف، أول ما يراه كل زائر. يتبدّل كل 3 ثوانٍ: مع 20 معلناً يظهر إعلانك مرة كل دقيقة.</span><em>100 ₪ / أسبوع</em></li>
+        <li><b><i class="n2">2</i> الإعلان الجانبي</b><span>بجانب أقسام الدليل على شاشة الكمبيوتر، ظاهر طوال التصفح. يتبدّل كل 4 ثوانٍ.</span><em>40 ₪ / أسبوع</em></li>
+        <li><b><i class="n3">3</i> إعلان داخل القسم</b><span>بين أنشطة القسم الذي تختاره (مثل المطاعم)، بعد كل 8 أنشطة. يتبدّل كل 5 ثوانٍ.</span><em>20 ₪ / أسبوع</em></li>
+        <li><b><i class="n4">4</i> إعلان المحافظة</b><span>داخل القائمة لمن يتصفح محافظتك فقط، مثل خانيونس، ويُعرض قبل إعلانات الأقسام. يتبدّل كل 5 ثوانٍ.</span><em>30 ₪ / أسبوع</em></li>
       </ol>
     </div>
   </div>
@@ -301,20 +308,42 @@ CATS.forEach((c,ci)=>c.names.forEach((nm,i)=>{
     hours:HOURS[(k+ci)%HOURS.length],handle:"gaza.biz."+(k+101)});
 }));
 const state={cat:"all",gov:"all",q:"",view:"list"};
-const ADS=[
- {id:"ad1",slot:"top",t:"عروض الشتاء في معرض الأثاث العصري",s:"خصم حتى 30% على غرف النوم والجلوس",a1:"#7048e8",a2:"#3b1fa8",biz:"b30"},
- {id:"ad2",slot:"side",t:"صيانة جوالك في ساعة",s:"صيانة الجوالات السريعة · خانيونس",a1:"#1864ab",a2:"#0b3d6e",biz:"b17"},
- {id:"ad3",slot:"list",cat:"food",t:"وجبة العائلة من مطعم الميناء",s:"توصيل لكل أحياء غزة",a1:"#e8590c",a2:"#a33a05",biz:"b0"},
- {id:"ad4",slot:"list",t:"سجّل في دورات الحاسوب الحديث",s:"دورات مسائية للطلاب والخريجين",a1:"#2f9e44",a2:"#1b6b2c",biz:"b52"},
- {id:"ad5",slot:"list",gov:"khy",t:"إطارات الطريق في خانيونس",s:"تبديل وترصيص بأسعار الجملة",a1:"#343a40",a2:"#111",biz:"b42"}
-];
+let ADS=[];
 /* Visitor analytics hook: every view, search and contact click goes through track().
    On the live site it feeds the analytics tool and ad audiences; here it only keeps the last events in memory. */
 const EVENTS=[];
 const track=(name,props={})=>{EVENTS.push({name,...props,cat:state.cat,gov:state.gov,at:Date.now()});if(EVENTS.length>200)EVENTS.shift();window.gtag?.("event",name,props);window.fbq?.("trackCustom",name,props)};
-const adHtml=(a,cls="")=>`<a class="ad ${cls}" href="#" data-ad="${a.id}" style="--a1:${a.a1};--a2:${a.a2}"><span class="tag">إعلان · مثال</span><span><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`;
-const listAds=()=>ADS.filter(a=>a.slot==="list"&&(!a.cat||state.cat==="all"||a.cat===state.cat)&&(!a.gov||state.gov==="all"||a.gov===state.gov)).filter(a=>!a.cat||a.cat===state.cat||state.cat==="all");
 const catBy=Object.fromEntries(CATS.map(c=>[c.id,c])),govBy=Object.fromEntries(GOVS.map(g=>[g.id,g]));
+/* ---------- Ads: four places, each rotates through its advertisers ----------
+   Top banner every 3 s: 20 advertisers make a one-minute round, every extra 20 add a minute.
+   Side every 4 s, in-list and governorate ads every 5 s. Each visit starts at a random point;
+   a link ending in #ad-<id> starts on that ad (to show an advertiser his ad). */
+const ROT_MS={top:3000,side:4000,list:5000};
+const OFFER={food:"عروض اليوم وتوصيل لكل الأحياء",market:"تخفيضات نهاية الأسبوع على المواد الغذائية",fashion:"تشكيلة الشتاء الجديدة وصلت",mobile:"أحدث الأجهزة وصيانة في ساعة",health:"خدمة على مدار الساعة",build:"أسعار الجملة للمقاولين",home:"خصم حتى 30% على غرف النوم والجلوس",beauty:"احجزي موعدك اليوم",cars:"فحص مجاني مع كل صيانة",crafts:"نصل إليك في نفس اليوم",edu:"التسجيل مفتوح للفصل الجديد",office:"خدمة سريعة وأسعار مناسبة"};
+function buildAds(){
+  const mk=(b,slot,x={})=>({id:slot+"-"+b.id,slot,biz:b.id,cat:null,gov:null,t:b.name,s:OFFER[b.cat],a1:catBy[b.cat].c,...x});
+  ADS=[...DATA.filter((b,i)=>i%3===0).slice(0,20).map(b=>mk(b,"top")),
+       ...DATA.filter((b,i)=>i%3===1).slice(0,8).map(b=>mk(b,"side")),
+       ...DATA.filter((b,i)=>i%5===1||i%5===3).map(b=>mk(b,"cat",{cat:b.cat})),
+       ...GOVS.flatMap(g=>DATA.filter(b=>b.gov===g.id).slice(0,3).map(b=>mk(b,"gov",{gov:g.id,s:"في "+g.n+" · "+OFFER[b.cat]})))];
+}
+const adHtml=a=>{const b=DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg"><img alt="" src="${photoUrl(b,240)}" data-fb="${b.id}"></span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
+const ROTS=new Set();
+const targetAd=()=>location.hash.startsWith("#ad-")?location.hash.slice(4):null;
+function rotator(el,items,ms,offset=0,rand=true){
+  if(!el||!items.length){if(el)el.hidden=true;return}
+  const t=targetAd(),ti=items.findIndex(a=>a.id===t);
+  const r={el,items,ms,i:ti>=0?ti:((rand?Math.floor(Math.random()*items.length):0)+offset)%items.length,last:Date.now()};
+  const show=()=>{el.innerHTML=adHtml(r.items[r.i]);el.firstElementChild.classList.add("fade")};
+  r.show=show;show();ROTS.add(r);return r;
+}
+setInterval(()=>{if(document.hidden)return;const now=Date.now();for(const r of ROTS){if(!r.el.isConnected){ROTS.delete(r);continue}if(r.items.length>1&&now-r.last>=r.ms){r.i=(r.i+1)%r.items.length;r.last=now;r.show()}}},250);
+function listAdPool(){
+  const gov=state.gov!=="all"?ADS.filter(a=>a.slot==="gov"&&a.gov===state.gov):[];
+  const cat=ADS.filter(a=>a.slot==="cat"&&(state.cat==="all"||a.cat===state.cat));
+  return [...gov,...cat];
+}
+
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo", "N_0JWU58npo"], "market": ["2Vl1JZFmtOw", "qKvcBU3-q_E", "EJNR0CJMaU8", "8ZUcq8z2SMM", "H6JDMQ0ym8k"], "fashion": ["MHN96iFvKIU", "JA6puEzNt5g", "aJe1a2ZpubA", "9WEShb3-l7U", "LxgOZ6n5-4g"], "mobile": ["ZvhZBzwmLic", "OuKBpYTWLu4", "Hqk5hcD0QF4", "MKSh191933w", "AzYcjEE3mw0"], "health": ["tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI"], "build": ["t5YUoHW6zRo", "Ybxh0KVEI-k", "BLw1hVxlKlQ", "wYKgV2SZMc8", "OIfFRthAASc"], "home": ["1E8DirSjzR4", "FCS0s2hr-AE", "BfMkZhs2El8", "c0JoR_-2x3E", "nixb-gHNgkU"], "beauty": ["BBGyxhtPpC0", "k6RsU8om2UE", "OOKPHqAICKA", "cSb1Bm5ZAxk", "EW_rqoSdDes"], "cars": ["XP8o9_Arwqg", "iFQpqbLMOFU", "rU_bvNfr8pQ", "XP8o9_Arwqg", "iFQpqbLMOFU"], "crafts": ["WWLuyDP3t1U", "iEW3iKU9geI", "gJWlckmTeYc", "XfpcUoV49MY", "ILBrHd6PFJA"], "edu": ["z3SEWxnEu3Q", "RBxh2DjoQWY", "ggeZ9oyI-PE", "Cfpsdc11YVc", "6pIde2VxHqQ"], "office": ["5Tebpx2JEr4", "G7Ta6kIv6qU", "2cWK8EW4fRw", "I8sWaXL5ezo", "33vCWwFP_R4"]};
 /* Golden pen: the general manager (ADMIN account of أفراح غزة) replaces a shop's photo. Photos are kept in Supabase. */
@@ -342,7 +371,8 @@ function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;if(!state
 function render(){
   const pool=DATA.filter(match),rows=pool.filter(b=>state.cat==="all"||b.cat===state.cat);
   const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
-  $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside">${adHtml(ADS.find(a=>a.slot==="side"))}</div>`;
+  $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside" id="adSide"></div>`;
+  rotator($("adSide"),ADS.filter(a=>a.slot==="side"),ROT_MS.side);
   const cat=catBy[state.cat];
   $("pageTitle").textContent=cat?cat.n:"كل الأقسام";
   $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}`;
@@ -350,8 +380,9 @@ function render(){
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
   if(state.view==="map"){$("maplist").innerHTML=rows.length?rows.map(entry).join(""):`<div class="empty">لا توجد نتائج.</div>`;drawMap()}
-  const la=listAds();
-  $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0&&la[(i+1)/8-1]?adHtml(la[(i+1)/8-1]):"")).join(""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
+   slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
   $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
   renderGovs();
 }
@@ -391,7 +422,7 @@ function openCard(id){
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("تعذّر النسخ")}}
 document.addEventListener("click",e=>{
-  const ad=e.target.closest("[data-ad]");if(ad){e.preventDefault();const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
+  const ad=e.target.closest("[data-ad]");if(ad){e.preventDefault();if(!ADS.find(x=>x.id===ad.dataset.ad))return;const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
   const soc=e.target.closest(".social a");if(soc){track("contact_click",{via:soc.textContent.trim()});return}
   const vw=e.target.closest("[data-view]");if(vw){state.view=vw.dataset.view;track("view_mode",{mode:state.view});render();return}
   const mo=e.target.closest("[data-track]");if(mo){track(mo.dataset.track,{});return}
@@ -410,7 +441,9 @@ mapRO.observe($("map"));
 $("card").addEventListener("click",e=>{if(e.target===$("card"))$("card").close()});
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();state.q=$("q").value.trim();track("search",{term:state.q});state.cat="all";render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})});
 $("q").addEventListener("input",()=>{state.q=$("q").value.trim();render()});
-$("adTop").innerHTML=adHtml(ADS.find(a=>a.slot==="top"));
+buildAds();
+{const t=targetAd(),a=t&&ADS.find(x=>x.id===t);if(a?.cat)state.cat=a.cat;if(a?.gov)state.gov=a.gov}
+rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);
 render();
 /* ---------- Golden pen ---------- */
 let penFor=null;
