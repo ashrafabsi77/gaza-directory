@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دليل قطاع غزة التجاري 2027</title>
+<meta name="description" content="دليل قطاع غزة التجاري 2027: محلات وشركات وحرف المحافظات الخمس مع الهاتف والعنوان والخريطة وروابط التواصل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+/* VOICE everyday reference book, confident and useful
+   IDEA the printed annual trade directory: an orange 2027 edition with coloured thumb-index tabs and two-column listing pages
+   PICTURE the open directory itself: thumb tabs down the edge, listing page with numbered entries, a card that opens per business
+   COLOUR white paper, black ink, Gaza citrus orange #f26b1d as the cover field, sea teal #0b7a83 for links and calls to act
+   TYPE Readex Pro 700 for titles and numbers + IBM Plex Sans Arabic for text
+   LAYOUT laptop: orange cover band with title and search, then tabs column beside the listing page; phone: cover, tabs as a sideways strip, one-column listing */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--paper:light-dark(#fbfaf7,#1b1a18);--ink:light-dark(#141210,#f3efe8);--mute:light-dark(#625d55,#aaa298);--rule:light-dark(#e6e1d8,#33302b);--or:#f26b1d;--or-ink:light-dark(#b4470a,#ff9b5c);--sea:light-dark(#0b7a83,#4cc3cc);--cover-ink:#1a0d04}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:var(--sea)}
+button,input{font:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.cover{background:var(--or);color:var(--cover-ink);position:relative;overflow:hidden}
+.cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.ed{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--cover-ink);color:var(--or);padding:4px 12px;border-radius:999px}
+h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 10px;text-wrap:balance}
+.lede{font-size:17px;max-width:34em;margin:0}
+.year{font-size:clamp(84px,15vw,190px);line-height:.8;font-weight:700;color:#fff;opacity:.95;text-align:left;margin:0;font-family:"Readex Pro",sans-serif;letter-spacing:-.04em}
+.stats{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end;margin-top:10px;font-weight:700}
+.stats b{font-family:"Readex Pro",sans-serif;font-size:22px}
+.search{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 2px 0 var(--cover-ink)}
+.search input{border:0;outline:0;padding:10px 14px;font-size:17px;background:transparent;color:#141210}
+.search button{border:0;border-radius:10px;background:var(--cover-ink);color:#fff;padding:0 22px;font-weight:700;min-height:48px;cursor:pointer}
+.govs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--cover-ink);background:transparent;color:var(--cover-ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:var(--cover-ink);color:#fff}
+.book{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;max-width:1240px;margin-inline:auto}
+.tabs{display:flex;flex-direction:column;gap:4px;padding-top:24px;position:sticky;top:0;align-self:start;max-height:100svh;overflow:auto}
+.tab{display:flex;align-items:center;gap:10px;border:0;background:var(--paper);color:var(--ink);text-align:start;padding:10px 12px;border-radius:0 12px 12px 0;cursor:pointer;min-height:44px;border-inline-start:8px solid var(--c);font-weight:500}
+.tab .n{margin-inline-start:auto;color:var(--mute);font-size:13px}
+.tab[aria-pressed=true]{background:var(--c);color:#fff;font-weight:700}
+.tab[aria-pressed=true] .n{color:#fff}
+.page{background:var(--paper);border-inline-start:1px solid var(--rule);padding:24px clamp(16px,3vw,36px) 40px;min-height:70vh}
+.pagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
+.pagehead h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.1}
+.pagehead .meta{color:var(--mute)}
+.pagehead .sample{font-size:13px;color:var(--mute)}
+.list{columns:2 340px;column-gap:36px;column-rule:1px solid var(--rule)}
+.entry{break-inside:avoid;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start;color:inherit}
+.entry:hover h3,.entry:focus-visible h3{color:var(--or-ink)}
+.entry:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.thumb{width:96px;height:72px;border-radius:12px;overflow:hidden;display:block;background:var(--c)}
+.thumb svg,.shot svg{display:block;width:100%;height:100%}
+.thumb,.shot{position:relative}
+.thumb img,.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.mitha{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6}
+.shot .mitha{font-size:14px;bottom:10px;right:10px;padding:2px 12px}
+.leaflet-container{font:inherit;border-radius:18px}
+.lpin{width:22px;height:22px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.addr{font-size:14px}
+.viewsw{display:inline-flex;border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin-inline-start:auto}
+.viewsw button{border:0;background:transparent;color:var(--ink);padding:6px 14px;min-height:40px;font-weight:700;cursor:pointer}
+.viewsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mapwrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px;margin-top:14px}
+.map{position:relative;background:light-dark(#dff1f3,#0f2a2d);border-radius:18px;overflow:hidden;min-height:520px}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.map .pin{cursor:pointer}
+.map .pin:focus-visible circle{stroke:var(--sea);stroke-width:4}
+.maplist{max-height:520px;overflow:auto;border-top:1px solid var(--rule)}
+.minimap{height:150px;border-radius:14px;overflow:hidden;background:light-dark(#dff1f3,#0f2a2d);position:relative}
+.minimap svg{position:absolute;inset:0;width:100%;height:100%}
+.shot{height:220px;background:var(--c)}
+.entry h3{font-size:18px;margin:0;line-height:1.3}
+.entry .l2{color:var(--mute);font-size:14px}
+.entry .l3{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:4px;font-size:14px}
+.phone{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-weight:700}
+.code{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font:500 13px "Readex Pro",sans-serif;color:var(--mute)}
+.tier{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:700;color:#fff;background:var(--t)}
+.feat{border:2px solid var(--or);border-radius:14px;padding:14px 12px;margin:12px 0;background:light-dark(#fff4ec,#2a1c12)}
+.feat .flag{font-size:12px;font-weight:700;color:var(--or-ink)}
+.empty{padding:40px 0;color:var(--mute);font-size:17px}
+.empty button{margin-top:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;text-decoration:none}
+.btn.sea{background:var(--sea);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--rule)}
+.btn.wa{background:#1faa53;color:#fff}
+.join{background:var(--ink);color:var(--bg)}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:760px;gap:clamp(20px,4vw,56px);align-items:center}
+.join h2{font-size:clamp(28px,4vw,44px);line-height:1.1;margin:0 0 12px;text-wrap:balance}
+.price{display:flex;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.price .big{font:700 clamp(96px,14vw,160px)/.8 "Readex Pro",sans-serif;color:var(--or)}
+.price .per{font:700 clamp(24px,3vw,32px)/1.2 "Readex Pro",sans-serif}
+.join ul{margin:16px 0;padding-inline-start:20px}
+.join li{margin:6px 0}
+.join .fine{font-size:14px;opacity:.75}
+.tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:8px;margin-top:8px}
+.tiers div{border-radius:12px;padding:10px 12px;background:color-mix(in srgb,var(--t) 22%,transparent);border:1px solid var(--t)}
+.tiers b{display:block}
+.tiers span{font:500 13px "Readex Pro",sans-serif;direction:ltr;display:block;text-align:end;opacity:.85}
+.ad{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:16px;padding:16px 18px;color:#fff;text-decoration:none;background:linear-gradient(120deg,var(--a1),var(--a2));min-height:96px;break-inside:avoid;margin:14px 0}
+.ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
+.ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
+.ad span.s{font-size:14px;opacity:.9}
+.ad .go{background:#fff;color:#141210;border-radius:10px;padding:8px 14px;font-weight:700;white-space:nowrap}
+.adtop{max-width:1240px;margin:18px auto 0;padding-inline:max(5vw,16px)}
+.adtop .ad{min-height:120px;margin:0}
+.adside{margin-top:10px}
+.adside .ad{grid-template-columns:minmax(0,1fr);min-height:180px;align-content:end}
+.advertise{background:var(--paper);border-top:1px solid var(--rule)}
+.advertise .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:start}
+.advertise h2{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 10px}
+.slots{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:10px}
+.slots div{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.slots b{display:block;font-family:"Readex Pro",sans-serif;font-size:17px}
+.slots span{color:var(--mute);font-size:14px}
+@media(max-width:900px){.adside{display:none}}
+@media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.ad{grid-template-columns:minmax(0,1fr)}.ad .go{justify-self:start}}
+footer{border-top:1px solid var(--rule)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
+dialog{border:0;padding:0;border-radius:22px;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(20,10,4,.6)}
+.card-top{background:var(--c);color:#fff;padding:16px 22px 18px;position:relative}
+dialog{max-height:calc(100svh - 32px)}
+.card-top h3{font-size:26px;margin:8px 0 2px;line-height:1.2}
+.x{position:absolute;top:12px;left:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.25);color:#fff;font-size:22px;cursor:pointer}
+.card-body{padding:18px 22px 22px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;align-items:center}
+.row dt{color:var(--mute);font-size:14px}
+.row dd{margin:0}
+.social{display:flex;flex-wrap:wrap;gap:8px}
+.social a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
+.social svg{width:18px;height:18px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast.on{opacity:1}
+@media(max-width:900px){.book{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(5vw,16px);max-height:none;scroll-snap-type:x proximity}.tab{flex:none;border-radius:12px;border-inline-start:0;border-bottom:5px solid var(--c);scroll-snap-align:start}.page{border:0}}
+@media(max-width:800px){.mapwrap{grid-template-columns:minmax(0,1fr)}.map{min-height:440px}.maplist{max-height:none}}
+@media(max-width:700px){.cover .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}.year{text-align:start;font-size:clamp(72px,24vw,120px)}.stats{justify-content:flex-start}.list{columns:1}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+</style>
+</head>
+<body>
+<header class="band cover">
+  <div class="wrap">
+    <div>
+      <span class="ed">الطبعة الأولى · تنفيذ بي أون لاين</span>
+      <h1>دليل قطاع غزة التجاري</h1>
+      <p class="lede">كل محل وشركة وحرفة في المحافظات الخمس: الهاتف والعنوان وروابط التواصل في بطاقة واحدة.</p>
+    </div>
+    <div>
+      <p class="year">2027</p>
+      <div class="stats" id="stats"></div>
+    </div>
+    <form class="search" id="searchForm" role="search">
+      <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden">ابحث في الدليل</label>
+      <input id="q" type="search" placeholder="ابحث باسم المحل أو النشاط أو المنطقة… مثلاً: صيدلية الرمال" autocomplete="off">
+      <button type="submit">بحث</button>
+    </form>
+    <div class="govs" id="govs" aria-label="المحافظة"></div>
+  </div>
+</header>
+
+<div class="adtop" id="adTop"></div>
+
+<main class="book">
+  <nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+  <section class="page" aria-live="polite">
+    <div class="pagehead">
+      <h2 id="pageTitle">كل الأقسام</h2>
+      <span class="meta" id="pageMeta"></span>
+      <span class="sample">المحلات وصورها أمثلة توضيحية، والصور ليست صور المحلات</span>
+      <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
+    </div>
+    <div id="mapView" hidden><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
+    <div id="listView"><div class="list" id="list"></div></div>
+  </section>
+</main>
+
+<section class="band advertise" id="advertise">
+  <div class="wrap">
+    <div>
+      <h2>احجز إعلانك في الدليل</h2>
+      <div class="price" style="margin:6px 0 10px"><span class="big" style="color:var(--sea)">20 ₪</span><span class="per">فقط<br>في الأسبوع</span></div>
+      <p style="margin:0 0 14px">إعلانك أمام الباحثين عن نشاطك في منطقتهم. اختر مكان الإعلان من الأماكن الأربعة.</p>
+      <a class="btn sea" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A5%D8%B9%D9%84%D8%A7%D9%86%20%D9%81%D9%8A%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%202027">احجز إعلانك عبر واتساب</a>
+    </div>
+    <div class="slots">
+      <div><b>البانر الرئيسي</b><span>أعلى الدليل تحت الغلاف، يراه كل زائر</span></div>
+      <div><b>إعلان داخل القسم</b><span>بين أنشطة قسم تختاره، مثل المطاعم أو الجوالات</span></div>
+      <div><b>إعلان جانبي</b><span>بجانب أقسام الدليل على شاشة الكمبيوتر</span></div>
+      <div><b>إعلان حسب المحافظة</b><span>يظهر فقط لمن يتصفح محافظة معيّنة</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join">
+  <div class="wrap">
+    <div>
+      <h2>احجز لمتجرك داخل الدليل</h2>
+      <div class="price"><span class="big">10 ₪</span><span class="per">فقط<br>في الشهر</span></div>
+      <ul>
+        <li>بطاقة لنشاطك فيها الهاتف والعنوان وساعات العمل</li>
+        <li>كل روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li>
+        <li>ظهور في البحث حسب النشاط والمحافظة والمنطقة</li>
+      </ul>
+      <p class="fine">اشتراك شهري بسيط، بدون عقود طويلة.</p>
+      <a class="btn wa" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%202027">احجز لمتجرك عبر واتساب</a>
+      <p class="fine">واتساب: <span class="phone">0567603375</span></p>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span><b style="color:var(--ink)">دليل قطاع غزة التجاري 2027</b> · تنفيذ شركة بي أون لاين لتكنولوجيا المعلومات</span>
+    <span>للتواصل والإضافة: <span class="phone">0567603375</span></span>
+  </div>
+</footer>
+
+<dialog id="card" aria-labelledby="cardName"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const CATS=[
+ {id:"food",n:"مطاعم ومأكولات",c:"#d9480f",names:["مطعم الميناء","حلويات أبو السعود","شاورما البيت","مخبز الفجر","مشويات الساحل"]},
+ {id:"market",n:"سوبرماركت وبقالة",c:"#2b8a3e",names:["سوبرماركت النور","بقالة الحارة","ماركت الخير","مول الشروق","مركز الأمانة للمواد الغذائية"]},
+ {id:"fashion",n:"ملابس وأزياء",c:"#a61e4d",names:["أزياء ليان","بوتيك الياسمين","ملابس الأطفال السعيدة","معرض البدلة الرجالية","أحذية الخطوة"]},
+ {id:"mobile",n:"جوالات وإلكترونيات",c:"#1864ab",names:["جوال سنتر","الرائد للإلكترونيات","صيانة الجوالات السريعة","عالم الشواحن","تقنية غزة"]},
+ {id:"health",n:"صيدليات وصحة",c:"#0b7a83",names:["صيدلية الشفاء","صيدلية الرمال","مختبر الحياة","نظارات الرؤية","مستلزمات طبية البركة"]},
+ {id:"build",n:"مواد بناء وأدوات",c:"#5c4033",names:["حديد ومواد البناء الصخر","أدوات صحية الأمل","دهانات الألوان","ألمنيوم وزجاج الحسام","عدد وأدوات المهندس"]},
+ {id:"home",n:"أثاث وأدوات منزلية",c:"#7048e8",names:["معرض الأثاث العصري","أدوات منزلية الهدى","مفروشات الراحة","أدوات المطبخ الذهبي","ستائر الأناقة"]},
+ {id:"beauty",n:"صالونات وتجميل",c:"#c2255c",names:["صالون الملكة","حلاقة الشباب","مستحضرات الوردة","عطور الشرق","مركز إطلالة"]},
+ {id:"cars",n:"خدمات السيارات",c:"#343a40",names:["ميكانيك الأخوين","كهرباء سيارات النجم","إطارات الطريق","غسيل السيارات اللامع","قطع غيار الأمين"]},
+ {id:"crafts",n:"حرف ومهن",c:"#e67700",names:["السباك أبو محمد","كهربائي المنازل","نجارة الإتقان","حدادة العمر","فني تبريد وتكييف"]},
+ {id:"edu",n:"تعليم ودورات",c:"#2f9e44",names:["مركز الأوائل التعليمي","أكاديمية اللغات","دورات الحاسوب الحديث","روضة البراعم","مكتبة القلم"]},
+ {id:"office",n:"مكاتب وخدمات",c:"#495057",names:["مكتب الصرافة الأمين","مطبعة الحروف","مكتب المحاماة والاستشارات","توصيل سريع","مكتب الهندسة والتصميم"]}
+];
+const GOVS=[
+ {id:"north",n:"شمال غزة",areas:["جباليا","بيت لاهيا","بيت حانون"],ll:[[31.530,34.484],[31.552,34.497],[31.540,34.536]],st:["شارع صلاح الدين","شارع الهوجا","شارع العجارمة"]},
+ {id:"gaza",n:"غزة",areas:["الرمال","الشيخ رضوان","النصر","الشاطئ","تل الهوى"],ll:[[31.522,34.447],[31.533,34.462],[31.529,34.452],[31.535,34.444],[31.506,34.440]],st:["شارع عمر المختار","شارع الوحدة","شارع الجلاء","شارع النصر","شارع الثلاثيني"]},
+ {id:"mid",n:"الوسطى",areas:["دير البلح","النصيرات","الزوايدة","البريج"],ll:[[31.418,34.352],[31.450,34.392],[31.437,34.373],[31.440,34.405]],st:["شارع صلاح الدين","شارع البحر","الشارع العام"]},
+ {id:"khy",n:"خانيونس",areas:["وسط البلد","بني سهيلا","القرارة"],ll:[[31.345,34.304],[31.341,34.326],[31.372,34.330]],st:["شارع جمال عبد الناصر","شارع البحر","شارع صلاح الدين"]},
+ {id:"rafah",n:"رفح",areas:["تل السلطان","الشابورة","وسط المدينة"],ll:[[31.313,34.237],[31.290,34.252],[31.288,34.247]],st:["شارع عثمان بن عفان","شارع البحر","شارع صلاح الدين"]}
+];
+const TIERS={VIP:{l:"VIP",c:"#7c3aed",r:"خانة أو خانتان، أو 6 متطابقة",e:"7 · 77 · 777777"},DIAMOND:{l:"ألماسي",c:"#0891b2",r:"3 خانات، أو تسلسل كامل",e:"786 · 123456"},GOLD:{l:"ذهبي",c:"#b7791f",r:"4 خانات، أو مرآة، أو ثلاثيتان",e:"2027 · 123321"},SILVER:{l:"فضي",c:"#64748b",r:"5 خانات، أو أزواج، أو تاريخ مناسبة",e:"121212 · 251226"},BRONZE:{l:"برونزي",c:"#a5602d",r:"رقم عادي من 6 خانات تختاره",e:"483916"},FREE:{l:"مجاني",c:"#868e96",r:"رقم عشوائي يعطيه النظام",e:"591374"}};
+const tierOf=n=>{const s=String(n);if(s.length<=2)return"VIP";if(s.length===3)return"DIAMOND";if(s.length===4)return"GOLD";if(s.length===5)return"SILVER";if(/^(\d)\1+$/.test(s))return"VIP";if(/(\d)\1{4}/.test(s)||"0123456789".includes(s)||"9876543210".includes(s))return"DIAMOND";if(/(\d)\1{3}/.test(s)||s.slice(0,3)===s.slice(3)||s===[...s].reverse().join(""))return"GOLD";if(/^(\d\d)\1\1$/.test(s)||/(\d)\1\1/.test(s))return"SILVER";return"FREE"};
+const HOURS=["8:00 ص – 10:00 م","9:00 ص – 9:00 م","24 ساعة","10:00 ص – 11:00 م","7:00 ص – 5:00 م"];
+const SPECIAL=[7,786,2027,123321,121212,55];
+let seed=20270101;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const DATA=[];
+CATS.forEach((c,ci)=>c.names.forEach((nm,i)=>{
+  const g=GOVS[(ci*2+i)%GOVS.length],k=DATA.length;
+  const special=k%10===3?SPECIAL[(k/10|0)%SPECIAL.length]:null;
+  let num=special;while(!num){const x=100000+Math.floor(rnd()*900000);if(tierOf(x)==="FREE")num=x}
+  const ai=(i+ci)%g.areas.length,base=g.ll[ai];
+  DATA.push({id:"b"+k,name:nm,cat:c.id,gov:g.id,area:g.areas[ai],street:g.st[(k+i)%g.st.length],lat:+(base[0]+(rnd()-.5)*.008).toFixed(5),lng:+(base[1]+(rnd()-.5)*.008).toFixed(5),
+    phone:"059"+String(Math.floor(rnd()*9000000)+1000000),num,featured:!!special,
+    hours:HOURS[(k+ci)%HOURS.length],handle:"gaza.biz."+(k+101)});
+}));
+const state={cat:"all",gov:"all",q:"",view:"list"};
+const ADS=[
+ {id:"ad1",slot:"top",t:"عروض الشتاء في معرض الأثاث العصري",s:"خصم حتى 30% على غرف النوم والجلوس",a1:"#7048e8",a2:"#3b1fa8",biz:"b30"},
+ {id:"ad2",slot:"side",t:"صيانة جوالك في ساعة",s:"صيانة الجوالات السريعة · خانيونس",a1:"#1864ab",a2:"#0b3d6e",biz:"b17"},
+ {id:"ad3",slot:"list",cat:"food",t:"وجبة العائلة من مطعم الميناء",s:"توصيل لكل أحياء غزة",a1:"#e8590c",a2:"#a33a05",biz:"b0"},
+ {id:"ad4",slot:"list",t:"سجّل في دورات الحاسوب الحديث",s:"دورات مسائية للطلاب والخريجين",a1:"#2f9e44",a2:"#1b6b2c",biz:"b52"},
+ {id:"ad5",slot:"list",gov:"khy",t:"إطارات الطريق في خانيونس",s:"تبديل وترصيص بأسعار الجملة",a1:"#343a40",a2:"#111",biz:"b42"}
+];
+/* Visitor analytics hook: every view, search and contact click goes through track().
+   On the live site it feeds the analytics tool and ad audiences; here it only keeps the last events in memory. */
+const EVENTS=[];
+const track=(name,props={})=>{EVENTS.push({name,...props,cat:state.cat,gov:state.gov,at:Date.now()});if(EVENTS.length>200)EVENTS.shift();window.gtag?.("event",name,props);window.fbq?.("trackCustom",name,props)};
+const adHtml=(a,cls="")=>`<a class="ad ${cls}" href="#" data-ad="${a.id}" style="--a1:${a.a1};--a2:${a.a2}"><span class="tag">إعلان · مثال</span><span><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`;
+const listAds=()=>ADS.filter(a=>a.slot==="list"&&(!a.cat||state.cat==="all"||a.cat===state.cat)&&(!a.gov||state.gov==="all"||a.gov===state.gov)).filter(a=>!a.cat||a.cat===state.cat||state.cat==="all");
+const catBy=Object.fromEntries(CATS.map(c=>[c.id,c])),govBy=Object.fromEntries(GOVS.map(g=>[g.id,g]));
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo", "N_0JWU58npo"], "market": ["2Vl1JZFmtOw", "qKvcBU3-q_E", "EJNR0CJMaU8", "8ZUcq8z2SMM", "H6JDMQ0ym8k"], "fashion": ["MHN96iFvKIU", "JA6puEzNt5g", "aJe1a2ZpubA", "9WEShb3-l7U", "LxgOZ6n5-4g"], "mobile": ["ZvhZBzwmLic", "OuKBpYTWLu4", "Hqk5hcD0QF4", "MKSh191933w", "AzYcjEE3mw0"], "health": ["tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI"], "build": ["t5YUoHW6zRo", "Ybxh0KVEI-k", "BLw1hVxlKlQ", "wYKgV2SZMc8", "OIfFRthAASc"], "home": ["1E8DirSjzR4", "FCS0s2hr-AE", "BfMkZhs2El8", "c0JoR_-2x3E", "nixb-gHNgkU"], "beauty": ["BBGyxhtPpC0", "k6RsU8om2UE", "OOKPHqAICKA", "cSb1Bm5ZAxk", "EW_rqoSdDes"], "cars": ["XP8o9_Arwqg", "iFQpqbLMOFU", "rU_bvNfr8pQ", "XP8o9_Arwqg", "iFQpqbLMOFU"], "crafts": ["WWLuyDP3t1U", "iEW3iKU9geI", "gJWlckmTeYc", "XfpcUoV49MY", "ILBrHd6PFJA"], "edu": ["z3SEWxnEu3Q", "RBxh2DjoQWY", "ggeZ9oyI-PE", "Cfpsdc11YVc", "6pIde2VxHqQ"], "office": ["5Tebpx2JEr4", "G7Ta6kIv6qU", "2cWK8EW4fRw", "I8sWaXL5ezo", "33vCWwFP_R4"]};
+const photoUrl=(b,w)=>`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`;
+/* Storefront illustration (fallback when a photo fails to load): awning in the trade colour, window, sign with the name. Replaced by the shop's real photos on the live site. */
+const front=(b,big)=>{const c=catBy[b.cat].c,v=parseInt(b.id.slice(1))%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
+ const goods=Array.from({length:5},(_,i)=>`<rect x="${70+i*34}" y="${150-((i*7+v*5)%22)}" width="26" height="${30+((i*7+v*5)%22)}" rx="4" fill="${c}" opacity="${.45+i*.1}"/>`).join("");
+ return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="${["#efe6d8","#e3ebf0","#f0e4e4","#e6efe3"][v]}"/><rect y="200" width="320" height="40" fill="#cfc6b8"/><rect x="18" y="20" width="284" height="186" fill="#fbf8f3"/><rect x="18" y="20" width="284" height="16" fill="${c}"/>${stripes}<path d="M0 74h324" stroke="${c}" stroke-width="6"/><rect x="40" y="96" width="170" height="104" fill="#bfd6dc"/><rect x="40" y="96" width="170" height="104" fill="url(#gl)" opacity=".6"/>${goods}<rect x="226" y="104" width="58" height="96" fill="${c}"/><circle cx="272" cy="154" r="3" fill="#fff"/><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${big?`<rect x="0" y="0" width="320" height="0"/>`:""}</svg>`};
+/* Gaza Strip outline (lat,lng) projected to a box. */
+const OUT=[[31.596,34.490],[31.560,34.567],[31.520,34.520],[31.470,34.480],[31.420,34.410],[31.360,34.380],[31.300,34.290],[31.220,34.268],[31.318,34.220],[31.400,34.320],[31.470,34.395],[31.530,34.440]];
+const proj=(W,H,pad=24)=>{const la0=31.21,la1=31.60,lo0=34.21,lo1=34.58,kx=Math.cos(31.4*Math.PI/180);const sx=(W-2*pad)/((lo1-lo0)*kx),sy=(H-2*pad)/(la1-la0),k=Math.min(sx,sy);const ox=(W-(lo1-lo0)*kx*k)/2,oy=(H-(la1-la0)*k)/2;return(la,lo)=>[ox+(lo-lo0)*kx*k,H-oy-(la-la0)*k]};
+const mapsUrl=b=>`https://www.google.com/maps?q=${b.lat},${b.lng}`;
+const fmtPhone=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
+const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+try{const s=JSON.parse(localStorage.getItem("gzdir")||"{}");if(s.gov&&(s.gov==="all"||govBy[s.gov]))state.gov=s.gov}catch(e){}
+const $=id=>document.getElementById(id);
+const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" style="--t:${TIERS[t].c}">${TIERS[t].l}</span>`};
+const ICON={fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
+function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
+function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
+function render(){
+  const pool=DATA.filter(match),rows=pool.filter(b=>state.cat==="all"||b.cat===state.cat);
+  const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
+  $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside">${adHtml(ADS.find(a=>a.slot==="side"))}</div>`;
+  const cat=catBy[state.cat];
+  $("pageTitle").textContent=cat?cat.n:"كل الأقسام";
+  $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}`;
+  const rest=rows;lastRows=rows;
+  $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
+  document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
+  if(state.view==="map"){$("maplist").innerHTML=rows.length?rows.map(entry).join(""):`<div class="empty">لا توجد نتائج.</div>`;drawMap()}
+  const la=listAds();
+  $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0&&la[(i+1)/8-1]?adHtml(la[(i+1)/8-1]):"")).join("")+(rest.length<8&&la[0]?adHtml(la[0]):""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
+  renderGovs();
+}
+let lastRows=[];
+const GOVLBL={north:[31.575,34.46],gaza:[31.505,34.395],mid:[31.43,34.315],khy:[31.36,34.255],rafah:[31.27,34.205]};
+let lmap=null,layer=null;
+function drawMap(){
+  if(!window.L){$("map").textContent="تعذّر تحميل الخريطة. تأكد من الاتصال بالإنترنت.";return}
+  if(!lmap){lmap=L.map("map",{zoomControl:true,attributionControl:true}).setView([31.42,34.38],11);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(lmap);layer=L.layerGroup().addTo(lmap)}
+  layer.clearLayers();
+  lastRows.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
+  setTimeout(()=>lmap.invalidateSize(),50);
+  if(lastRows.length)lmap.fitBounds(L.latLngBounds(lastRows.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
+}
+const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry" data-id="${b.id}" style="--c:${c.c}"><span class="thumb"><img loading="lazy" alt="" src="${photoUrl(b,240)}" data-fb="${b.id}"><span class="mitha">مثال</span></span><span><h3>${esc(b.name)}</h3><span class="l2">${esc(c.n)}</span><span class="l2 addr" style="display:block">${esc(b.street)}، ${esc(b.area)} · ${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function openCard(id){
+  const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
+  const wa="https://wa.me/970"+b.phone.slice(1);
+  const soc=[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")],["wa","واتساب",wa]];
+  $("card").style.setProperty("--c",c.c);
+  const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot"><img alt="صورة توضيحية لنشاط ${esc(c.n)}" src="${photoUrl(b,800)}" data-fb="${b.id}"><span class="mitha">صورة مثال</span></div><div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
+  <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
+  <div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>
+  <div class="row"><dt>العنوان</dt><dd>${esc(b.street)}، ${esc(b.area)}، ${esc(g.n)}</dd></div>
+  <div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div></dl>
+  <div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
+  <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>
+  <div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>
+  <div class="actions"><button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button><button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
+  <p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p></div>`;
+  $("card").showModal();
+}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("تعذّر النسخ")}}
+document.addEventListener("click",e=>{
+  const ad=e.target.closest("[data-ad]");if(ad){e.preventDefault();const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
+  const soc=e.target.closest(".social a");if(soc){track("contact_click",{via:soc.textContent.trim()});return}
+  const vw=e.target.closest("[data-view]");if(vw){state.view=vw.dataset.view;track("view_mode",{mode:state.view});render();return}
+  const mo=e.target.closest("[data-track]");if(mo){track(mo.dataset.track,{});return}
+  const t=e.target.closest("[data-cat],[data-gov],[data-id],[data-close],[data-copy],[data-share],#reset");if(!t)return;
+  if(t.dataset.cat){state.cat=t.dataset.cat;track("view_category",{category:state.cat});render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})}
+  else if(t.dataset.gov){state.gov=t.dataset.gov;track("view_governorate",{governorate:state.gov});try{localStorage.setItem("gzdir",JSON.stringify({gov:state.gov}))}catch(e){}render()}
+  else if(t.dataset.id){track("view_business",{business:t.dataset.id});openCard(t.dataset.id)}
+  else if(t.hasAttribute("data-close"))$("card").close();
+  else if(t.dataset.copy){track("contact_click",{via:"phone"});copy(fmtPhone(t.dataset.copy),"تم نسخ الرقم")}
+  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${b.street}، ${b.area}، ${govBy[b.gov].n}\nالموقع: ${mapsUrl(b)}\nهاتف: ${fmtPhone(b.phone)}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
+  else if(t.id==="reset"){state.q="";state.cat="all";state.gov="all";$("q").value="";render()}
+});
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
+document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
+mapRO.observe($("map"));
+$("card").addEventListener("click",e=>{if(e.target===$("card"))$("card").close()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();state.q=$("q").value.trim();track("search",{term:state.q});state.cat="all";render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})});
+$("q").addEventListener("input",()=>{state.q=$("q").value.trim();render()});
+$("adTop").innerHTML=adHtml(ADS.find(a=>a.slot==="top"));
+render();
+}
+</script>
+</body>
+</html>
