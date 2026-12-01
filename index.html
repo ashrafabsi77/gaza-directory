@@ -182,7 +182,7 @@ dialog{max-height:calc(100svh - 32px)}
 .social a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
 .social svg{width:18px;height:18px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
-.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
+.toast{position:fixed;bottom:80px;max-width:calc(100vw - 32px);text-align:center;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:900px){html{scroll-padding-top:84px}.book{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(5vw,16px);max-height:none;scroll-snap-type:x proximity}.tab{flex:none;border-radius:12px;border-inline-start:0;border-bottom:5px solid var(--c);scroll-snap-align:start}.page{border:0}}
 @media(max-width:800px){.mapwrap{grid-template-columns:minmax(0,1fr)}.map{min-height:440px}.maplist{max-height:none}}
@@ -508,7 +508,7 @@ function openCard(id){
   ${b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
-function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
+function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("تعذّر النسخ")}}
 document.addEventListener("click",e=>{
   const ad=e.target.closest("[data-ad]");if(ad){const ra=ADS.find(x=>x.id===ad.dataset.ad);if(ra?.real&&!ad.getAttribute("href").startsWith("#")){track("ad_click",{ad:ra.id});return}e.preventDefault();if(!ra||!ra.biz)return;const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
@@ -600,6 +600,7 @@ $("adsList").addEventListener("click",async e=>{const b=e.target.closest("button
 async function loadEntries(){if(!sb)return;
   const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
   if(c.error&&b.error)return;DBCATS=c.data||[];DBBIZ=b.data||[];applyDb();fillCats();render();if($("catDlg").open)renderCats()}
+const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
@@ -631,7 +632,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
     if(f){const blob=await compress(f),path=`${adminId}/directory/${id}-${Date.now()}.jpg`;const up=await sb.storage.from("banners").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;
       const url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl;const r=await sb.from("directory_photos").upsert({business_id:id,url,updated_at:new Date().toISOString()});if(r.error)throw r.error;OVR[id]=url}
     $("bizDlg").close();toast(bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
-  catch(err){console.error(err);toast("تعذّر الحفظ")}finally{$("b_save").disabled=false}});
+  catch(err){console.error(err);dbErr(err,"تعذّر الحفظ")}finally{$("b_save").disabled=false}});
 async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
   const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
   if(error)return toast("تعذّر الحذف");$("card").close();toast("تم حذف المحل");await loadEntries()}
@@ -643,10 +644,10 @@ document.querySelector("[data-catclose]").addEventListener("click",()=>$("catDlg
 const catRow=(id,v)=>{const c=catBy[id],r=DBCATS.find(x=>x.id===id);return{id,name:c?c.n:r?.name,color:c?c.c:r?.color||"#495057",sort:r?.sort??(S_CATS.findIndex(x=>x.id===id)+1||100),hidden:false,updated_at:new Date().toISOString(),...v}};
 $("catForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;const name=$("c_name").value.trim();if(!name)return;
   const{error}=await sb.from("directory_categories").insert({id:newId("c"),name,color:$("c_color").value,sort:100+CATS.length});
-  if(error)return toast("تعذّرت إضافة القسم");$("catForm").reset();toast("تمت إضافة القسم");await loadEntries()});
+  if(error)return dbErr(error,"تعذّرت إضافة القسم");$("catForm").reset();toast("تمت إضافة القسم");await loadEntries()});
 $("catList").addEventListener("click",async e=>{const b=e.target.closest("button"),row=e.target.closest("[data-cid]");if(!b||!row||!isAdmin)return;const id=row.dataset.cid;
   if(b.hasAttribute("data-csave")){const name=row.querySelector("[data-cname]").value.trim();if(!name)return toast("اكتب اسم القسم");
-    const{error}=await sb.from("directory_categories").upsert(catRow(id,{name,color:row.querySelector("[data-ccolor]").value}));if(error)return toast("تعذّر الحفظ");toast("تم حفظ القسم")}
+    const{error}=await sb.from("directory_categories").upsert(catRow(id,{name,color:row.querySelector("[data-ccolor]").value}));if(error)return dbErr(error,"تعذّر الحفظ");toast("تم حفظ القسم")}
   else{if(DATA.some(x=>x.cat===id))return toast("في هذا القسم محلات. انقلها إلى قسم آخر أو احذفها أولاً");if(!confirm(`حذف قسم «${catBy[id].n}»؟`))return;
     const{error}=await sb.from("directory_categories").upsert(catRow(id,{hidden:true}));if(error)return toast("تعذّر الحذف");toast("تم حذف القسم")}
   await loadEntries()});
