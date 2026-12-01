@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بي أون لاين — مواقع غزة اليومية</title>
+<meta name="description" content="بي أون لاين لتكنولوجيا المعلومات: سلسلة مواقع تغطي احتياجات المواطن اليومية في قطاع غزة، تنطلق من 1/1/2027 بدليل قطاع غزة التجاري وموقع أفراح غزة، ثم موقع جديد كل أسبوع.">
+<meta property="og:title" content="بي أون لاين — مواقع غزة اليومية تنطلق 1/1/2027">
+<meta property="og:description" content="دليل قطاع غزة التجاري وأفراح غزة أولاً، ثم موقع جديد كل أسبوع يغطي احتياجات المواطن اليومية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a company announcing a launch, confident and warm
+   IDEA a city transit line: every Be Online site is a station, one opens each week from 1/1/2027
+   PICTURE the line itself, drawn across the first screen with its first stations lit, and live phone previews of the two launch sites
+   COLOUR deep green #00463c ground, white, lime-white #e6f5c8, coral #ff6f59 for "now opening"
+   TYPE Readex Pro 700 for titles and dates + IBM Plex Sans Arabic for text
+   LAYOUT laptop: title band over the full-width line, then launch pair, schedule, reasons, join; phone: same order stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1412);--ink:light-dark(#0f1a17,#eef5f1);--mute:light-dark(#4f5f5a,#9db3ab);--rule:light-dark(#dfe8e4,#22322d);--g:#00463c;--g2:#00634f;--lime:#e6f5c8;--coral:#ff6f59;--card:light-dark(#f4f8f6,#13201c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1180px;margin-inline:auto}
+.hero{background:var(--g);color:#fff;position:relative;overflow:hidden;padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Readex Pro",sans-serif}
+.logo i{width:38px;height:38px;border-radius:12px;background:var(--lime);color:var(--g);display:grid;place-items:center;font-style:normal;font-size:18px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:#2a0c05;font-weight:700;border-radius:999px;padding:6px 14px}
+h1{font-size:clamp(34px,5.6vw,62px);line-height:1.08;margin:28px 0 12px;max-width:16em;text-wrap:balance}
+.lede{font-size:clamp(17px,1.8vw,20px);max-width:40em;color:var(--lime);margin:0}
+.count{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.count div{background:rgba(255,255,255,.08);border:1px solid rgba(230,245,200,.25);border-radius:14px;padding:8px 16px;text-align:center;min-width:86px}
+.count b{display:block;font:700 30px/1.1 "Readex Pro",sans-serif;color:#fff}
+.count span{font-size:13px;color:var(--lime)}
+.line{position:relative;margin-top:36px;height:210px}
+.line svg{position:absolute;inset:0;width:100%;height:100%}
+.line text{font-family:"IBM Plex Sans Arabic",sans-serif}
+section h2{font-size:clamp(28px,3.6vw,42px);line-height:1.12;margin:0 0 10px;text-wrap:balance}
+.sub{color:var(--mute);max-width:46em;margin:0 0 26px;font-size:17px}
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{background:var(--card);border-radius:18px;padding:18px}
+.facts b{display:block;font:700 clamp(28px,3.4vw,40px)/1.1 "Readex Pro",sans-serif;color:var(--g2)}
+:root[data-theme=dark] .facts b{color:var(--lime)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .facts b{color:var(--lime)}}
+.launch{background:var(--card)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.site{background:var(--bg);border-radius:24px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start;border:1px solid var(--rule)}
+.phone{width:210px;height:420px;border-radius:30px;background:#0f1a17;padding:9px;position:relative;box-shadow:0 18px 40px -22px rgba(0,0,0,.6)}
+.screen{width:100%;height:100%;border-radius:22px;overflow:hidden;position:relative;background:#fff}
+.screen iframe{width:390px;height:780px;border:0;transform:scale(.4923);transform-origin:top right;position:absolute;top:0;right:0;pointer-events:none}
+.screen .tap{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 60%,rgba(0,0,0,.55));color:#fff;font-weight:700;text-decoration:none;align-content:end;padding-bottom:16px}
+.screen .load{position:absolute;inset:0;display:grid;place-items:center;color:#555;font-size:14px;text-align:center;padding:16px}
+.site h3{font-size:24px;margin:2px 0 6px;line-height:1.2}
+.date{display:inline-block;font:700 14px "Readex Pro",sans-serif;background:var(--coral);color:#2a0c05;border-radius:8px;padding:2px 10px}
+.site ul{padding-inline-start:20px;margin:10px 0 14px}
+.site li{margin:4px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}
+.btn.g{background:var(--g);color:#fff}
+.btn.wa{background:#1faa53;color:#fff}
+.btn.o{border:2px solid currentColor;background:transparent}
+.sched{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;counter-reset:w}
+.st{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center;background:var(--card);border-radius:16px;padding:14px 16px;border-inline-start:6px solid var(--c)}
+.st .d{grid-row:1/3;text-align:center;font:700 13px/1.25 "Readex Pro",sans-serif;color:var(--mute);min-width:58px}
+.st .d b{display:block;font-size:24px;color:var(--ink)}
+.st h4{margin:0;font-size:17px;font-family:"Readex Pro",sans-serif}
+.st p{margin:0;font-size:14px;color:var(--mute)}
+.st.now{background:var(--g);color:#fff;border-color:var(--coral)}
+.st.now .d,.st.now p{color:var(--lime)}.st.now .d b{color:#fff}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.why div{border-top:4px solid var(--g2);padding-top:12px}
+.why h3{margin:0 0 4px;font-size:19px}
+.why p{margin:0;color:var(--mute)}
+.join{background:var(--g);color:#fff}
+.join .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center}
+.join p{color:var(--lime);margin:0 0 6px}
+.join .acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+.join .btn.o{color:#fff}
+footer{color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+.phone-num{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.join .wrap{grid-template-columns:minmax(0,1fr)}.join .acts{justify-content:flex-start}}
+@media(max-width:560px){.site{grid-template-columns:minmax(0,1fr)}.phone{margin-inline:auto}.line{height:170px}}
+@media(prefers-reduced-motion:no-preference){.pulse{animation:pulse 2s ease-in-out infinite}@keyframes pulse{50%{r:15;opacity:.35}}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="wrap">
+    <div class="top">
+      <div class="logo"><i>B</i> بي أون لاين لتكنولوجيا المعلومات</div>
+      <span class="pill">الانطلاق 1 يناير 2027</span>
+    </div>
+    <h1>سلسلة مواقع تغطي احتياجات المواطن اليومية في قطاع غزة</h1>
+    <p class="lede">نبدأ في 1/1/2027 بدليل قطاع غزة التجاري وموقع أفراح غزة، ثم ينطلق إن شاء الله موقع جديد كل أسبوع، حتى يجد المواطن كل ما يحتاجه في مكان واحد.</p>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div class="line" id="line" aria-label="خط انطلاق المواقع أسبوعاً بعد أسبوع"></div>
+  </div>
+</header>
+
+<section class="band">
+  <div class="wrap about">
+    <div>
+      <h2>من نحن</h2>
+      <p class="sub" style="margin-bottom:14px">بي أون لاين شركة تكنولوجيا معلومات من غزة، تبني شبكة مواقع متخصصة، لكل مجال من حياة الناس اليومية موقع خاص به: الأفراح والمناسبات، والعيادات، والمطاعم، والحِرَف، والتعليم، والأسواق، وغيرها.</p>
+      <p style="margin:0 0 10px">نجمع التجار وأصحاب المهن والخدمات في المحافظات الخمس، ونعرض كل واحد بصفحة فيها صوره وعنوانه وروابط تواصله، ليصل إليه الزبون بسهولة.</p>
+      <p style="margin:0">المواقع كلها مرتبطة ببعضها: للمستخدم كود واحد يدخل به كل مواقع الشبكة، ونقاط تُجمع مع كل عملية شراء وتتحول إلى رصيد في محفظته.</p>
+    </div>
+    <div class="facts">
+      <div><b class="num">5</b>محافظات يغطيها كل موقع</div>
+      <div><b class="num">1</b>كود واحد لكل المواقع</div>
+      <div><b class="num">أسبوعياً</b>موقع جديد ينطلق</div>
+      <div><b class="num">2</b>موقعان جاهزان للانطلاق الآن</div>
+    </div>
+  </div>
+</section>
+
+<section class="band launch" id="launch">
+  <div class="wrap">
+    <h2>الانطلاقة: موقعان جاهزان من اليوم الأول</h2>
+    <p class="sub">هذه معاينة حيّة من الموقعين كما هما الآن. اضغط على أي شاشة لتتصفح الموقع بنفسك.</p>
+    <div class="pair">
+      <article class="site">
+        <div class="phone"><div class="screen" data-src="https://daleel-gaza-2027.vercel.app/"><div class="load">جاري تحميل المعاينة…</div><a class="tap" href="https://daleel-gaza-2027.vercel.app/" target="_blank" rel="noopener">تصفّح الموقع</a></div></div>
+        <div>
+          <span class="date">1 يناير 2027</span>
+          <h3>دليل قطاع غزة التجاري 2027</h3>
+          <p style="margin:0;color:var(--mute)">كل محل وشركة وحرفة في المحافظات الخمس، في دليل واحد يُبحث فيه بالاسم والنشاط والمنطقة.</p>
+          <ul>
+            <li>صفحة لكل نشاط بالصور والعنوان والهاتف وروابط التواصل</li>
+            <li>خريطة لمواقع المحلات</li>
+            <li>احجز لمتجرك بشيكل واحد في اليوم</li>
+          </ul>
+          <a class="btn g" href="https://daleel-gaza-2027.vercel.app/" target="_blank" rel="noopener">افتح الدليل</a>
+        </div>
+      </article>
+      <article class="site">
+        <div class="phone"><div class="screen" data-src="https://ronaq-chi.vercel.app/"><div class="load">جاري تحميل المعاينة…</div><a class="tap" href="https://ronaq-chi.vercel.app/" target="_blank" rel="noopener">تصفّح الموقع</a></div></div>
+        <div>
+          <span class="date">1 يناير 2027</span>
+          <h3>أفراح غزة</h3>
+          <p style="margin:0;color:var(--mute)">كل ما يحتاجه العرس والمناسبة في مكان واحد، من الصالة إلى الزفة والتصوير.</p>
+          <ul>
+            <li>صالات، كوافيرات، بدل عرائس، تصوير، تجهيزات وضيافة</li>
+            <li>حجز مباشر مع المزوّد وتقويم للمواعيد</li>
+            <li>نقاط مع كل حجز تتحول إلى رصيد</li>
+          </ul>
+          <a class="btn g" href="https://ronaq-chi.vercel.app/" target="_blank" rel="noopener">افتح أفراح غزة</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>موقع جديد كل أسبوع</h2>
+    <p class="sub">بعد الانطلاقة، تنضم المواقع إلى الشبكة واحداً بعد واحد. كل محطة في الخط موقع يخدم مجالاً من حياة الناس.</p>
+    <div class="sched" id="sched"></div>
+    <p class="note">الترتيب والمواعيد مبدئية، وقد تتغير حسب الجاهزية.</p>
+  </div>
+</section>
+
+<section class="band" style="background:var(--card)">
+  <div class="wrap">
+    <h2>لماذا بي أون لاين</h2>
+    <div class="why">
+      <div><h3>كل شيء في شبكة واحدة</h3><p>من الأفراح إلى العيادات والمطاعم والحِرَف، مواقع مترابطة تعرف المستخدم بكود واحد.</p></div>
+      <div><h3>للمواطن أولاً</h3><p>بحث سهل بالمنطقة والمحافظة، وصور وعناوين وأرقام واضحة، ونقاط ترجع له مع كل شراء.</p></div>
+      <div><h3>للتاجر وصاحب المهنة</h3><p>صفحة احترافية تعرض نشاطه وروابطه، وتوصله لزبائن يبحثون عن خدمته الآن.</p></div>
+      <div><h3>مصممة لظروف غزة</h3><p>مواقع خفيفة تعمل على الإنترنت الضعيف، وخرائط خفيفة، وتواصل مباشر عبر واتساب.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join">
+  <div class="wrap">
+    <div>
+      <h2 style="color:#fff">انضم إلى الشبكة قبل الانطلاق</h2>
+      <p>تاجر، صاحب مهنة، أو صاحب خدمة؟ سجّل نشاطك الآن ليكون جاهزاً في المواقع من اليوم الأول.</p>
+      <p>واتساب: <span class="phone-num">0567603375</span></p>
+    </div>
+    <div class="acts">
+      <a class="btn wa" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D9%86%D8%B6%D9%85%D8%A7%D9%85%20%D8%A5%D9%84%D9%89%20%D8%B4%D8%A8%D9%83%D8%A9%20%D9%85%D9%88%D8%A7%D9%82%D8%B9%20%D8%A8%D9%8A%20%D8%A3%D9%88%D9%86%20%D9%84%D8%A7%D9%8A%D9%86" target="_blank" rel="noopener">تواصل عبر واتساب</a>
+      <a class="btn o" href="#launch">شاهد المواقع</a>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <span><b style="color:var(--ink)">بي أون لاين لتكنولوجيا المعلومات</b> · غزة</span>
+    <span>للتواصل: <span class="phone-num">0567603375</span></span>
+  </div>
+</footer>
+
+<script>
+{
+const LAUNCH=new Date("2027-01-01T00:00:00+02:00");
+const SITES=[
+ {n:"دليل قطاع غزة التجاري 2027",d:"المحلات والشركات والحِرَف",c:"#ff6f59",w:0},
+ {n:"أفراح غزة",d:"الأفراح والمناسبات",c:"#ff6f59",w:0},
+ {n:"عيادات الأطباء في قطاع غزة",d:"العيادات والصيدليات والمختبرات",c:"#2f9e44",w:1},
+ {n:"مأكولات غزة الطيبة",d:"المطاعم والمطابخ والتوصيل",c:"#e8590c",w:2},
+ {n:"صنع في غزة بأيدي سيدات غزة",d:"منتجات سيدات الأعمال",c:"#c2255c",w:3},
+ {n:"حِرَف غزة",d:"سباكة، كهرباء، نجارة وتأجير عدد",c:"#5c4033",w:4},
+ {n:"مولات ومتاجر غزة",d:"المولات والسوبرماركت والمحلات",c:"#1864ab",w:5},
+ {n:"خضار وفواكه غزة",d:"الخضار والفواكه الطازجة",c:"#5c940d",w:6},
+ {n:"مراكز غزة التعليمية",d:"المراكز والدورات التعليمية",c:"#7048e8",w:7},
+ {n:"المحامون والاستشارات القانونية",d:"المحامون والمستشارون",c:"#343a40",w:8},
+ {n:"المكاتب الهندسية",d:"المهندسون والمكاتب الاستشارية",c:"#0b7285",w:9},
+ {n:"النقل والخدمات اللوجستية",d:"النقل والشحن والتوصيل",c:"#862e9c",w:10},
+ {n:"مواهب غزة",d:"المصممون والمبدعون للعمل عن بُعد",c:"#d6336c",w:11}
+];
+const dateOf=w=>new Date(LAUNCH.getTime()+w*7*864e5);
+const MONTH=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+document.getElementById("sched").innerHTML=SITES.map(s=>{const d=dateOf(s.w);return `<div class="st${s.w===0?" now":""}" style="--c:${s.c}"><div class="d"><b>${d.getDate()}</b>${MONTH[d.getMonth()]}</div><h4>${s.n}</h4><p>${s.w===0?"الانطلاقة · ":"الأسبوع "+(s.w+1)+" · "}${s.d}</p></div>`}).join("")+`<div class="st" style="--c:#adb5bd"><div class="d"><b>…</b>تباعاً</div><h4>والمزيد</h4><p>عقارات، أجهزة، جامعات، جوالات، توصيل، وغيرها</p></div>`;
+
+function count(){
+  const ms=LAUNCH-Date.now(),el=document.getElementById("count");
+  if(ms<=0){el.innerHTML=`<div><b>انطلقنا</b><span>المواقع تعمل الآن</span></div>`;return}
+  const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);
+  el.innerHTML=[[d,"يوماً"],[h,"ساعة"],[m,"دقيقة"]].map(([v,l])=>`<div><b class="num">${v}</b><span>${l}</span></div>`).join("")+`<div style="text-align:start;align-self:center;border:0;background:none"><span>حتى الانطلاق</span></div>`;
+}
+count();setInterval(count,30000);
+
+const line=document.getElementById("line");
+function draw(){
+  const W=line.clientWidth,H=line.clientHeight;if(!W)return;
+  const pts=SITES.slice(1,Math.max(6,Math.min(SITES.length,Math.floor(W/120)+1)));
+  const n=pts.length,pad=Math.min(90,W*.12),y=H*.42,step=(W-2*pad)/(n-1);
+  const x=i=>W-pad-i*step;
+  let s=`<path d="M${W} ${y}H0" stroke="rgba(230,245,200,.25)" stroke-width="10" stroke-linecap="round"/>`;
+  s+=`<path d="M${W} ${y}H${x(0)}" stroke="#ff6f59" stroke-width="10" stroke-linecap="round"/>`;
+  pts.forEach((p,i)=>{const cx=x(i),lead=i===0,lbl=lead?"دليل غزة + أفراح غزة":p.n,dd=dateOf(p.w===1&&i===0?0:p.w);
+    const d=lead?LAUNCH:dateOf(p.w);
+    s+=`${lead?`<circle class="pulse" cx="${cx}" cy="${y}" r="22" fill="#ff6f59" opacity=".5"/>`:""}<circle cx="${cx}" cy="${y}" r="${lead?15:11}" fill="${lead?"#ff6f59":"#00463c"}" stroke="${lead?"#fff":"#e6f5c8"}" stroke-width="4"/>`;
+    const up=i%2===0,ty=up?y-34:y+48;
+    const short=W<560&&!lead?lbl.split(" ").slice(0,2).join(" "):lbl;
+    s+=`<text x="${cx}" y="${ty}" text-anchor="middle" font-size="${lead?15:13}" font-weight="700" fill="${lead?"#fff":"#e6f5c8"}">${short}</text><text x="${cx}" y="${ty+(up?-18:18)}" text-anchor="middle" font-size="12" fill="rgba(230,245,200,.75)">${d.getDate()} ${MONTH[d.getMonth()]}</text>`;
+  });
+  line.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="المحطات الأولى في خط الانطلاق">${s}</svg>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(line);
+
+/* Live previews load only when scrolled into view, to keep the page light. */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const sc=e.target;io.unobserve(sc);
+  const f=document.createElement("iframe");f.src=sc.dataset.src;f.title="معاينة الموقع";f.loading="lazy";f.setAttribute("tabindex","-1");
+  f.onload=()=>sc.querySelector(".load")?.remove();sc.prepend(f)}),{rootMargin:"200px"});
+document.querySelectorAll(".screen[data-src]").forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
