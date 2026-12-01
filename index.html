@@ -508,7 +508,7 @@ function openCard(id){
   ${b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
-function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
+function toast(t){const el=$("toast");const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("تعذّر النسخ")}}
 document.addEventListener("click",e=>{
   const ad=e.target.closest("[data-ad]");if(ad){const ra=ADS.find(x=>x.id===ad.dataset.ad);if(ra?.real&&!ad.getAttribute("href").startsWith("#")){track("ad_click",{ad:ra.id});return}e.preventDefault();if(!ra||!ra.biz)return;const a=ADS.find(x=>x.id===ad.dataset.ad);track("ad_click",{ad:a.id});openCard(a.biz);return}
