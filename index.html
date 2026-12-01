@@ -108,6 +108,11 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .empty button{margin-top:10px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;text-decoration:none}
 .btn.sea{background:var(--sea);color:#fff}
+.btn.gold{background:#c9971c;color:#2a1d00}
+.catrow{grid-template-columns:44px minmax(0,1fr) auto auto!important}
+.catrow input[type=color]{width:40px;height:36px;border:0;padding:0;background:none}
+.adform input[type=checkbox]{width:20px;height:20px}
+.adminbar{flex-wrap:wrap;max-width:calc(100vw - 32px)}
 .btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--rule)}
 .btn.wa{background:#1faa53;color:#fff}
 .join{background:var(--ink);color:var(--bg)}
@@ -276,7 +281,7 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="card" aria-labelledby="cardName"></dialog>
 <dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الإدارة</h3><p style="margin:0;color:var(--mute);font-size:14px">بكود حساب المدير وكلمة السر في أفراح غزة.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="logout">خروج</button></div>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="adForm" class="adform">
@@ -294,6 +299,30 @@ dialog{max-height:calc(100svh - 32px)}
  <button class="btn sea wide" type="submit" id="f_save">إضافة الإعلان</button>
 </form>
 <div id="adsList"></div></div></dialog>
+<dialog id="bizDlg" aria-labelledby="bizT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="bizT" style="margin:0;font-size:22px">إضافة محل</h3><button type="button" class="btn ghost" data-bizclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<form id="bizForm" class="adform">
+ <label class="wide">اسم المحل أو النشاط<input id="b_name" required maxlength="80" placeholder="مثلاً: صيدلية الشفاء"></label>
+ <label>القسم<select id="b_cat" required></select></label>
+ <label>المحافظة<select id="b_gov" required></select></label>
+ <label>المنطقة<input id="b_area" list="b_areas" maxlength="40" placeholder="مثلاً: الرمال"><datalist id="b_areas"></datalist></label>
+ <label>الشارع والعنوان<input id="b_street" maxlength="120" placeholder="مثلاً: شارع عمر المختار، قرب البنك"></label>
+ <label>رقم الهاتف أو الواتساب<input id="b_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
+ <label>ساعات العمل<input id="b_hours" maxlength="40" placeholder="9:00 ص – 9:00 م"></label>
+ <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
+ <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
+ <label>فيسبوك<input id="b_fb" dir="ltr" placeholder="رابط الصفحة أو اسمها"></label>
+ <label>إنستغرام<input id="b_ig" dir="ltr" placeholder="رابط الحساب أو اسمه"></label>
+ <label>تيك توك<input id="b_tt" dir="ltr" placeholder="رابط الحساب أو اسمه"></label>
+ <label>تلغرام<input id="b_tg" dir="ltr" placeholder="رابط القناة أو اسمها"></label>
+ <label>صورة المحل<input id="b_img" type="file" accept="image/*"></label>
+ <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال»</label>
+ <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
+</form></div></dialog>
+<dialog id="catDlg" aria-labelledby="catT" style="max-width:min(640px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="catT" style="margin:0;font-size:22px">الأقسام</h3><button type="button" class="btn ghost" data-catclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<form id="catForm" class="adform"><label class="wide">اسم القسم الجديد<input id="c_name" required maxlength="40" placeholder="مثلاً: محطات تحلية المياه"></label><label>اللون<input id="c_color" type="color" value="#0b7285"></label><button class="btn sea" type="submit">إضافة القسم</button></form>
+<div id="catList" style="display:grid;gap:8px"></div></div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -335,13 +364,29 @@ CATS.forEach((c,ci)=>c.names.forEach((nm,i)=>{
     phone:"059"+String(Math.floor(rnd()*9000000)+1000000),num,featured:!!special,
     hours:HOURS[(k+ci)%HOURS.length],handle:"gaza.biz."+(k+101)});
 }));
+DATA.forEach(b=>b.sample=true);
+const S_CATS=CATS.map(c=>({...c})),S_DATA=DATA.map(b=>({...b}));
 const state={cat:"all",gov:"all",q:"",view:"list"};
 let ADS=[];
 /* Visitor analytics hook: every view, search and contact click goes through track().
    On the live site it feeds the analytics tool and ad audiences; here it only keeps the last events in memory. */
 const EVENTS=[];
 const track=(name,props={})=>{EVENTS.push({name,...props,cat:state.cat,gov:state.gov,at:Date.now()});if(EVENTS.length>200)EVENTS.shift();window.gtag?.("event",name,props);window.fbq?.("trackCustom",name,props)};
-const catBy=Object.fromEntries(CATS.map(c=>[c.id,c])),govBy=Object.fromEntries(GOVS.map(g=>[g.id,g]));
+const catBy={},govBy=Object.fromEntries(GOVS.map(g=>[g.id,g]));
+const reindex=()=>{for(const k in catBy)delete catBy[k];CATS.forEach(c=>catBy[c.id]=c)};reindex();
+/* Sections and shops the admin adds or edits are kept in Supabase and laid over the built-in examples. */
+let DBCATS=[],DBBIZ=[];
+function applyDb(){
+  const cats=S_CATS.map(c=>({...c}));
+  DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],...v})});
+  CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
+  const data=S_DATA.map(b=>({...b}));
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,db:true};
+    const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
+    const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
+  DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&catBy[b.cat]&&govBy[b.gov]));
+  if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
+}
 /* ---------- Ads: four places, each rotates through its advertisers ----------
    Top banner every 3 s: 20 advertisers make a one-minute round, every extra 20 add a minute.
    Side every 4 s, in-list and governorate ads every 5 s. Each visit starts at a random point;
@@ -349,16 +394,17 @@ const catBy=Object.fromEntries(CATS.map(c=>[c.id,c])),govBy=Object.fromEntries(G
 const ROT_MS={top:3000,side:4000,list:5000};
 const OFFER={food:"عروض اليوم وتوصيل لكل الأحياء",market:"تخفيضات نهاية الأسبوع على المواد الغذائية",fashion:"تشكيلة الشتاء الجديدة وصلت",mobile:"أحدث الأجهزة وصيانة في ساعة",health:"خدمة على مدار الساعة",build:"أسعار الجملة للمقاولين",home:"خصم حتى 30% على غرف النوم والجلوس",beauty:"احجزي موعدك اليوم",cars:"فحص مجاني مع كل صيانة",crafts:"نصل إليك في نفس اليوم",edu:"التسجيل مفتوح للفصل الجديد",office:"خدمة سريعة وأسعار مناسبة"};
 function buildAds(){
-  const mk=(b,slot,x={})=>({id:slot+"-"+b.id,slot,biz:b.id,cat:null,gov:null,t:b.name,s:OFFER[b.cat],a1:catBy[b.cat].c,...x});
+  const mk=(b,slot,x={})=>({id:slot+"-"+b.id,slot,biz:b.id,cat:null,gov:null,t:b.name,s:OFFER[b.cat]||"",a1:catBy[b.cat].c,...x});
+  const DATA=S_DATA.filter(b=>catBy[b.cat]&&!(DBBIZ.find(r=>r.id===b.id)?.hidden));
   ADS=[...DATA.filter((b,i)=>i%3===0).slice(0,20).map(b=>mk(b,"top")),
        ...DATA.filter((b,i)=>i%3===1).slice(0,8).map(b=>mk(b,"side")),
        ...DATA.filter((b,i)=>i%5===1||i%5===3).map(b=>mk(b,"cat",{cat:b.cat})),
-       ...GOVS.flatMap(g=>DATA.filter(b=>b.gov===g.id).slice(0,3).map(b=>mk(b,"gov",{gov:g.id,s:"في "+g.n+" · "+OFFER[b.cat]})))];
+       ...GOVS.flatMap(g=>DATA.filter(b=>b.gov===g.id).slice(0,3).map(b=>mk(b,"gov",{gov:g.id,s:"في "+g.n+" · "+(OFFER[b.cat]||"")})))];
 }
 const adHtml=a=>{
   if(a.real){const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
     return `<a class="ad" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.img?`<span class="adimg"><img alt="" src="${esc(a.img)}"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
-  const b=DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg"><img alt="" src="${photoUrl(b,240)}" data-fb="${b.id}"></span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
+  const b=DATA.find(x=>x.id===a.biz)||S_DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg">${pic(b,240)}</span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
 let DBADS=[];
 const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,phone:r.phone,link:r.link,real:true});
 function mergeDbAds(){const live=DBADS.filter(r=>r.active&&r.starts_on<=today()&&r.ends_on>=today()).map(fromDb);
@@ -387,18 +433,20 @@ const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo
 /* Golden pen: the general manager (ADMIN account of أفراح غزة) replaces a shop's photo. Photos are kept in Supabase. */
 const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
 const OVR={};let sb=null,isAdmin=false,adminId=null;
-const photoUrl=(b,w)=>OVR[b.id]||`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`;
-const badge=(b,t)=>OVR[b.id]?"":`<span class="mitha">${t}</span>`;
+const photoUrl=(b,w)=>OVR[b.id]||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
+const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
+const badge=(b,t)=>OVR[b.id]||!b.sample?"":`<span class="mitha">${t}</span>`;
 const pen=b=>isAdmin?`<span class="pen" role="button" tabindex="0" data-pen="${b.id}" title="تغيير الصورة" aria-label="تغيير صورة ${esc(b.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>`:"";
 /* Storefront illustration (fallback when a photo fails to load): awning in the trade colour, window, sign with the name. Replaced by the shop's real photos on the live site. */
-const front=(b,big)=>{const c=catBy[b.cat].c,v=parseInt(b.id.slice(1))%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
+const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
  const goods=Array.from({length:5},(_,i)=>`<rect x="${70+i*34}" y="${150-((i*7+v*5)%22)}" width="26" height="${30+((i*7+v*5)%22)}" rx="4" fill="${c}" opacity="${.45+i*.1}"/>`).join("");
  return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="${["#efe6d8","#e3ebf0","#f0e4e4","#e6efe3"][v]}"/><rect y="200" width="320" height="40" fill="#cfc6b8"/><rect x="18" y="20" width="284" height="186" fill="#fbf8f3"/><rect x="18" y="20" width="284" height="16" fill="${c}"/>${stripes}<path d="M0 74h324" stroke="${c}" stroke-width="6"/><rect x="40" y="96" width="170" height="104" fill="#bfd6dc"/><rect x="40" y="96" width="170" height="104" fill="url(#gl)" opacity=".6"/>${goods}<rect x="226" y="104" width="58" height="96" fill="${c}"/><circle cx="272" cy="154" r="3" fill="#fff"/><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${big?`<rect x="0" y="0" width="320" height="0"/>`:""}</svg>`};
 /* Gaza Strip outline (lat,lng) projected to a box. */
 const OUT=[[31.596,34.490],[31.560,34.567],[31.520,34.520],[31.470,34.480],[31.420,34.410],[31.360,34.380],[31.300,34.290],[31.220,34.268],[31.318,34.220],[31.400,34.320],[31.470,34.395],[31.530,34.440]];
 const proj=(W,H,pad=24)=>{const la0=31.21,la1=31.60,lo0=34.21,lo1=34.58,kx=Math.cos(31.4*Math.PI/180);const sx=(W-2*pad)/((lo1-lo0)*kx),sy=(H-2*pad)/(la1-la0),k=Math.min(sx,sy);const ox=(W-(lo1-lo0)*kx*k)/2,oy=(H-(la1-la0)*k)/2;return(la,lo)=>[ox+(lo-lo0)*kx*k,H-oy-(la-la0)*k]};
 const mapsUrl=b=>`https://www.google.com/maps?q=${b.lat},${b.lng}`;
-const fmtPhone=p=>p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6);
+const fmtPhone=p=>p?p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6):"";
+const addrOf=b=>[b.street,b.area].filter(Boolean).join("، ");
 const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
 try{const s=JSON.parse(localStorage.getItem("gzdir")||"{}");if(s.gov&&(s.gov==="all"||govBy[s.gov]))state.gov=s.gov}catch(e){}
 const $=id=>document.getElementById(id);
@@ -438,23 +486,26 @@ function drawMap(){
   if(lastRows.length)lmap.fitBounds(L.latLngBounds(lastRows.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
 const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
-function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry" data-id="${b.id}" style="--c:${c.c}"><span class="thumb"><img loading="lazy" alt="" src="${photoUrl(b,240)}" data-fb="${b.id}">${badge(b,"مثال")}${pen(b)}</span><span><h3>${esc(b.name)}</h3><span class="l2">${esc(c.n)}</span><span class="l2 addr" style="display:block">${esc(b.street)}، ${esc(b.area)} · ${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry" data-id="${b.id}" style="--c:${c.c}"><span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span><span><h3>${esc(b.name)}</h3><span class="l2">${esc(c.n)}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
-  const wa="https://wa.me/970"+b.phone.slice(1);
-  const soc=[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")],["wa","واتساب",wa]];
+  const wa=b.phone?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
+  const link=(v,base)=>!v?null:/^https?:\/\//i.test(v)?v:base+v.replace(/^@/,"");
+  const soc=(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")]]
+    :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
   $("card").style.setProperty("--c",c.c);
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
-  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot"><img alt="صورة ${esc(b.name)}" src="${photoUrl(b,800)}" data-fb="${b.id}">${badge(b,"صورة مثال")}${pen(b)}</div><div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div><div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
   <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
-  <div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>
-  <div class="row"><dt>العنوان</dt><dd>${esc(b.street)}، ${esc(b.area)}، ${esc(g.n)}</dd></div>
-  <div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div></dl>
+  ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
+  <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>
+  ${b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
   <div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>
-  <div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>
-  <div class="actions"><button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button><button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  <p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p></div>`;
+  ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
+  <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button><button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button></div>`:""}
+  ${b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
 function toast(t){const el=$("toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1800)}
@@ -470,7 +521,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.id){track("view_business",{business:t.dataset.id});openCard(t.dataset.id)}
   else if(t.hasAttribute("data-close"))$("card").close();
   else if(t.dataset.copy){track("contact_click",{via:"phone"});copy(fmtPhone(t.dataset.copy),"تم نسخ الرقم")}
-  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${b.street}، ${b.area}، ${govBy[b.gov].n}\nالموقع: ${mapsUrl(b)}\nهاتف: ${fmtPhone(b.phone)}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
+  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}\nالموقع: ${mapsUrl(b)}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
   else if(t.id==="reset"){state.q="";state.cat="all";state.gov="all";$("q").value="";render()}
 });
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
@@ -497,6 +548,7 @@ async function initSupa(){
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
   $("adminLink").hidden=false;
   const{data}=await sb.from("directory_photos").select("business_id,url");(data||[]).forEach(r=>OVR[r.business_id]=r.url);
+  await loadEntries();
   await checkAdmin();await loadAds();
 }
 $("adminLink").addEventListener("click",()=>{$("lerr").textContent="";$("login").showModal()});
@@ -517,7 +569,7 @@ $("penFile").addEventListener("change",async()=>{const f=$("penFile").files[0];i
   catch(err){toast("تعذّر رفع الصورة")}});
 /* ---------- Ads manager (admin) ---------- */
 const SLOTN={top:"البانر الرئيسي",side:"الإعلان الجانبي",cat:"داخل القسم",gov:"المحافظة"};
-$("f_cat").innerHTML=CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");
+const fillCats=()=>{const o=CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");$("f_cat").innerHTML=o;$("b_cat").innerHTML=o};fillCats();
 $("f_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncSlot=()=>{$("w_cat").hidden=$("f_slot").value!=="cat";$("w_gov").hidden=$("f_slot").value!=="gov"};
 $("f_slot").addEventListener("change",syncSlot);
@@ -544,6 +596,60 @@ $("adsList").addEventListener("click",async e=>{const b=e.target.closest("button
   else if(b.dataset.adtog)q=sb.from("directory_ads").update({active:!r.active}).eq("id",id);
   else{if(!confirm(`حذف إعلان «${r.title}» نهائياً؟`))return;q=sb.from("directory_ads").delete().eq("id",id)}
   const{error}=await q;if(error)return toast("تعذّر الحفظ");toast("تم");await loadAds()});
+/* ---------- Sections and shops (admin) ---------- */
+async function loadEntries(){if(!sb)return;
+  const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
+  if(c.error&&b.error)return;DBCATS=c.data||[];DBBIZ=b.data||[];applyDb();fillCats();render();if($("catDlg").open)renderCats()}
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+let bizFor=null;
+$("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
+const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
+$("b_gov").addEventListener("change",syncAreas);
+const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null};
+function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
+  $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
+  if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";$("b_hours").value=b.hours||"";
+    $("b_loc").value=`${b.lat},${b.lng}`;$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
+  else{if(state.cat!=="all")$("b_cat").value=state.cat;if(state.gov!=="all")$("b_gov").value=state.gov}
+  $("b_locmsg").textContent="";syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
+$("openBizNew").addEventListener("click",()=>openBiz(null));
+document.querySelector("[data-bizclose]").addEventListener("click",()=>$("bizDlg").close());
+$("b_here").addEventListener("click",()=>{if(!navigator.geolocation)return toast("الجهاز لا يدعم تحديد الموقع");$("b_locmsg").textContent="جاري تحديد الموقع…";
+  navigator.geolocation.getCurrentPosition(p=>{$("b_loc").value=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);$("b_locmsg").textContent="تم تحديد الموقع"},()=>{$("b_locmsg").textContent="تعذّر تحديد الموقع، الصق رابط خرائط جوجل بدلاً منه"},{enableHighAccuracy:true,timeout:15000})});
+$("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;
+  const loc=$("b_loc").value.trim(),ll=loc?parseLoc(loc):null;
+  if(loc&&!ll)return toast("لم أفهم رابط الموقع. افتح المحل في خرائط جوجل وانسخ الرابط من شريط العنوان، أو اترك الخانة فارغة");
+  if(ll&&(ll[0]<31.2||ll[0]>31.62||ll[1]<34.2||ll[1]>34.6))return toast("الموقع خارج قطاع غزة، تأكد من الرابط");
+  $("b_save").disabled=true;
+  try{const id=bizFor||newId("n"),old=DATA.find(x=>x.id===id);
+    const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
+      phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:$("b_hours").value.trim()||null,
+      lat:ll?ll[0]:(old?old.lat:null),lng:ll?ll[1]:(old?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
+      sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
+    const{error}=await sb.from("directory_businesses").upsert(row);if(error)throw error;
+    const f=$("b_img").files[0];
+    if(f){const blob=await compress(f),path=`${adminId}/directory/${id}-${Date.now()}.jpg`;const up=await sb.storage.from("banners").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;
+      const url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl;const r=await sb.from("directory_photos").upsert({business_id:id,url,updated_at:new Date().toISOString()});if(r.error)throw r.error;OVR[id]=url}
+    $("bizDlg").close();toast(bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
+  catch(err){console.error(err);toast("تعذّر الحفظ")}finally{$("b_save").disabled=false}});
+async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
+  const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
+  if(error)return toast("تعذّر الحذف");$("card").close();toast("تم حذف المحل");await loadEntries()}
+document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed)openBiz(ed.dataset.bizedit);else hideBiz(dl.dataset.bizdel)},true);
+function renderCats(){$("catList").innerHTML=CATS.map(c=>{const n=DATA.filter(b=>b.cat===c.id).length;
+  return `<div class="adrow catrow" data-cid="${c.id}"><input type="color" value="${esc(c.c)}" data-ccolor aria-label="لون القسم"><input value="${esc(c.n)}" data-cname maxlength="40" aria-label="اسم القسم" style="border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)"><small>${n} محل</small><div class="acts"><button type="button" data-csave>حفظ</button><button type="button" data-chide>حذف</button></div></div>`}).join("")}
+$("openCats").addEventListener("click",()=>{renderCats();$("catDlg").showModal()});
+document.querySelector("[data-catclose]").addEventListener("click",()=>$("catDlg").close());
+const catRow=(id,v)=>{const c=catBy[id],r=DBCATS.find(x=>x.id===id);return{id,name:c?c.n:r?.name,color:c?c.c:r?.color||"#495057",sort:r?.sort??(S_CATS.findIndex(x=>x.id===id)+1||100),hidden:false,updated_at:new Date().toISOString(),...v}};
+$("catForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;const name=$("c_name").value.trim();if(!name)return;
+  const{error}=await sb.from("directory_categories").insert({id:newId("c"),name,color:$("c_color").value,sort:100+CATS.length});
+  if(error)return toast("تعذّرت إضافة القسم");$("catForm").reset();toast("تمت إضافة القسم");await loadEntries()});
+$("catList").addEventListener("click",async e=>{const b=e.target.closest("button"),row=e.target.closest("[data-cid]");if(!b||!row||!isAdmin)return;const id=row.dataset.cid;
+  if(b.hasAttribute("data-csave")){const name=row.querySelector("[data-cname]").value.trim();if(!name)return toast("اكتب اسم القسم");
+    const{error}=await sb.from("directory_categories").upsert(catRow(id,{name,color:row.querySelector("[data-ccolor]").value}));if(error)return toast("تعذّر الحفظ");toast("تم حفظ القسم")}
+  else{if(DATA.some(x=>x.cat===id))return toast("في هذا القسم محلات. انقلها إلى قسم آخر أو احذفها أولاً");if(!confirm(`حذف قسم «${catBy[id].n}»؟`))return;
+    const{error}=await sb.from("directory_categories").upsert(catRow(id,{hidden:true}));if(error)return toast("تعذّر الحذف");toast("تم حذف القسم")}
+  await loadEntries()});
 initSupa();
 }
 </script>
