@@ -239,7 +239,7 @@ dialog{max-height:calc(100svh - 32px)}
     <div class="pagehead">
       <h2 id="pageTitle">كل الأقسام</h2>
       <span class="meta" id="pageMeta"></span>
-      <span class="sample">المحلات وصورها أمثلة توضيحية، والصور ليست صور المحلات</span>
+      <span class="sample" id="sampleNote">المحلات المكتوب عليها «مثال» أمثلة توضيحية، وصورها ليست صور المحلات</span>
       <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
     </div>
     <div id="mapView" hidden><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
@@ -480,7 +480,7 @@ const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" s
 const ICON={fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
 function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
-function render(){
+function render(){queueMicrotask(()=>{const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
   const pool=DATA.filter(match),rows=pool.filter(b=>state.cat==="all"||b.cat===state.cat);
   const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
   $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside" id="adSide"></div>`;
@@ -530,7 +530,7 @@ function openCard(id){
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button><button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button></div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button><button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button><button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button></div>`:""}
   ${b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
@@ -677,6 +677,10 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
 async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
   const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
   if(error)return toast("تعذّر الحذف");$("card").close();toast("تم حذف المحل");await loadEntries()}
+document.addEventListener("click",e=>{const ad=e.target.closest("[data-bizad]");if(!ad||!isAdmin)return;e.stopImmediatePropagation();
+  const b=DATA.find(x=>x.id===ad.dataset.bizad);if(!b)return;$("card").close();$("openAds").click();
+  $("p_cat").value=b.cat;$("p_cat").dispatchEvent(new Event("change"));$("p_biz").value=b.id;choosePick(b.id);
+  $("adsAdmin").querySelector("#adForm").scrollIntoView({block:"start"})},true);
 document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed)openBiz(ed.dataset.bizedit);else hideBiz(dl.dataset.bizdel)},true);
 function renderCats(){$("catList").innerHTML=CATS.map(c=>{const n=DATA.filter(b=>b.cat===c.id).length;
   return `<div class="adrow catrow" data-cid="${c.id}"><input type="color" value="${esc(c.c)}" data-ccolor aria-label="لون القسم"><input value="${esc(c.n)}" data-cname maxlength="40" aria-label="اسم القسم" style="border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)"><small>${n} محل</small><div class="acts"><button type="button" data-csave>حفظ</button><button type="button" data-chide>حذف</button></div></div>`}).join("")}
