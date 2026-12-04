@@ -344,6 +344,7 @@ dialog{max-height:calc(100svh - 32px)}
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="preload" as="script" href="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js">
 <script>
 {
 const CATS=[
@@ -607,18 +608,18 @@ $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)r
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
     $("adForm").reset();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
-  catch(err){toast(err?.message==="dates"?"تاريخ النهاية قبل البداية":"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
+  catch(err){console.error(err);err?.message==="dates"?toast("تاريخ النهاية قبل البداية"):dbErr(err,"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
 $("adsList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!isAdmin)return;
   const id=b.dataset.adlink||b.dataset.adext||b.dataset.adtog||b.dataset.addel,r=DBADS.find(x=>x.id===id);if(!r)return;
   if(b.dataset.adlink)return copy(`${location.origin}/#ad-${r.id}`,"تم نسخ رابط المعلن");
   let q;if(b.dataset.adext)q=sb.from("directory_ads").update({ends_on:plus(r.ends_on<today()?today():r.ends_on,7)}).eq("id",id);
   else if(b.dataset.adtog)q=sb.from("directory_ads").update({active:!r.active}).eq("id",id);
   else{if(!confirm(`حذف إعلان «${r.title}» نهائياً؟`))return;q=sb.from("directory_ads").delete().eq("id",id)}
-  const{error}=await q;if(error)return toast("تعذّر الحفظ");toast("تم");await loadAds()});
+  const{error}=await q;if(error)return dbErr(error,"تعذّر الحفظ");toast("تم");await loadAds()});
 /* ---------- Sections and shops (admin) ---------- */
 async function loadEntries(){if(!sb)return;
   const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
-  if(c.error&&b.error)return;DBCATS=c.data||[];DBBIZ=b.data||[];applyDb();fillCats();render();if($("catDlg").open)renderCats()}
+  if(c.error&&b.error)return;DBCATS=c.data||[];DBBIZ=b.data||[];applyDb();fillCats();render();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats()}
 const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
