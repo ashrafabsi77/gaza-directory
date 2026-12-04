@@ -78,7 +78,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .pickbox{display:grid;gap:8px;background:color-mix(in srgb,var(--sea) 8%,transparent);border:1px dashed color-mix(in srgb,var(--sea) 45%,transparent);border-radius:14px;padding:12px}
 .pickbox select,.hrs select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
 .pthumb{width:56px;height:42px;border-radius:8px;overflow:hidden;flex:none;display:block}.pthumb img,.pthumb svg{width:100%;height:100%;object-fit:cover;display:block}
-.hrs{display:grid;gap:4px}#f_rep,.adrow .rep{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.adrow .rep{padding:4px 6px;font-size:13px;min-height:36px}.dmy{display:flex;gap:6px;align-items:center}.dmy select{border:1px solid var(--rule);border-radius:10px;padding:9px 8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.dmy b{color:var(--mute)}.hh{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.hrs{display:grid;gap:4px}#f_rep,#f_lay,.adrow .rep{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.adrow .rep{padding:4px 6px;font-size:13px;min-height:36px}.dmy{display:flex;gap:6px;align-items:center}.dmy select{border:1px solid var(--rule);border-radius:10px;padding:9px 8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.dmy b{color:var(--mute)}.hh{display:grid;gap:2px;font-size:13px;color:var(--mute)}
 .adform input,.adform select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px}
 .adrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
 .adrow .sw{width:14px;height:40px;border-radius:6px}
@@ -154,6 +154,19 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adtop .ad b{font-size:clamp(24px,3.4vw,40px)}
 .adtop .ad span.s{font-size:clamp(15px,1.6vw,19px)}
 .adtop .ad .go{padding:12px 22px;font-size:18px}
+/* Ad layouts: «عرضي» for a wide sign-like picture, «طولي» for several upright pictures. The picture leads, the words step back. */
+.ad .adimgs{display:flex;gap:8px;height:100%;justify-content:center}
+.ad .adimgs img{flex:1;min-width:0;height:100%;object-fit:cover;border-radius:10px;display:block}
+.ad.L-wide .adimg img{object-fit:contain;background:rgba(0,0,0,.18)}
+.adtop .ad.L-wide,.adtop .ad.L-tall{grid-template-columns:minmax(0,1fr) minmax(150px,230px);gap:18px;padding:14px}
+.adtop .ad.L-wide .adimg,.adtop .ad.L-tall .adimgs{width:100%;height:240px;grid-row:1/3}
+.adtop .ad.L-tall .adimgs img{max-width:200px}
+.adtop .ad.L-wide .adtxt,.adtop .ad.L-tall .adtxt{align-self:end}
+.adtop .ad.L-wide b,.adtop .ad.L-tall b{font-size:clamp(17px,1.8vw,22px)}
+.adtop .ad.L-wide span.s,.adtop .ad.L-tall span.s{font-size:14px}
+.adtop .ad.L-wide .go,.adtop .ad.L-tall .go{align-self:start;justify-self:start;padding:8px 14px;font-size:15px}
+.adside .ad.L-tall .adimgs,.adslot .ad.L-tall .adimgs{grid-area:img;height:170px}
+.adside .ad.L-wide .adimg,.adslot .ad.L-wide .adimg{height:110px}
 .ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
 .ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
 .ad span.s{font-size:14px;opacity:.9}
@@ -184,7 +197,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
 @media(max-width:900px){.adside{display:none}}
 @media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
+@media(max-width:700px){.adtop .ad.L-wide,.adtop .ad.L-tall{grid-template-columns:minmax(0,1fr) auto}.adtop .ad.L-wide .adimg{height:130px;grid-column:1/-1;grid-row:auto}.adtop .ad.L-tall .adimgs{height:200px;grid-column:1/-1;grid-row:auto}.adtop .ad.L-wide .go,.adtop .ad.L-tall .go{display:block;align-self:center}.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 dialog{border:0;padding:0;border-radius:22px;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -314,7 +327,8 @@ dialog{max-height:calc(100svh - 32px)}
  <label class="wide">سطر العرض<input id="f_sub" maxlength="90" placeholder="مثلاً: وجبة العائلة بـ 45 ₪ وتوصيل مجاني"></label>
  <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
  <label>أو رابط صفحته<input id="f_link" dir="ltr" type="url" placeholder="https://facebook.com/..."></label>
- <label>صورة الإعلان<input id="f_img" type="file" accept="image/*"><small id="f_imgnote" style="color:var(--mute)"></small></label>
+ <label>صورة الإعلان (حتى 4 صور للنموذج الطولي)<input id="f_img" type="file" accept="image/*" multiple><small id="f_imgnote" style="color:var(--mute)"></small></label>
+ <label>شكل الإعلان<select id="f_lay"><option value="auto">تلقائي حسب الصورة</option><option value="wide">عرضي: صورة عريضة كاليافطة، وكتابة صغيرة</option><option value="tall">طولي: عدة صور طولية بجانب بعض، وكتابة صغيرة</option><option value="classic">عادي: صورة وكتابة كبيرة</option></select></label>
  <label>لون الإعلان<input id="f_color" type="color" value="#7048e8"></label>
  <label class="wide">عدد مرات ظهوره في الدورة الإعلانية<select id="f_rep"><option value="1">1 مرة</option><option value="2">2 مرات</option><option value="3">3 مرات</option><option value="4">4 مرات</option><option value="5">5 مرات</option><option value="6">6 مرات</option><option value="7">7 مرات</option><option value="8">8 مرات</option><option value="9">9 مرات</option><option value="10">10 مرات</option><option value="11">11 مرة</option><option value="12">12 مرة</option><option value="13">13 مرة</option><option value="14">14 مرة</option><option value="15">15 مرة</option><option value="16">16 مرة</option><option value="17">17 مرة</option><option value="18">18 مرة</option><option value="19">19 مرة</option><option value="20">20 مرة</option></select><small style="color:var(--mute)">مثلاً 5 مرات: يظهر الإعلان كأنه 5 إعلانات موزّعة بين باقي الإعلانات في كل دورة.</small></label>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">من تاريخ (يوم / شهر / سنة)</span><span class="dmy" data-for="f_from"></span><input id="f_from" type="hidden"></div>
@@ -427,10 +441,16 @@ function buildAds(){
 }
 const adHtml=a=>{
   if(a.real){const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
-    return `<a class="ad" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.img?`<span class="adimg"><img alt="" src="${esc(a.img)}"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
+    return `<a class="ad${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:""}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.lay==="tall"&&a.imgs.length?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}">`).join("")}</span>`:a.img?`<span class="adimg"><img alt="" src="${esc(a.img)}"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
   const b=DATA.find(x=>x.id===a.biz)||S_DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg">${pic(b,600)}</span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
 let DBADS=[];
-const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
+const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,imgs:(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).slice(0,4),lay:r.layout||"auto",phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
+/* Uploads up to 4 ad pictures; returns their links and the first picture's width/height ratio. */
+const imgRatio=f=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.width/im.height);im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
+async function uploadAdImages(files){const urls=[];let ratio=null;
+  for(const f of files.slice(0,4)){if(ratio==null)ratio=await imgRatio(f);const blob=await compress(f),path=`${adminId}/directory/ad-${Date.now()}-${urls.length}.jpg`;
+    const up=await sb.storage.from("banners").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;urls.push(sb.storage.from("banners").getPublicUrl(path).data.publicUrl)}
+  return{urls,ratio}}
 /* An ad bought N times shows N times per round, spread evenly between the other ads. */
 const spread=list=>list.flatMap((a,i)=>Array.from({length:a.rep||1},(_,j)=>({a,k:(j+.5)/(a.rep||1)+i*1e-6}))).sort((x,y)=>x.k-y.k).map(x=>x.a);
 function mergeDbAds(){const live=spread(DBADS.filter(r=>r.active&&r.starts_on<=today()&&r.ends_on>=today()).map(fromDb));
@@ -610,7 +630,7 @@ const plus=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);retu
 function renderAdsAdmin(){
   const t=today(),stat=r=>!r.active?["موقوف","st-off"]:r.ends_on<t?["منتهٍ","st-off"]:r.starts_on>t?["يبدأ "+dmy(r.starts_on),""]:["يعمل","st-on"];
   const counts=Object.keys(SLOTN).map(k=>`${SLOTN[k]}: ${DBADS.filter(r=>r.slot===k&&stat(r)[0]==="يعمل").reduce((n,r)=>n+(r.repeats||1),0)}`).join(" · ");
-  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
+  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adlay="${esc(r.id)}" aria-label="شكل الإعلان">${[["classic","عادي"],["wide","عرضي"],["tall","طولي"]].map(([v,t])=>`<option value="${v}"${(r.layout||"classic")===v?" selected":""}>${t}</option>`).join("")}</select><button type="button" data-adpics="${esc(r.id)}">تغيير الصور</button><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
 }
 /* Dates as day / month / year: three lists that keep the hidden ISO field in step. */
 const dmy=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7)+"/"+iso.slice(0,4):"";
@@ -627,17 +647,25 @@ document.querySelectorAll(".dmy").forEach(box=>{const inp=$(box.dataset.for),y0=
 $("openAds").addEventListener("click",()=>{$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();renderAdsAdmin();$("adsAdmin").showModal()});
 document.querySelector("[data-adclose]").addEventListener("click",()=>$("adsAdmin").close());
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;$("f_save").disabled=true;
-  try{let image_url=null;const f=$("f_img").files[0];
-    if(f){const blob=await compress(f),path=`${adminId}/directory/ad-${Date.now()}.jpg`;const up=await sb.storage.from("banners").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;image_url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl}
+  try{const up=await uploadAdImages([...$("f_img").files]);let image_url=up.urls[0]||null;
     if(!image_url&&pickBiz)image_url=photoUrl(pickBiz,800);
-    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1};
+    let layout=$("f_lay").value;if(layout==="auto")layout=up.ratio==null?"classic":up.ratio>=1.6?"wide":up.ratio<=0.9||up.urls.length>1?"tall":"classic";
+    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls,layout};
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
     $("adForm").reset();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
   catch(err){console.error(err);err?.message==="dates"?toast("تاريخ النهاية قبل البداية"):dbErr(err,"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
-$("adsList").addEventListener("change",async e=>{const s=e.target.closest("[data-adrep]");if(!s||!isAdmin)return;
+$("adsList").addEventListener("change",async e=>{const l=e.target.closest("[data-adlay]");if(l&&isAdmin){
+    const{error}=await sb.from("directory_ads").update({layout:l.value}).eq("id",l.dataset.adlay);if(error)return dbErr(error,"تعذّر الحفظ");toast("تم تغيير شكل الإعلان");return loadAds()}
+  const s=e.target.closest("[data-adrep]");if(!s||!isAdmin)return;
   const{error}=await sb.from("directory_ads").update({repeats:+s.value}).eq("id",s.dataset.adrep);if(error)return dbErr(error,"تعذّر الحفظ");toast("صار يظهر "+s.value+" مرات في الدورة");await loadAds()});
-$("adsList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!isAdmin)return;
+$("adsList").addEventListener("click",async e=>{const pb=e.target.closest("[data-adpics]");if(pb&&isAdmin){
+    const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.multiple=true;
+    inp.onchange=async()=>{if(!inp.files.length)return;toast("جاري رفع الصور…");try{const up=await uploadAdImages([...inp.files]);
+      const lay=up.ratio>=1.6?"wide":(up.ratio<=0.9||up.urls.length>1)?"tall":"classic";
+      const{error}=await sb.from("directory_ads").update({images:up.urls,image_url:up.urls[0],layout:lay}).eq("id",pb.dataset.adpics);if(error)throw error;
+      toast(`تم تغيير الصور (${lay==="wide"?"عرضي":lay==="tall"?"طولي":"عادي"})`);await loadAds()}catch(err){dbErr(err,"تعذّر رفع الصور")}};
+    inp.click();return}const b=e.target.closest("button");if(!b||!isAdmin)return;
   const id=b.dataset.adlink||b.dataset.adext||b.dataset.adtog||b.dataset.addel,r=DBADS.find(x=>x.id===id);if(!r)return;
   if(b.dataset.adlink)return copy(`${location.origin}/#ad-${r.id}`,"تم نسخ رابط المعلن");
   let q;if(b.dataset.adext)q=sb.from("directory_ads").update({ends_on:plus(r.ends_on<today()?today():r.ends_on,7)}).eq("id",id);
