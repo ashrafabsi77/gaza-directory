@@ -134,7 +134,13 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adimg{width:84px;height:64px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.2);display:block}
 .adimg img,.adimg svg{width:100%;height:100%;object-fit:cover;display:block}
 .adtop .adimg{width:120px;height:88px}
-.adslot{break-inside:avoid}
+.adslot{break-inside:avoid;column-span:all;margin:6px 0 18px}
+.adslot .ad{min-height:150px;padding:20px 24px;gap:20px;box-shadow:0 10px 28px -14px rgba(0,0,0,.45)}
+.adslot .adimg{width:180px;height:120px;border-radius:14px}
+.adslot .ad b{font-size:clamp(20px,2.8vw,30px)}
+.adslot .ad span.s{font-size:16px}
+.adslot .ad .go{padding:12px 20px;font-size:17px}
+.adslot .ad .tag{font-size:13px;padding:2px 10px}
 .ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
 .ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
 .ad span.s{font-size:14px;opacity:.9}
@@ -165,7 +171,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
 @media(max-width:900px){.adside{display:none}}
 @media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}.adtop .adimg{width:84px;height:64px}}
+@media(max-width:700px){.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .adimg{width:110px;height:84px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}.adtop .adimg{width:84px;height:64px}}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 dialog{border:0;padding:0;border-radius:22px;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
