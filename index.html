@@ -28,6 +28,10 @@ button,input{font:inherit}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
 .cover{background:var(--or);color:var(--cover-ink);position:relative;overflow:hidden}
+.adminbtn{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#1a120b;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.adminbtn:hover{background:#000}
+.cover>.wrap{padding-top:44px}
+@media(max-width:560px){.adminbtn{top:10px;left:10px;min-height:38px;padding:0 12px;font-size:13px}}
 .cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .ed{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--cover-ink);color:var(--or);padding:4px 12px;border-radius:999px}
 h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 10px;text-wrap:balance}
@@ -207,6 +211,7 @@ dialog{max-height:calc(100svh - 32px)}
 </head>
 <body>
 <header class="band cover">
+  <button type="button" class="adminbtn" id="adminLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>دخول الإدارة</button>
   <div class="wrap">
     <div>
       <span class="ed">الطبعة الأولى · تنفيذ بي أون لاين</span>
@@ -289,7 +294,6 @@ dialog{max-height:calc(100svh - 32px)}
   <div class="wrap">
     <span><b style="color:var(--ink)">دليل قطاع غزة التجاري 2027</b> · تنفيذ شركة بي أون لاين لتكنولوجيا المعلومات</span>
     <span>للتواصل والإضافة: <span class="phone">0567603375</span></span>
-    <button type="button" class="linky" id="adminLink" hidden>دخول الإدارة</button>
   </div>
 </footer>
 
@@ -561,26 +565,25 @@ let penFor=null;
 const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.82)};im.onerror=rej;im.src=URL.createObjectURL(f)});
 async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;adminId=null;
   if(u){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();isAdmin=p?.role==="ADMIN";adminId=u.id;if(!isAdmin){await sb.auth.signOut();toast("هذا الحساب ليس حساب مدير")}}
-  $("adminbar").hidden=!isAdmin;render()}
+  $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;render()}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 async function initSupa(){
   if(!SUPA.key)return;
   await new Promise((r,j)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}).catch(()=>{});
   if(!window.supabase)return;
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
-  $("adminLink").hidden=false;
   const{data}=await sb.from("directory_photos").select("business_id,url");(data||[]).forEach(r=>OVR[r.business_id]=r.url);
   await loadEntries();
   await checkAdmin();await loadAds();
 }
-$("adminLink").addEventListener("click",()=>{$("lerr").textContent="";$("login").showModal()});
+$("adminLink").addEventListener("click",()=>{if(!sb)return toast("جاري الاتصال… انتظر ثانية وحاول مرة أخرى");$("lerr").textContent="";$("login").showModal()});
 document.querySelector("[data-lclose]").addEventListener("click",()=>$("login").close());
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("lerr").textContent="";
   const code=$("lcode").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim().replace(/\s+/g,"").toLowerCase();
   const{error}=await sb.auth.signInWithPassword({email:code+"@users.ronaq.app",password:$("lpass").value});
   if(error){$("lerr").textContent="الكود أو كلمة السر غير صحيحة";return}
   $("lpass").value="";$("login").close();await checkAdmin();if(isAdmin)toast("أهلاً بك — اضغط القلم الذهبي على أي صورة")});
-$("logout").addEventListener("click",async()=>{await sb.auth.signOut();isAdmin=false;$("adminbar").hidden=true;render();toast("تم الخروج")});
+$("logout").addEventListener("click",async()=>{await sb.auth.signOut();isAdmin=false;$("adminbar").hidden=true;$("adminLink").hidden=false;render();toast("تم الخروج")});
 document.addEventListener("click",e=>{const p=e.target.closest("[data-pen]");if(!p)return;e.preventDefault();e.stopImmediatePropagation();penFor=p.dataset.pen;$("penFile").value="";$("penFile").click()},true);
 $("penFile").addEventListener("change",async()=>{const f=$("penFile").files[0];if(!f||!penFor||!isAdmin)return;
   try{toast("جاري رفع الصورة…");const blob=await compress(f);const path=`${adminId}/directory/${penFor}-${Date.now()}.jpg`;
