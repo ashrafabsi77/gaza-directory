@@ -71,6 +71,10 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .adform label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .adform .wide{grid-column:1/-1}
+.pickbox{display:grid;gap:8px;background:color-mix(in srgb,var(--sea) 8%,transparent);border:1px dashed color-mix(in srgb,var(--sea) 45%,transparent);border-radius:14px;padding:12px}
+.pickbox select,.hrs select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
+.pthumb{width:56px;height:42px;border-radius:8px;overflow:hidden;flex:none;display:block}.pthumb img,.pthumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.hrs{display:grid;gap:4px}.hh{display:grid;gap:2px;font-size:13px;color:var(--mute)}
 .adform input,.adform select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px}
 .adrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
 .adrow .sw{width:14px;height:40px;border-radius:6px}
@@ -299,11 +303,14 @@ dialog{max-height:calc(100svh - 32px)}
  <label>المكان<select id="f_slot"><option value="top">البانر الرئيسي</option><option value="side">الإعلان الجانبي</option><option value="cat">إعلان داخل القسم</option><option value="gov">إعلان المحافظة</option></select></label>
  <label id="w_cat" hidden>القسم<select id="f_cat"></select></label>
  <label id="w_gov" hidden>المحافظة<select id="f_gov"></select></label>
+ <div class="wide pickbox"><b style="font-size:15px">اختر المحل المعلن (اختياري)</b><small style="color:var(--mute)">اختر القسم ثم المحل، فتُملأ بياناته تلقائياً وتضيف أنت تفاصيل الإعلان فقط.</small>
+  <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px"><label>القسم<select id="p_cat"><option value="">— اختر القسم —</option></select></label><label>المحل<select id="p_biz" disabled><option value="">— اختر المحل —</option></select></label></div>
+  <div id="p_sel" hidden style="display:flex;align-items:center;gap:10px"><span id="p_thumb" class="pthumb"></span><span id="p_info" style="flex:1;font-size:14px"></span><button type="button" class="btn ghost" id="p_clear" style="min-height:34px">إلغاء الاختيار</button></div></div>
  <label class="wide">اسم المعلن أو العنوان<input id="f_title" required maxlength="60" placeholder="مثلاً: مطعم الميناء"></label>
  <label class="wide">سطر العرض<input id="f_sub" maxlength="90" placeholder="مثلاً: وجبة العائلة بـ 45 ₪ وتوصيل مجاني"></label>
  <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
  <label>أو رابط صفحته<input id="f_link" dir="ltr" type="url" placeholder="https://facebook.com/..."></label>
- <label>صورة الإعلان<input id="f_img" type="file" accept="image/*"></label>
+ <label>صورة الإعلان<input id="f_img" type="file" accept="image/*"><small id="f_imgnote" style="color:var(--mute)"></small></label>
  <label>لون الإعلان<input id="f_color" type="color" value="#7048e8"></label>
  <label>من تاريخ<input id="f_from" type="date" required></label>
  <label>حتى تاريخ<input id="f_to" type="date" required></label>
@@ -319,7 +326,7 @@ dialog{max-height:calc(100svh - 32px)}
  <label>المنطقة<input id="b_area" list="b_areas" maxlength="40" placeholder="مثلاً: الرمال"><datalist id="b_areas"></datalist></label>
  <label>الشارع والعنوان<input id="b_street" maxlength="120" placeholder="مثلاً: شارع عمر المختار، قرب البنك"></label>
  <label>رقم الهاتف أو الواتساب<input id="b_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
- <label>ساعات العمل<input id="b_hours" maxlength="40" placeholder="9:00 ص – 9:00 م"></label>
+ <div class="hrs"><span style="font-size:14px;color:var(--mute)">ساعات العمل</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="hh">من<select id="h_from"></select></label><label class="hh">إلى<select id="h_to"></select></label><label class="hh" style="flex-direction:row;display:flex;align-items:center;gap:6px"><input type="checkbox" id="h_24"> 24 ساعة</label></div></div>
  <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
  <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
  <label>فيسبوك<input id="b_fb" dir="ltr" placeholder="رابط الصفحة أو اسمها"></label>
@@ -417,7 +424,7 @@ const adHtml=a=>{
     return `<a class="ad" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.img?`<span class="adimg"><img alt="" src="${esc(a.img)}"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
   const b=DATA.find(x=>x.id===a.biz)||S_DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg">${pic(b,600)}</span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
 let DBADS=[];
-const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,phone:r.phone,link:r.link,real:true});
+const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,phone:r.phone,link:r.link,biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
 function mergeDbAds(){const live=DBADS.filter(r=>r.active&&r.starts_on<=today()&&r.ends_on>=today()).map(fromDb);
   const slots=new Set(live.map(a=>a.slot));buildAds();ADS=[...ADS.filter(a=>!slots.has(a.slot)),...live];
   {const t=targetAd(),a=t&&live.find(x=>x.id===t);if(a?.cat)state.cat=a.cat;if(a?.gov)state.gov=a.gov}
@@ -595,10 +602,11 @@ document.querySelector("[data-adclose]").addEventListener("click",()=>$("adsAdmi
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;$("f_save").disabled=true;
   try{let image_url=null;const f=$("f_img").files[0];
     if(f){const blob=await compress(f),path=`${adminId}/directory/ad-${Date.now()}.jpg`;const up=await sb.storage.from("banners").upload(path,blob,{contentType:"image/jpeg"});if(up.error)throw up.error;image_url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl}
-    const slot=$("f_slot").value,row={slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value};
+    if(!image_url&&pickBiz)image_url=photoUrl(pickBiz,800);
+    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value};
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
-    $("adForm").reset();$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
+    $("adForm").reset();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
   catch(err){toast(err?.message==="dates"?"تاريخ النهاية قبل البداية":"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
 $("adsList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b||!isAdmin)return;
   const id=b.dataset.adlink||b.dataset.adext||b.dataset.adtog||b.dataset.addel,r=DBADS.find(x=>x.id===id);if(!r)return;
@@ -620,9 +628,10 @@ $("b_gov").addEventListener("change",syncAreas);
 const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null};
 function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
-  if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";$("b_hours").value=b.hours||"";
+  if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
     $("b_loc").value=`${b.lat},${b.lng}`;$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;if(state.gov!=="all")$("b_gov").value=state.gov}
+  if(!b)setHours("9:00 ص – 10:00 م");
   $("b_locmsg").textContent="";syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
 document.querySelector("[data-bizclose]").addEventListener("click",()=>$("bizDlg").close());
@@ -635,7 +644,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   $("b_save").disabled=true;
   try{const id=bizFor||newId("n"),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
-      phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:$("b_hours").value.trim()||null,
+      phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:getHours(),
       lat:ll?ll[0]:(old?old.lat:null),lng:ll?ll[1]:(old?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
     const{error}=await sb.from("directory_businesses").upsert(row);if(error)throw error;
@@ -662,6 +671,30 @@ $("catList").addEventListener("click",async e=>{const b=e.target.closest("button
   else{if(DATA.some(x=>x.cat===id))return toast("في هذا القسم محلات. انقلها إلى قسم آخر أو احذفها أولاً");if(!confirm(`حذف قسم «${catBy[id].n}»؟`))return;
     const{error}=await sb.from("directory_categories").upsert(catRow(id,{hidden:true}));if(error)return toast("تعذّر الحذف");toast("تم حذف القسم")}
   await loadEntries()});
+/* ---------- Working-hours picker: choose the hour instead of typing it ---------- */
+const HSTEPS=[];for(let m=0;m<24*60;m+=30)HSTEPS.push(m);
+const hLabel=m=>{let h=Math.floor(m/60),mm=String(m%60).padStart(2,"0"),pm=h>=12;h=h%12||12;return `${h}:${mm} ${pm?"م":"ص"}`};
+$("h_from").innerHTML=$("h_to").innerHTML=HSTEPS.map(m=>`<option value="${m}">${hLabel(m)}</option>`).join("");
+const setHours=t=>{const all=/24/.test(t||"");$("h_24").checked=all;
+  const parts=(t||"").split(/[–-]/).map(x=>x.trim()),toM=x=>{const r=x&&x.match(/(\d{1,2}):(\d{2})\s*([صم])/);if(!r)return null;let h=+r[1]%12;if(r[3]==="م")h+=12;return h*60+ +r[2]};
+  const f=toM(parts[0]),e=toM(parts[1]);$("h_from").value=String(f??540);$("h_to").value=String(e??1320);syncH()};
+const syncH=()=>{$("h_from").disabled=$("h_to").disabled=$("h_24").checked};
+$("h_24").addEventListener("change",syncH);
+const getHours=()=>$("h_24").checked?"24 ساعة":`${hLabel(+$("h_from").value)} – ${hLabel(+$("h_to").value)}`;
+/* ---------- Ads manager: pick the advertiser from the directory ---------- */
+let pickBiz=null;
+const fillPickCats=()=>{$("p_cat").innerHTML=`<option value="">— اختر القسم —</option>`+CATS.map(c=>`<option value="${c.id}">${esc(c.n)} (${DATA.filter(b=>b.cat===c.id).length})</option>`).join("")};
+$("p_cat").addEventListener("change",()=>{const c=$("p_cat").value,list=DATA.filter(b=>b.cat===c).sort((a,b)=>a.name.localeCompare(b.name,"ar"));
+  $("p_biz").innerHTML=`<option value="">— اختر المحل —</option>`+list.map(b=>`<option value="${b.id}">${esc(b.name)} · ${esc(govBy[b.gov].n)}</option>`).join("");$("p_biz").disabled=!c});
+function choosePick(id){const b=DATA.find(x=>x.id===id);pickBiz=b||null;$("p_sel").hidden=!b;if(!b){$("f_imgnote").textContent="";return}
+  $("f_title").value=b.name;$("f_phone").value=b.phone||"";$("f_color").value=catBy[b.cat].c;
+  $("f_cat").value=b.cat;$("f_gov").value=b.gov;
+  $("p_thumb").innerHTML=pic(b,160);$("p_info").innerHTML=`<b>${esc(b.name)}</b><br><span style="color:var(--mute)">${esc(catBy[b.cat].n)} · ${esc([addrOf(b),govBy[b.gov].n].filter(Boolean).join("، "))}${b.phone?" · "+fmtPhone(b.phone):""}</span>`;
+  $("f_imgnote").textContent=photoUrl(b,600)?"تُستخدم صورة المحل تلقائياً إن لم تختر صورة":"";
+  $("f_sub").focus()}
+$("p_biz").addEventListener("change",()=>choosePick($("p_biz").value));
+$("p_clear").addEventListener("click",()=>{choosePick(null);$("p_cat").value="";$("p_biz").innerHTML=`<option value="">— اختر المحل —</option>`;$("p_biz").disabled=true});
+$("openAds").addEventListener("click",()=>{fillPickCats();choosePick(null);$("p_biz").disabled=true});
 initSupa();
 }
 </script>
