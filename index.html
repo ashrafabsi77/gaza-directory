@@ -211,7 +211,7 @@ dialog{max-height:calc(100svh - 32px)}
 </head>
 <body>
 <header class="band cover">
-  <button type="button" class="adminbtn" id="adminLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>دخول الإدارة</button>
+  <button type="button" class="adminbtn" id="adminLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>دخول الموظفين</button>
   <div class="wrap">
     <div>
       <span class="ed">الطبعة الأولى · تنفيذ بي أون لاين</span>
@@ -298,7 +298,7 @@ dialog{max-height:calc(100svh - 32px)}
 </footer>
 
 <dialog id="card" aria-labelledby="cardName"></dialog>
-<dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الإدارة</h3><p style="margin:0;color:var(--mute);font-size:14px">بكود حساب المدير وكلمة السر في أفراح غزة.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
+<dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
 <div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="logout">خروج</button></div>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
@@ -530,7 +530,7 @@ function openCard(id){
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button><button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button><button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button></div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
@@ -563,9 +563,17 @@ render();
 /* ---------- Golden pen ---------- */
 let penFor=null;
 const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.82)};im.onerror=rej;im.src=URL.createObjectURL(f)});
-async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;adminId=null;
-  if(u){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();isAdmin=p?.role==="ADMIN";adminId=u.id;if(!isAdmin){await sb.auth.signOut();toast("هذا الحساب ليس حساب مدير")}}
-  $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;render()}
+/* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الهيكل والصلاحيات). */
+const SITE="gaza-directory";let canManage=false,canAds=false;
+async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;adminId=null;
+  if(u){adminId=u.id;let r=null;
+    const res=await sb.rpc("my_staff_role");if(!res.error)r=(res.data||[])[0]||null;
+    if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();if(p?.role==="ADMIN")r={level:1,all_sites:true,sites:[]}}
+    const lv=r?.level??99,onSite=!!r&&(lv<=3||r.all_sites||(r.sites||[]).includes(SITE));
+    isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&r.department==="marketing");
+    if(!isAdmin){await sb.auth.signOut();toast("ليست لك صلاحية على هذا الموقع. اطلبها من مديرك في بوابة الموظفين")}}
+  $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
+  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;render()}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 async function initSupa(){
   if(!SUPA.key)return;
