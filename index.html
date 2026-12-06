@@ -156,20 +156,20 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adtop .ad b{font-size:clamp(24px,3.4vw,40px)}
 .adtop .ad span.s{font-size:clamp(15px,1.6vw,19px)}
 .adtop .ad .go{padding:12px 22px;font-size:18px}
-/* Real ads: the picture leads at its own shape (never cropped) and the ad grows to fit it; the words stay small beside or under it. */
-.ad.R{grid-template-columns:minmax(0,1fr) minmax(140px,220px);align-items:stretch;padding:12px;gap:14px;min-height:0}
-.ad.R .adimg,.ad.R .adimgs{grid-column:1;grid-row:1/3;width:100%;height:auto;background:none;overflow:visible;border-radius:12px;align-self:center}
-.ad.R .adimg img{width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:12px;display:block}
-.ad.R .adimgs{display:flex;gap:8px;align-items:flex-start;justify-content:center}
-.ad.R .adimgs img{flex:1 1 0;min-width:0;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:10px;display:block}
-.ad.R.L-tall .adimg{max-width:340px;justify-self:center}
-.ad.R .adtxt{grid-column:2;align-self:end}
+/* Real ads keep a fixed size so the page never jumps. Pictures sit inside it whole, at their own shape:
+   up to 2 wide pictures or up to 4 upright ones side by side. Words take at most a quarter of the banner. */
+.ad.R{grid-template-columns:minmax(0,3fr) minmax(0,1fr);align-items:stretch;padding:12px;gap:14px;min-height:0;overflow:hidden}
+.ad.R .adimg,.ad.R .adimgs{grid-column:1;grid-row:1/3;display:flex;gap:8px;justify-content:center;align-items:center;width:100%;height:100%;min-height:0;background:none;overflow:hidden;border-radius:12px}
+.ad.R .adimg img,.ad.R .adimgs img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:contain;border-radius:10px;display:block}
+.ad.R.L-wide .adimgs img:nth-child(n+3){display:none}
+.ad.R .adtxt{grid-column:2;align-self:end;min-width:0}
 .ad.R .go{grid-column:2;align-self:start;justify-self:start;padding:8px 14px;font-size:15px;display:block}
-.ad.R b{font-size:clamp(17px,1.8vw,22px)}
+.ad.R b{font-size:clamp(16px,1.7vw,22px)}
 .ad.R span.s{font-size:14px}
-.adslot .ad.R,.adside .ad.R{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:none}
-.adslot .ad.R .adimg,.adslot .ad.R .adimgs,.adside .ad.R .adimg,.adside .ad.R .adimgs{grid-column:1/-1;grid-row:auto;height:auto}
-.adslot .ad.R .adtxt,.adside .ad.R .adtxt{grid-column:1}.adslot .ad.R .go,.adside .ad.R .go{grid-column:2;align-self:center}
+.adtop .ad.R{height:260px}
+.adside .ad.R,.adslot .ad.R{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:170px auto;height:auto}
+.adside .ad.R .adimg,.adside .ad.R .adimgs,.adslot .ad.R .adimg,.adslot .ad.R .adimgs{grid-column:1/-1;grid-row:1}
+.adside .ad.R .adtxt,.adslot .ad.R .adtxt{grid-column:1;grid-row:2}.adside .ad.R .go,.adslot .ad.R .go{grid-column:2;grid-row:2;align-self:center}
 .adform .previews{display:flex;gap:6px;flex-wrap:wrap}.adform .previews img{height:70px;width:auto;border-radius:6px;border:1px solid var(--rule)}
 .ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
 .ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
@@ -201,7 +201,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
 @media(max-width:900px){.adside{display:none}}
 @media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.adtop .ad.R{grid-template-columns:minmax(0,1fr) auto}.adtop .ad.R .adimg,.adtop .ad.R .adimgs{grid-column:1/-1;grid-row:auto}.adtop .ad.R .adtxt{grid-column:1}.adtop .ad.R .go{grid-column:2;align-self:center}.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
+@media(max-width:700px){.adtop .ad.R{height:250px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto}.adtop .ad.R .adimg,.adtop .ad.R .adimgs{grid-column:1/-1;grid-row:1}.adtop .ad.R .adtxt{grid-column:1;grid-row:2}.adtop .ad.R .go{grid-column:2;grid-row:2;align-self:center}.ad.R b{font-size:16px}.ad.R span.s{font-size:12px}.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 dialog{border:0;padding:0;border-radius:22px;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -446,13 +446,13 @@ function buildAds(){
 }
 const adHtml=a=>{
   if(a.real){const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
-    return `<a class="ad R${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:(a.imgs.length>1?" L-tall":"")}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.imgs.length>1?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}">`).join("")}</span>`:a.imgs.length?`<span class="adimg"><img alt="" src="${esc(a.imgs[0])}" onload="adFit(this)"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
+    return `<a class="ad R${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:""}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.imgs.length>1?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}" onload="adFit(this)">`).join("")}</span>`:a.imgs.length?`<span class="adimg"><img alt="" src="${esc(a.imgs[0])}" onload="adFit(this)"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
   const b=DATA.find(x=>x.id===a.biz)||S_DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg">${pic(b,600)}</span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
 let DBADS=[];
 const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,imgs:(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).slice(0,4),lay:r.layout||"auto",phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
 /* «تلقائي»: a single picture decides the shape from its own width and height. */
 window.adFit=im=>{const ad=im.closest(".ad");if(!ad||ad.classList.contains("L-wide")||ad.classList.contains("L-tall"))return;
-  const r=im.naturalWidth/im.naturalHeight;ad.classList.add(r<0.95?"L-tall":"L-wide")};
+  if(im!==im.parentNode.firstElementChild)return;const r=im.naturalWidth/im.naturalHeight;ad.classList.add(r<0.95?"L-tall":"L-wide")};
 /* Uploads up to 4 ad pictures; returns their links and the first picture's width/height ratio. */
 const imgRatio=f=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.width/im.height);im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
 async function uploadAdImages(files){const urls=[];let ratio=null;
@@ -590,7 +590,7 @@ rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);
 render();
 /* ---------- Golden pen ---------- */
 let penFor=null;
-const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.82)};im.onerror=rej;im.src=URL.createObjectURL(f)});
+const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.88)};im.onerror=rej;im.src=URL.createObjectURL(f)});
 /* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الهيكل والصلاحيات). */
 const SITE="gaza-directory";let canManage=false,canAds=false;
 async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;adminId=null;
