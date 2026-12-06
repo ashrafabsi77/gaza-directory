@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Be Online — مشاهد فيديو الشركة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Scenes for the company video, one per ?s=N, drawn at 1764×992 (16:9) and filmed frame by frame. */
+:root{--g:#00463c;--g2:#00634f;--lime:#e6f5c8;--coral:#ff6f59;--paper:#f6f8f4;--ink:#0f1a17}
+*{box-sizing:border-box;margin:0}
+html,body{width:1764px;height:992px;overflow:hidden}
+body{font-family:"Readex Pro",Tahoma,sans-serif;background:var(--g);color:#fff}
+.scene{position:absolute;inset:0;display:none;padding:90px 110px}
+.scene.on{display:flex}
+.col{flex-direction:column;justify-content:center;gap:28px}
+h1{font-size:104px;line-height:1.1;font-weight:700}
+h2{font-size:76px;line-height:1.15;font-weight:700}
+p.big{font-size:44px;line-height:1.5;color:var(--lime);max-width:1350px}
+.tag{align-self:flex-start;background:var(--coral);color:#2a0c05;font-weight:700;font-size:34px;padding:10px 28px;border-radius:16px}
+.logo{display:flex;align-items:center;gap:22px;font-size:40px;font-weight:700;color:var(--lime)}
+.logo i{width:86px;height:86px;border-radius:24px;background:var(--lime);color:var(--g);display:grid;place-items:center;font-style:normal;font-size:50px}
+.date{font-size:230px;font-weight:700;line-height:1;letter-spacing:4px}
+.line{display:flex;align-items:center;margin-top:30px}
+.dot{width:54px;height:54px;border-radius:50%;background:var(--g);border:10px solid var(--lime);flex:none}
+.dot.on{background:var(--coral);border-color:#fff;width:74px;height:74px}
+.bar{flex:1;height:14px;background:rgba(230,245,200,.35)}.bar.on{background:var(--coral)}
+/* site showcase: a live site inside a browser frame, caption beside it */
+.show{gap:60px;align-items:center}
+.show .txt{flex:0 0 520px;display:flex;flex-direction:column;gap:22px}
+.show .txt h2{font-size:64px}
+.show .txt p{font-size:34px;line-height:1.5;color:var(--lime)}
+.show .txt .url{direction:ltr;text-align:right;font-size:28px;color:#fff;opacity:.85}
+.browser{flex:1;height:800px;border-radius:26px;background:#fff;overflow:hidden;box-shadow:0 30px 80px -30px rgba(0,0,0,.7);display:flex;flex-direction:column}
+.browser .chrome{height:54px;background:#e9ece8;display:flex;align-items:center;gap:10px;padding:0 20px;direction:ltr}
+.browser .chrome i{width:14px;height:14px;border-radius:50%;background:#c9cec8}
+.browser .chrome span{flex:1;margin-left:16px;background:#fff;border-radius:10px;height:32px;line-height:32px;padding:0 16px;font-size:18px;color:#444;font-family:Arial,sans-serif}
+.browser iframe{flex:1;width:100%;border:0}
+.phone{width:400px;height:800px;border-radius:56px;background:#0f1a17;padding:16px;flex:none}
+.phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#fff}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%}
+.grid div{background:rgba(230,245,200,.1);border:2px solid rgba(230,245,200,.25);border-radius:22px;padding:24px 26px;font-size:32px;font-weight:600}
+.grid div small{display:block;font-size:22px;font-weight:400;color:var(--lime);margin-top:6px}
+.grid div.now{background:var(--coral);color:#2a0c05;border-color:var(--coral)}.grid div.now small{color:#2a0c05}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;width:100%}
+.cards div{background:rgba(230,245,200,.1);border-radius:30px;padding:44px 40px;display:flex;flex-direction:column;gap:14px}
+.cards b{font-size:46px}.cards span{font-size:30px;line-height:1.5;color:var(--lime)}
+.cards .ic{font-size:72px;line-height:1}
+.wa{display:flex;align-items:center;gap:26px;background:#1faa53;border-radius:30px;padding:26px 44px;align-self:flex-start;font-size:72px;font-weight:700;direction:ltr}
+.light{background:var(--paper);color:var(--ink)}
+</style>
+</head>
+<body>
+<!-- 1 -->
+<section class="scene col">
+  <div class="logo"><i>B</i>بي أون لاين لتكنولوجيا المعلومات · غزة</div>
+  <h1>مواقع تغطي احتياجات<br>المواطن اليومية في قطاع غزة</h1>
+  <p class="big">لكل مجال من حياة الناس موقع خاص به، والمواقع كلها مرتبطة ببعضها.</p>
+</section>
+<!-- 2 -->
+<section class="scene col">
+  <span class="tag">الانطلاقة</span>
+  <div class="date">1 / 1 / 2027</div>
+  <p class="big">نبدأ بموقعين جاهزين، ثم موقع جديد كل أسبوع إن شاء الله.</p>
+  <div class="line"><div class="dot on"></div><div class="bar on" style="flex:.5"></div><div class="dot"></div><div class="bar"></div><div class="dot"></div><div class="bar"></div><div class="dot"></div><div class="bar"></div><div class="dot"></div><div class="bar"></div><div class="dot"></div></div>
+</section>
+<!-- 3 -->
+<section class="scene show">
+  <div class="txt"><span class="tag">الموقع الأول</span><h2>دليل قطاع غزة التجاري 2027</h2><p>كل محل وشركة وحرفة في المحافظات الخمس، بالصور والعنوان والهاتف والخريطة.</p><div class="url">daleel-gaza-2027.vercel.app</div></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>daleel-gaza-2027.vercel.app</span></div><iframe data-src="https://daleel-gaza-2027.vercel.app/"></iframe></div>
+</section>
+<!-- 4 -->
+<section class="scene show">
+  <div class="txt"><span class="tag">الموقع الثاني</span><h2>أفراح غزة</h2><p>كل ما يحتاجه العرس والمناسبة في مكان واحد: صالات، كوافيرات، تصوير، زفة وضيافة.</p><div class="url">afrah-gaza.vercel.app</div></div>
+  <div class="browser"><div class="chrome"><i></i><i></i><i></i><span>afrah-gaza.vercel.app</span></div><iframe data-src="https://afrah-gaza.vercel.app/"></iframe></div>
+</section>
+<!-- 5 -->
+<section class="scene show" style="justify-content:center">
+  <div class="txt"><h2>تعمل على الجوال</h2><p>مواقع خفيفة وسريعة، تعمل حتى على الإنترنت الضعيف.</p></div>
+  <div class="phone"><iframe data-src="https://daleel-gaza-2027.vercel.app/"></iframe></div>
+  <div class="phone"><iframe data-src="https://afrah-gaza.vercel.app/vendors"></iframe></div>
+</section>
+<!-- 6 -->
+<section class="scene col">
+  <h2>موقع جديد كل أسبوع</h2>
+  <div class="grid">
+    <div class="now">دليل غزة + أفراح غزة<small>1 يناير 2027</small></div>
+    <div>عيادات الأطباء<small>العيادات والمختبرات</small></div>
+    <div>مأكولات غزة الطيبة<small>المطاعم والمطابخ</small></div>
+    <div>صنع في غزة<small>منتجات سيدات الأعمال</small></div>
+    <div>حِرَف غزة<small>سباكة، كهرباء، نجارة</small></div>
+    <div>مولات ومتاجر غزة<small>المولات والسوبرماركت</small></div>
+    <div>خضار وفواكه غزة<small>الخضار والفواكه</small></div>
+    <div>مراكز غزة التعليمية<small>الدورات والمراكز</small></div>
+    <div>المحامون والاستشارات<small>الخدمات القانونية</small></div>
+    <div>المكاتب الهندسية<small>المهندسون والمكاتب</small></div>
+    <div>النقل واللوجستيات<small>النقل والتوصيل</small></div>
+    <div>والمزيد تباعاً<small>عقارات، جامعات، جوالات…</small></div>
+  </div>
+</section>
+<!-- 7 -->
+<section class="scene col">
+  <h2>شبكة واحدة للمواطن والتاجر</h2>
+  <div class="cards">
+    <div><span class="ic">🔑</span><b>كود واحد</b><span>يدخل به المستخدم كل مواقع الشبكة.</span></div>
+    <div><span class="ic">⭐</span><b>نقاط ورصيد</b><span>نقاط مع كل شراء تتحول إلى رصيد في المحفظة.</span></div>
+    <div><span class="ic">🏪</span><b>للتاجر</b><span>صفحة احترافية بصوره وعنوانه وروابطه، توصله لزبائن جدد.</span></div>
+  </div>
+</section>
+<!-- 8 -->
+<section class="scene col">
+  <h2>انضم إلى الشبكة قبل الانطلاق</h2>
+  <p class="big">تاجر، صاحب مهنة أو صاحب خدمة؟ سجّل نشاطك الآن.</p>
+  <div class="wa"><svg width="80" height="80" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.7 15l-1.3 5 5.1-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.1-4.7-4.1-4.8-4.3-.1-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.3.1.2.1.8-.1 1.4Z"/></svg>0567603375</div>
+  <p class="big" style="color:#fff">بي أون لاين لتكنولوجيا المعلومات</p>
+</section>
+<script>
+const n=+(new URLSearchParams(location.search).get("s")||1),sc=document.querySelectorAll(".scene")[n-1];
+if(sc){sc.classList.add("on");sc.querySelectorAll("iframe[data-src]").forEach(f=>f.src=f.dataset.src)}
+</script>
+</body>
+</html>
