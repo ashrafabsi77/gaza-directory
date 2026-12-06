@@ -170,6 +170,13 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adside .ad.R,.adslot .ad.R{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:170px auto;height:auto}
 .adside .ad.R .adimg,.adside .ad.R .adimgs,.adslot .ad.R .adimg,.adslot .ad.R .adimgs{grid-column:1/-1;grid-row:1}
 .adside .ad.R .adtxt,.adslot .ad.R .adtxt{grid-column:1;grid-row:2}.adside .ad.R .go,.adslot .ad.R .go{grid-column:2;grid-row:2;align-self:center}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.slot{position:relative;aspect-ratio:3/4;border-radius:10px;border:2px dashed var(--rule);display:grid;place-items:center;background:var(--bg);overflow:hidden}
+.slot img{width:100%;height:100%;object-fit:contain;background:#f3efe8}
+.slot button.add{all:unset;cursor:pointer;display:grid;place-items:center;width:100%;height:100%;color:var(--mute);font-size:13px;text-align:center}
+.slot button.add b{display:block;font-size:28px;line-height:1}
+.slot button.x{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-weight:700;cursor:pointer}
+.slot .n{position:absolute;bottom:4px;right:6px;font-size:12px;background:rgba(0,0,0,.55);color:#fff;border-radius:6px;padding:0 6px}
 .adform .previews{display:flex;gap:6px;flex-wrap:wrap}.adform .previews img{height:70px;width:auto;border-radius:6px;border:1px solid var(--rule)}
 .ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
 .ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
@@ -331,9 +338,8 @@ dialog{max-height:calc(100svh - 32px)}
  <label class="wide">سطر العرض<input id="f_sub" maxlength="90" placeholder="مثلاً: وجبة العائلة بـ 45 ₪ وتوصيل مجاني"></label>
  <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
  <label>أو رابط صفحته<input id="f_link" dir="ltr" type="url" placeholder="https://facebook.com/..."></label>
- <label>صورة الإعلان (حتى 4 صور للنموذج الطولي)<input id="f_img" type="file" accept="image/*" multiple><small id="f_imgnote" style="color:var(--mute)"></small></label>
+ <div class="wide hrs"><span style="font-size:14px;color:var(--mute)">صور الإعلان — حتى 4 صور، أضفها واحدة واحدة من أي مكان <small id="f_imgnote"></small></span><div class="slots" id="f_slots"></div></div>
  <label>شكل الإعلان<select id="f_lay"><option value="auto">تلقائي حسب الصور</option><option value="wide">عرضي: صورة عريضة كاليافطة</option><option value="tall">طولي: صور طولية بجانب بعض</option></select></label>
- <div class="wide previews" id="f_prev"></div>
  <label>لون الإعلان<input id="f_color" type="color" value="#7048e8"></label>
  <label class="wide">عدد مرات ظهوره في الدورة الإعلانية<select id="f_rep"><option value="1">1 مرة</option><option value="2">2 مرات</option><option value="3">3 مرات</option><option value="4">4 مرات</option><option value="5">5 مرات</option><option value="6">6 مرات</option><option value="7">7 مرات</option><option value="8">8 مرات</option><option value="9">9 مرات</option><option value="10">10 مرات</option><option value="11">11 مرة</option><option value="12">12 مرة</option><option value="13">13 مرة</option><option value="14">14 مرة</option><option value="15">15 مرة</option><option value="16">16 مرة</option><option value="17">17 مرة</option><option value="18">18 مرة</option><option value="19">19 مرة</option><option value="20">20 مرة</option></select><small style="color:var(--mute)">مثلاً 5 مرات: يظهر الإعلان كأنه 5 إعلانات موزّعة بين باقي الإعلانات في كل دورة.</small></label>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">من تاريخ (يوم / شهر / سنة)</span><span class="dmy" data-for="f_from"></span><input id="f_from" type="hidden"></div>
@@ -361,6 +367,10 @@ dialog{max-height:calc(100svh - 32px)}
  <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال»</label>
  <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
 </form></div></dialog>
+<dialog id="picsDlg" aria-labelledby="picsT" style="max-width:min(560px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="picsT" style="margin:0;font-size:20px">صور الإعلان</h3><button type="button" class="btn ghost" data-picsclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<p style="margin:0;color:var(--mute);font-size:14px">أضف حتى 4 صور واحدة واحدة، واحذف ما لا تريده. الصور العرضية يظهر منها أول صورتين.</p>
+<div class="slots" id="e_slots"></div><button type="button" class="btn sea" id="e_save">حفظ الصور</button></div></dialog>
 <dialog id="catDlg" aria-labelledby="catT" style="max-width:min(640px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="catT" style="margin:0;font-size:22px">الأقسام</h3><button type="button" class="btn ghost" data-catclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="catForm" class="adform"><label class="wide">اسم القسم الجديد<input id="c_name" required maxlength="40" placeholder="مثلاً: محطات تحلية المياه"></label><label>اللون<input id="c_color" type="color" value="#0b7285"></label><button class="btn sea" type="submit">إضافة القسم</button></form>
@@ -638,7 +648,7 @@ const plus=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);retu
 function renderAdsAdmin(){
   const t=today(),stat=r=>!r.active?["موقوف","st-off"]:r.ends_on<t?["منتهٍ","st-off"]:r.starts_on>t?["يبدأ "+dmy(r.starts_on),""]:["يعمل","st-on"];
   const counts=Object.keys(SLOTN).map(k=>`${SLOTN[k]}: ${DBADS.filter(r=>r.slot===k&&stat(r)[0]==="يعمل").reduce((n,r)=>n+(r.repeats||1),0)}`).join(" · ");
-  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adlay="${esc(r.id)}" aria-label="شكل الإعلان">${[["auto","تلقائي"],["wide","عرضي"],["tall","طولي"]].map(([v,t])=>`<option value="${v}"${((r.layout==="wide"||r.layout==="tall")?r.layout:"auto")===v?" selected":""}>${t}</option>`).join("")}</select><button type="button" data-adpics="${esc(r.id)}">تغيير الصور</button><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
+  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adlay="${esc(r.id)}" aria-label="شكل الإعلان">${[["auto","تلقائي"],["wide","عرضي"],["tall","طولي"]].map(([v,t])=>`<option value="${v}"${((r.layout==="wide"||r.layout==="tall")?r.layout:"auto")===v?" selected":""}>${t}</option>`).join("")}</select><button type="button" data-adpics="${esc(r.id)}">الصور (${(r.images&&r.images.length)||(r.image_url?1:0)})</button><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
 }
 /* Dates as day / month / year: three lists that keep the hidden ISO field in step. */
 const dmy=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7)+"/"+iso.slice(0,4):"";
@@ -655,25 +665,21 @@ document.querySelectorAll(".dmy").forEach(box=>{const inp=$(box.dataset.for),y0=
 $("openAds").addEventListener("click",()=>{$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();renderAdsAdmin();$("adsAdmin").showModal()});
 document.querySelector("[data-adclose]").addEventListener("click",()=>$("adsAdmin").close());
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;$("f_save").disabled=true;
-  try{const up=await uploadAdImages([...$("f_img").files]);let image_url=up.urls[0]||null;
+  try{const up=await uploadAdImages(adPics.map(p=>p.file));let image_url=up.urls[0]||null;
     if(!image_url&&pickBiz)image_url=photoUrl(pickBiz,800);
     const layout=$("f_lay").value;
     const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls.length?up.urls:(image_url?[image_url]:[]),layout};
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
-    $("adForm").reset();$("f_prev").innerHTML="";choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
+    $("adForm").reset();adPics=[];drawAdPics();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
   catch(err){console.error(err);err?.message==="dates"?toast("تاريخ النهاية قبل البداية"):dbErr(err,"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
 $("adsList").addEventListener("change",async e=>{const l=e.target.closest("[data-adlay]");if(l&&isAdmin){
     const{error}=await sb.from("directory_ads").update({layout:l.value}).eq("id",l.dataset.adlay);if(error)return dbErr(error,"تعذّر الحفظ");toast("تم تغيير شكل الإعلان");return loadAds()}
   const s=e.target.closest("[data-adrep]");if(!s||!isAdmin)return;
   const{error}=await sb.from("directory_ads").update({repeats:+s.value}).eq("id",s.dataset.adrep);if(error)return dbErr(error,"تعذّر الحفظ");toast("صار يظهر "+s.value+" مرات في الدورة");await loadAds()});
 $("adsList").addEventListener("click",async e=>{const pb=e.target.closest("[data-adpics]");if(pb&&isAdmin){
-    const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.multiple=true;
-    inp.onchange=async()=>{if(!inp.files.length)return;toast("جاري رفع الصور…");try{const up=await uploadAdImages([...inp.files]);
-      const lay=up.urls.length>1?"tall":"auto";
-      const{error}=await sb.from("directory_ads").update({images:up.urls,image_url:up.urls[0],layout:lay}).eq("id",pb.dataset.adpics);if(error)throw error;
-      toast(`تم تغيير الصور (${up.urls.length} ${up.urls.length>1?"صور":"صورة"})`);await loadAds()}catch(err){dbErr(err,"تعذّر رفع الصور")}};
-    inp.click();return}const b=e.target.closest("button");if(!b||!isAdmin)return;
+    const r=DBADS.find(x=>x.id===pb.dataset.adpics);if(!r)return;editAd=r.id;
+    editPics=(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).slice(0,4).map(u=>({src:u}));drawEditPics();$("picsDlg").showModal();return}const b=e.target.closest("button");if(!b||!isAdmin)return;
   const id=b.dataset.adlink||b.dataset.adext||b.dataset.adtog||b.dataset.addel,r=DBADS.find(x=>x.id===id);if(!r)return;
   if(b.dataset.adlink)return copy(`${location.origin}/#ad-${r.id}`,"تم نسخ رابط المعلن");
   let q;if(b.dataset.adext)q=sb.from("directory_ads").update({ends_on:plus(r.ends_on<today()?today():r.ends_on,7)}).eq("id",id);
@@ -763,8 +769,22 @@ function choosePick(id){const b=DATA.find(x=>x.id===id);pickBiz=b||null;$("p_sel
   $("f_sub").focus()}
 $("p_biz").addEventListener("change",()=>choosePick($("p_biz").value));
 $("p_clear").addEventListener("click",()=>{choosePick(null);$("p_cat").value="";$("p_biz").innerHTML=`<option value="">— اختر المحل —</option>`;$("p_biz").disabled=true});
-$("f_img").addEventListener("change",()=>{const fs=[...$("f_img").files].slice(0,4);
-  $("f_prev").innerHTML=fs.map(f=>`<img alt="" src="${URL.createObjectURL(f)}">`).join("")+(fs.length?`<small style="align-self:center;color:var(--mute)">${fs.length} ${fs.length>1?"صور":"صورة"}${$("f_img").files.length>4?" (أول 4 فقط)":""}</small>`:"")});
+/* Four picture slots: each picture is added on its own (from anywhere) and sits beside the others. */
+const pickOne=()=>new Promise(r=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>r(i.files[0]||null);i.click()});
+function drawSlots(box,items,onAdd,onDel){
+  box.innerHTML=Array.from({length:4},(_,k)=>items[k]?`<div class="slot"><img alt="" src="${esc(items[k].src)}"><button type="button" class="x" data-del="${k}" aria-label="حذف الصورة">×</button><span class="n">${k+1}</span></div>`
+    :k===items.length?`<div class="slot"><button type="button" class="add" data-add><span><b>+</b>أضف صورة</span></button></div>`:`<div class="slot" style="opacity:.35"></div>`).join("");
+  box.onclick=e=>{const d=e.target.closest("[data-del]");if(d)return onDel(+d.dataset.del);if(e.target.closest("[data-add]"))onAdd()}}
+let adPics=[];
+const drawAdPics=()=>drawSlots($("f_slots"),adPics,async()=>{const f=await pickOne();if(!f)return;adPics.push({file:f,src:URL.createObjectURL(f)});drawAdPics()},k=>{adPics.splice(k,1);drawAdPics()});
+drawAdPics();
+let editPics=[],editAd=null;
+const drawEditPics=()=>drawSlots($("e_slots"),editPics,async()=>{const f=await pickOne();if(!f)return;toast("جاري رفع الصورة…");
+  try{const up=await uploadAdImages([f]);editPics.push({src:up.urls[0]});drawEditPics()}catch(err){dbErr(err,"تعذّر رفع الصورة")}},k=>{editPics.splice(k,1);drawEditPics()});
+document.querySelector("[data-picsclose]").addEventListener("click",()=>$("picsDlg").close());
+$("e_save").addEventListener("click",async()=>{if(!editAd||!isAdmin)return;const urls=editPics.map(p=>p.src);
+  const{error}=await sb.from("directory_ads").update({images:urls,image_url:urls[0]||null}).eq("id",editAd);if(error)return dbErr(error,"تعذّر الحفظ");
+  $("picsDlg").close();toast(`تم حفظ ${urls.length} ${urls.length===1?"صورة":"صور"}`);await loadAds()});
 $("openAds").addEventListener("click",()=>{fillPickCats();choosePick(null);$("p_biz").disabled=true});
 initSupa();
 }
