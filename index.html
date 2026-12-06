@@ -63,7 +63,8 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .thumb{width:96px;height:72px;border-radius:12px;overflow:hidden;display:block;background:var(--c)}
 .thumb svg,.shot svg{display:block;width:100%;height:100%}
 .thumb,.shot{position:relative}
-.thumb img,.shot img{display:block;width:100%;height:100%;object-fit:cover}
+.thumb img{display:block;width:100%;height:100%;object-fit:contain;background:#f3efe8}
+.shot img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#f3efe8}
 .mitha{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6}
 .shot .mitha{font-size:14px;bottom:10px;right:10px;padding:2px 12px}
 .pen{position:absolute;top:6px;left:6px;z-index:3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f7d774,#c9971c);color:#3b2a00;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;border:2px solid #fff}
@@ -77,7 +78,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adform .wide{grid-column:1/-1}
 .pickbox{display:grid;gap:8px;background:color-mix(in srgb,var(--sea) 8%,transparent);border:1px dashed color-mix(in srgb,var(--sea) 45%,transparent);border-radius:14px;padding:12px}
 .pickbox select,.hrs select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
-.pthumb{width:56px;height:42px;border-radius:8px;overflow:hidden;flex:none;display:block}.pthumb img,.pthumb svg{width:100%;height:100%;object-fit:cover;display:block}
+.pthumb{width:56px;height:42px;border-radius:8px;overflow:hidden;flex:none;display:block}.pthumb img,.pthumb svg{width:100%;height:100%;object-fit:contain;display:block;background:#f3efe8}
 .hrs{display:grid;gap:4px}#f_rep,#f_lay,.adrow .rep{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.adrow .rep{padding:4px 6px;font-size:13px;min-height:36px}.dmy{display:flex;gap:6px;align-items:center}.dmy select{border:1px solid var(--rule);border-radius:10px;padding:9px 8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.dmy b{color:var(--mute)}.hh{display:grid;gap:2px;font-size:13px;color:var(--mute)}
 .adform input,.adform select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px}
 .adrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
@@ -103,7 +104,8 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .maplist{max-height:520px;overflow:auto;border-top:1px solid var(--rule)}
 .minimap{height:150px;border-radius:14px;overflow:hidden;background:light-dark(#dff1f3,#0f2a2d);position:relative}
 .minimap svg{position:absolute;inset:0;width:100%;height:100%}
-.shot{height:220px;background:var(--c)}
+.shot{min-height:160px;background:var(--c)}
+.shot svg{height:220px}
 .entry h3{font-size:18px;margin:0;line-height:1.3}
 .entry .l2{color:var(--mute);font-size:14px}
 .entry .l3{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:4px;font-size:14px}
@@ -154,19 +156,21 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .adtop .ad b{font-size:clamp(24px,3.4vw,40px)}
 .adtop .ad span.s{font-size:clamp(15px,1.6vw,19px)}
 .adtop .ad .go{padding:12px 22px;font-size:18px}
-/* Ad layouts: «عرضي» for a wide sign-like picture, «طولي» for several upright pictures. The picture leads, the words step back. */
-.ad .adimgs{display:flex;gap:8px;height:100%;justify-content:center}
-.ad .adimgs img{flex:1;min-width:0;height:100%;object-fit:cover;border-radius:10px;display:block}
-.ad.L-wide .adimg img{object-fit:contain;background:rgba(0,0,0,.18)}
-.adtop .ad.L-wide,.adtop .ad.L-tall{grid-template-columns:minmax(0,1fr) minmax(150px,230px);gap:18px;padding:14px}
-.adtop .ad.L-wide .adimg,.adtop .ad.L-tall .adimgs{width:100%;height:240px;grid-row:1/3}
-.adtop .ad.L-tall .adimgs img{max-width:200px}
-.adtop .ad.L-wide .adtxt,.adtop .ad.L-tall .adtxt{align-self:end}
-.adtop .ad.L-wide b,.adtop .ad.L-tall b{font-size:clamp(17px,1.8vw,22px)}
-.adtop .ad.L-wide span.s,.adtop .ad.L-tall span.s{font-size:14px}
-.adtop .ad.L-wide .go,.adtop .ad.L-tall .go{align-self:start;justify-self:start;padding:8px 14px;font-size:15px}
-.adside .ad.L-tall .adimgs,.adslot .ad.L-tall .adimgs{grid-area:img;height:170px}
-.adside .ad.L-wide .adimg,.adslot .ad.L-wide .adimg{height:110px}
+/* Real ads: the picture leads at its own shape (never cropped) and the ad grows to fit it; the words stay small beside or under it. */
+.ad.R{grid-template-columns:minmax(0,1fr) minmax(140px,220px);align-items:stretch;padding:12px;gap:14px;min-height:0}
+.ad.R .adimg,.ad.R .adimgs{grid-column:1;grid-row:1/3;width:100%;height:auto;background:none;overflow:visible;border-radius:12px;align-self:center}
+.ad.R .adimg img{width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:12px;display:block}
+.ad.R .adimgs{display:flex;gap:8px;align-items:flex-start;justify-content:center}
+.ad.R .adimgs img{flex:1 1 0;min-width:0;width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:10px;display:block}
+.ad.R.L-tall .adimg{max-width:340px;justify-self:center}
+.ad.R .adtxt{grid-column:2;align-self:end}
+.ad.R .go{grid-column:2;align-self:start;justify-self:start;padding:8px 14px;font-size:15px;display:block}
+.ad.R b{font-size:clamp(17px,1.8vw,22px)}
+.ad.R span.s{font-size:14px}
+.adslot .ad.R,.adside .ad.R{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:none}
+.adslot .ad.R .adimg,.adslot .ad.R .adimgs,.adside .ad.R .adimg,.adside .ad.R .adimgs{grid-column:1/-1;grid-row:auto;height:auto}
+.adslot .ad.R .adtxt,.adside .ad.R .adtxt{grid-column:1}.adslot .ad.R .go,.adside .ad.R .go{grid-column:2;align-self:center}
+.adform .previews{display:flex;gap:6px;flex-wrap:wrap}.adform .previews img{height:70px;width:auto;border-radius:6px;border:1px solid var(--rule)}
 .ad .tag{position:absolute;top:8px;left:10px;font-size:12px;background:rgba(0,0,0,.3);padding:1px 8px;border-radius:999px}
 .ad b{display:block;font:700 clamp(18px,2.4vw,24px)/1.25 "Readex Pro",sans-serif}
 .ad span.s{font-size:14px;opacity:.9}
@@ -197,7 +201,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
 @media(max-width:900px){.adside{display:none}}
 @media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){.adtop .ad.L-wide,.adtop .ad.L-tall{grid-template-columns:minmax(0,1fr) auto}.adtop .ad.L-wide .adimg{height:130px;grid-column:1/-1;grid-row:auto}.adtop .ad.L-tall .adimgs{height:200px;grid-column:1/-1;grid-row:auto}.adtop .ad.L-wide .go,.adtop .ad.L-tall .go{display:block;align-self:center}.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
+@media(max-width:700px){.adtop .ad.R{grid-template-columns:minmax(0,1fr) auto}.adtop .ad.R .adimg,.adtop .ad.R .adimgs{grid-column:1/-1;grid-row:auto}.adtop .ad.R .adtxt{grid-column:1}.adtop .ad.R .go{grid-column:2;align-self:center}.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
 footer{border-top:1px solid var(--rule)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;align-items:center;color:var(--mute);font-size:14px}
 dialog{border:0;padding:0;border-radius:22px;max-width:min(520px,calc(100vw - 32px));width:100%;background:var(--bg);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.35)}
@@ -328,7 +332,8 @@ dialog{max-height:calc(100svh - 32px)}
  <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
  <label>أو رابط صفحته<input id="f_link" dir="ltr" type="url" placeholder="https://facebook.com/..."></label>
  <label>صورة الإعلان (حتى 4 صور للنموذج الطولي)<input id="f_img" type="file" accept="image/*" multiple><small id="f_imgnote" style="color:var(--mute)"></small></label>
- <label>شكل الإعلان<select id="f_lay"><option value="auto">تلقائي حسب الصورة</option><option value="wide">عرضي: صورة عريضة كاليافطة، وكتابة صغيرة</option><option value="tall">طولي: عدة صور طولية بجانب بعض، وكتابة صغيرة</option><option value="classic">عادي: صورة وكتابة كبيرة</option></select></label>
+ <label>شكل الإعلان<select id="f_lay"><option value="auto">تلقائي حسب الصور</option><option value="wide">عرضي: صورة عريضة كاليافطة</option><option value="tall">طولي: صور طولية بجانب بعض</option></select></label>
+ <div class="wide previews" id="f_prev"></div>
  <label>لون الإعلان<input id="f_color" type="color" value="#7048e8"></label>
  <label class="wide">عدد مرات ظهوره في الدورة الإعلانية<select id="f_rep"><option value="1">1 مرة</option><option value="2">2 مرات</option><option value="3">3 مرات</option><option value="4">4 مرات</option><option value="5">5 مرات</option><option value="6">6 مرات</option><option value="7">7 مرات</option><option value="8">8 مرات</option><option value="9">9 مرات</option><option value="10">10 مرات</option><option value="11">11 مرة</option><option value="12">12 مرة</option><option value="13">13 مرة</option><option value="14">14 مرة</option><option value="15">15 مرة</option><option value="16">16 مرة</option><option value="17">17 مرة</option><option value="18">18 مرة</option><option value="19">19 مرة</option><option value="20">20 مرة</option></select><small style="color:var(--mute)">مثلاً 5 مرات: يظهر الإعلان كأنه 5 إعلانات موزّعة بين باقي الإعلانات في كل دورة.</small></label>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">من تاريخ (يوم / شهر / سنة)</span><span class="dmy" data-for="f_from"></span><input id="f_from" type="hidden"></div>
@@ -441,10 +446,13 @@ function buildAds(){
 }
 const adHtml=a=>{
   if(a.real){const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
-    return `<a class="ad${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:""}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.lay==="tall"&&a.imgs.length?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}">`).join("")}</span>`:a.img?`<span class="adimg"><img alt="" src="${esc(a.img)}"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
+    return `<a class="ad R${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:(a.imgs.length>1?" L-tall":"")}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.imgs.length>1?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}">`).join("")}</span>`:a.imgs.length?`<span class="adimg"><img alt="" src="${esc(a.imgs[0])}" onload="adFit(this)"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
   const b=DATA.find(x=>x.id===a.biz)||S_DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg">${pic(b,600)}</span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
 let DBADS=[];
 const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,imgs:(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).slice(0,4),lay:r.layout||"auto",phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
+/* «تلقائي»: a single picture decides the shape from its own width and height. */
+window.adFit=im=>{const ad=im.closest(".ad");if(!ad||ad.classList.contains("L-wide")||ad.classList.contains("L-tall"))return;
+  const r=im.naturalWidth/im.naturalHeight;ad.classList.add(r<0.95?"L-tall":"L-wide")};
 /* Uploads up to 4 ad pictures; returns their links and the first picture's width/height ratio. */
 const imgRatio=f=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.width/im.height);im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
 async function uploadAdImages(files){const urls=[];let ratio=null;
@@ -630,7 +638,7 @@ const plus=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);retu
 function renderAdsAdmin(){
   const t=today(),stat=r=>!r.active?["موقوف","st-off"]:r.ends_on<t?["منتهٍ","st-off"]:r.starts_on>t?["يبدأ "+dmy(r.starts_on),""]:["يعمل","st-on"];
   const counts=Object.keys(SLOTN).map(k=>`${SLOTN[k]}: ${DBADS.filter(r=>r.slot===k&&stat(r)[0]==="يعمل").reduce((n,r)=>n+(r.repeats||1),0)}`).join(" · ");
-  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adlay="${esc(r.id)}" aria-label="شكل الإعلان">${[["classic","عادي"],["wide","عرضي"],["tall","طولي"]].map(([v,t])=>`<option value="${v}"${(r.layout||"classic")===v?" selected":""}>${t}</option>`).join("")}</select><button type="button" data-adpics="${esc(r.id)}">تغيير الصور</button><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
+  $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adlay="${esc(r.id)}" aria-label="شكل الإعلان">${[["auto","تلقائي"],["wide","عرضي"],["tall","طولي"]].map(([v,t])=>`<option value="${v}"${((r.layout==="wide"||r.layout==="tall")?r.layout:"auto")===v?" selected":""}>${t}</option>`).join("")}</select><button type="button" data-adpics="${esc(r.id)}">تغيير الصور</button><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
 }
 /* Dates as day / month / year: three lists that keep the hidden ISO field in step. */
 const dmy=iso=>iso?iso.slice(8,10)+"/"+iso.slice(5,7)+"/"+iso.slice(0,4):"";
@@ -649,11 +657,11 @@ document.querySelector("[data-adclose]").addEventListener("click",()=>$("adsAdmi
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;$("f_save").disabled=true;
   try{const up=await uploadAdImages([...$("f_img").files]);let image_url=up.urls[0]||null;
     if(!image_url&&pickBiz)image_url=photoUrl(pickBiz,800);
-    let layout=$("f_lay").value;if(layout==="auto")layout=up.ratio==null?"classic":up.ratio>=1.6?"wide":up.ratio<=0.9||up.urls.length>1?"tall":"classic";
-    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls,layout};
+    const layout=$("f_lay").value;
+    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls.length?up.urls:(image_url?[image_url]:[]),layout};
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
-    $("adForm").reset();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
+    $("adForm").reset();$("f_prev").innerHTML="";choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
   catch(err){console.error(err);err?.message==="dates"?toast("تاريخ النهاية قبل البداية"):dbErr(err,"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
 $("adsList").addEventListener("change",async e=>{const l=e.target.closest("[data-adlay]");if(l&&isAdmin){
     const{error}=await sb.from("directory_ads").update({layout:l.value}).eq("id",l.dataset.adlay);if(error)return dbErr(error,"تعذّر الحفظ");toast("تم تغيير شكل الإعلان");return loadAds()}
@@ -662,9 +670,9 @@ $("adsList").addEventListener("change",async e=>{const l=e.target.closest("[data
 $("adsList").addEventListener("click",async e=>{const pb=e.target.closest("[data-adpics]");if(pb&&isAdmin){
     const inp=document.createElement("input");inp.type="file";inp.accept="image/*";inp.multiple=true;
     inp.onchange=async()=>{if(!inp.files.length)return;toast("جاري رفع الصور…");try{const up=await uploadAdImages([...inp.files]);
-      const lay=up.ratio>=1.6?"wide":(up.ratio<=0.9||up.urls.length>1)?"tall":"classic";
+      const lay=up.urls.length>1?"tall":"auto";
       const{error}=await sb.from("directory_ads").update({images:up.urls,image_url:up.urls[0],layout:lay}).eq("id",pb.dataset.adpics);if(error)throw error;
-      toast(`تم تغيير الصور (${lay==="wide"?"عرضي":lay==="tall"?"طولي":"عادي"})`);await loadAds()}catch(err){dbErr(err,"تعذّر رفع الصور")}};
+      toast(`تم تغيير الصور (${up.urls.length} ${up.urls.length>1?"صور":"صورة"})`);await loadAds()}catch(err){dbErr(err,"تعذّر رفع الصور")}};
     inp.click();return}const b=e.target.closest("button");if(!b||!isAdmin)return;
   const id=b.dataset.adlink||b.dataset.adext||b.dataset.adtog||b.dataset.addel,r=DBADS.find(x=>x.id===id);if(!r)return;
   if(b.dataset.adlink)return copy(`${location.origin}/#ad-${r.id}`,"تم نسخ رابط المعلن");
@@ -755,6 +763,8 @@ function choosePick(id){const b=DATA.find(x=>x.id===id);pickBiz=b||null;$("p_sel
   $("f_sub").focus()}
 $("p_biz").addEventListener("change",()=>choosePick($("p_biz").value));
 $("p_clear").addEventListener("click",()=>{choosePick(null);$("p_cat").value="";$("p_biz").innerHTML=`<option value="">— اختر المحل —</option>`;$("p_biz").disabled=true});
+$("f_img").addEventListener("change",()=>{const fs=[...$("f_img").files].slice(0,4);
+  $("f_prev").innerHTML=fs.map(f=>`<img alt="" src="${URL.createObjectURL(f)}">`).join("")+(fs.length?`<small style="align-self:center;color:var(--mute)">${fs.length} ${fs.length>1?"صور":"صورة"}${$("f_img").files.length>4?" (أول 4 فقط)":""}</small>`:"")});
 $("openAds").addEventListener("click",()=>{fillPickCats();choosePick(null);$("p_biz").disabled=true});
 initSupa();
 }
