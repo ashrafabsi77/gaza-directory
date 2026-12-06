@@ -29,6 +29,16 @@ html,body{width:500px;background:#0b1530;font-family:"Readex Pro",Tahoma,sans-se
 .who{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
 .who span{border:2px solid #3a4a80;border-radius:14px;padding:8px 14px;font-size:20px}
 .who span.on{border-color:#f3d77a;color:#f3d77a;font-weight:700}
+.card .col{display:flex;flex-direction:column;align-items:center;gap:26px}
+.wide .card{width:1280px;height:720px;flex-direction:row;gap:70px;text-align:right;padding:60px 110px}
+.wide .card .col{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.wide .card h1{font-size:76px}.wide .card h2{font-size:44px}.wide .card p{font-size:28px}
+.wide .logo{width:220px;height:220px;border-radius:60px;flex:0 0 auto}.wide .logo span{font-size:110px}
+.wide .who span{font-size:26px;padding:10px 18px}.wide .pill{font-size:30px}
+.band{width:720px;height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;
+  background:linear-gradient(160deg,#00463c,#002a24)}
+.band h1{font-size:46px;color:#e6f5c8}.band p{font-size:26px;color:#fff;line-height:1.5}
+.band .pill{background:#ff6f59;color:#2a0c05}
 </style>
 </head>
 <body>
@@ -51,16 +61,23 @@ const S = [
   {t:"تحتاج مساعدة؟", s:"اضغط زر السماعة للدعم الفني، أو كلّمنا واتساب 0567603375"},
   {card:"outro"}
 ];
-const n = +(new URLSearchParams(location.search).get("s") || 0), x = S[n], r = document.getElementById("root");
-if (x.card === "intro") r.innerHTML = `<div class="card"><div class="logo"><span>ز</span></div>
+const q = new URLSearchParams(location.search), n = +(q.get("s") || 0), x = S[n], r = document.getElementById("root");
+if (q.get("w")) { document.body.classList.add("wide"); document.documentElement.style.width = document.body.style.width = "1280px"; }
+const B = {
+  top: `<div class="band"><h1>Be Online IT</h1><p>بي أون لاين لتكنولوجيا المعلومات<br>منصّات رقمية لكل قطاعات غزة</p></div>`,
+  bot: `<div class="band"><p>كل المنصّات مجانية للتجار<br>ما عدا دليل قطاع غزة التجاري</p><div class="pill">واتساب 0567603375</div></div>`,
+};
+if (q.get("b")) { document.documentElement.style.width = document.body.style.width = "720px"; r.innerHTML = B[q.get("b")]; }
+else
+if (x.card === "intro") r.innerHTML = `<div class="card"><div class="logo"><span>ز</span></div><div class="col">
   <h1>أفراح غزة</h1><h2>كيف تستخدم الموقع<br>إذا كنت <b style="color:#f3d77a">زبوناً</b></h2>
   <div class="who"><span class="on">زبون</span><span>تاجر</span><span>مسوّق</span><span>موظف</span></div>
-  <p>شرح خطوة بخطوة — سهل جداً</p></div>`;
-else if (x.card === "outro") r.innerHTML = `<div class="card"><div class="logo"><span>ز</span></div>
+  <p>شرح خطوة بخطوة — سهل جداً</p></div></div>`;
+else if (x.card === "outro") r.innerHTML = `<div class="card"><div class="logo"><span>ز</span></div><div class="col">
   <h1>مبروك!</h1><h2>صرت تعرف كيف تحجز<br>وتوفّر مع أفراح غزة</h2>
   <div class="pill">afrah-gaza.vercel.app</div>
   <p>خصم 5% فوري + كاش باك 2% على كل حجز<br>واتساب: 0567603375</p>
-  <p style="font-size:17px">من تطوير Be Online IT</p></div>`;
+  <p style="font-size:17px">من تطوير Be Online IT</p></div></div>`;
 else r.innerHTML = `<div class="cap"><div class="num">${n}</div><div><div class="t">${x.t}</div><div class="s">${x.s}</div></div></div>`;
 </script>
 </body>
