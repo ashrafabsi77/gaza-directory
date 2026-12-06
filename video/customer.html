@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=500">
+<title>أفراح غزة — نصوص فيديو الزبون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Caption panels and title cards for the customer explainer video (?s=N). Filmed at 500 CSS px wide, scale 1.44 → 720 px. */
+*{box-sizing:border-box;margin:0}
+html,body{width:500px;background:#0b1530;font-family:"Readex Pro",Tahoma,sans-serif;color:#fff}
+.cap{width:500px;height:210px;padding:22px 24px;display:flex;gap:16px;align-items:center;
+  background:linear-gradient(160deg,#111f45,#0b1530 70%);border-bottom:3px solid #d4af37}
+.num{flex:0 0 auto;width:70px;height:70px;border-radius:22px;background:linear-gradient(135deg,#f3d77a,#b8901f);
+  color:#1a1405;font-weight:700;font-size:38px;display:grid;place-items:center}
+.t{font-weight:700;font-size:30px;line-height:1.3}
+.t b{color:#f3d77a}
+.s{margin-top:6px;font-size:19px;line-height:1.5;color:#c9d2ea}
+.card{width:500px;height:889px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;text-align:center;padding:40px;
+  background:radial-gradient(circle at 50% 30%,#22306b,#0b1530 70%)}
+.logo{width:130px;height:130px;border-radius:38px;border:4px solid #d4af37;display:grid;place-items:center;transform:rotate(45deg)}
+.logo span{transform:rotate(-45deg);font-size:64px;color:#f3d77a;font-weight:700}
+.card h1{font-size:52px;line-height:1.25;color:#f3d77a}
+.card h2{font-size:32px;line-height:1.4}
+.card p{font-size:22px;line-height:1.6;color:#c9d2ea}
+.pill{background:#f3d77a;color:#1a1405;font-weight:700;border-radius:18px;padding:12px 22px;font-size:22px;direction:ltr}
+.who{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.who span{border:2px solid #3a4a80;border-radius:14px;padding:8px 14px;font-size:20px}
+.who span.on{border-color:#f3d77a;color:#f3d77a;font-weight:700}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const S = [
+  {card:"intro"},
+  {t:"افتح الرابط على جوالك", s:"اكتب في المتصفح: afrah-gaza.vercel.app"},
+  {t:"اضغط زر <b>«حساب جديد»</b>", s:"الزر الأصفر في أعلى الشاشة"},
+  {t:"اختر <b>«زبون»</b>", s:"لأنك تريد أن تحجز لمناسبتك"},
+  {t:"املأ بياناتك", s:"اسمك، رقم جوالك، محافظتك، وكلمة سر تحفظها — ثم اضغط «استخرج كودي الآن»"},
+  {t:"صار عندك <b>كود شخصي</b>", s:"الكود مجاني ويبقى معك دائماً"},
+  {t:"هذه <b>بطاقتك VIP</b>", s:"فيها اسمك وكودك ونقاطك"},
+  {t:"اعرض الكود على المحل", s:"صاحب المحل يمسح الرمز فتأخذ خصم 5% فوراً"},
+  {t:"اختر <b>القسم</b> الذي تحتاجه", s:"صالات، كوافيرات، تصوير، سيارات… وغيرها"},
+  {t:"تظهر لك <b>المحلات</b>", s:"بالصور والعنوان والتقييم والسعر — اضغط على المحل"},
+  {t:"صفحة <b>المحل</b>", s:"ترى كل التفاصيل، وتتواصل معه بالواتساب أو فيسبوك"},
+  {t:"اختر <b>يوم المناسبة</b>", s:"الأيام الخضراء متاحة، والحمراء محجوزة"},
+  {t:"اضغط <b>«احجز الآن»</b>", s:"ترى السعر بعد الخصم، ويُرسل طلبك بالواتساب"},
+  {t:"تحتاج مساعدة؟", s:"اضغط زر السماعة للدعم الفني، أو كلّمنا واتساب 0567603375"},
+  {card:"outro"}
+];
+const n = +(new URLSearchParams(location.search).get("s") || 0), x = S[n], r = document.getElementById("root");
+if (x.card === "intro") r.innerHTML = `<div class="card"><div class="logo"><span>ز</span></div>
+  <h1>أفراح غزة</h1><h2>كيف تستخدم الموقع<br>إذا كنت <b style="color:#f3d77a">زبوناً</b></h2>
+  <div class="who"><span class="on">زبون</span><span>تاجر</span><span>مسوّق</span><span>موظف</span></div>
+  <p>شرح خطوة بخطوة — سهل جداً</p></div>`;
+else if (x.card === "outro") r.innerHTML = `<div class="card"><div class="logo"><span>ز</span></div>
+  <h1>مبروك!</h1><h2>صرت تعرف كيف تحجز<br>وتوفّر مع أفراح غزة</h2>
+  <div class="pill">afrah-gaza.vercel.app</div>
+  <p>خصم 5% فوري + كاش باك 2% على كل حجز<br>واتساب: 0567603375</p>
+  <p style="font-size:17px">من تطوير Be Online IT</p></div>`;
+else r.innerHTML = `<div class="cap"><div class="num">${n}</div><div><div class="t">${x.t}</div><div class="s">${x.s}</div></div></div>`;
+</script>
+</body>
+</html>
