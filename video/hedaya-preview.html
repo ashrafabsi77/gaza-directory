@@ -453,7 +453,7 @@ function vendor(id) {
   else body = `<div class="panel"><p style="margin-top:0">${esc(v.n)} — ${TYPES[v.t]} في ${esc(v.a)} (${esc(v.gov)})، ضمن قسم «${s.n}». ${s.d}</p>
     <p>خصم أعضاء Be Online: <b>${v.d ? v.d + "%" : "لا يوجد حالياً"}</b>. الأسعار أسعار ${kind} نفسه، وتدفع له مباشرة.</p><p class="muted" style="margin-bottom:0">بيانات توضيحية (مثال) — تُستبدل ببيانات ${kind} الحقيقية عند التسجيل.</p></div>`;
   return `<section class="vhead"><div class="bg" style="background-image:url('${img(v.ph, 1400)}')"></div><div class="in">
-    <div class="av">${esc(v.n.replace(/^(مركز|دار|المحفّظة|الشيخ|معهد|مكتبة|المكتبة|بيت|فرقة|مكتب|حلقات|أكاديمية|دورات|السجاد|عطور|مسابح|هدايا|فوانيس|خيرات|مرسم|الخطاط|المقرئة)\s+/, "").slice(0, 2))}</div>
+    <div class="av" style="font-size:40px">${s.e}</div>
     <div>${exTag(v.g)}<h1>${esc(v.n)}</h1><div style="font-size:14px;color:#dfe9e3"><span class="star">★ ${v.r.toFixed(1)}</span> (${v.reviews} تقييم) · 📍 ${esc(v.a)} · ${TYPES[v.t]} · <span style="color:#9be0b8">✔ موثّق</span></div></div>
     <div class="vact">${v.d ? `<span class="dbadge">خصم ${v.d}%<small>لأعضاء Be Online</small></span>` : ""}
       <a class="btn wa" target="_blank" rel="noopener" href="${waLink(`استفسار عن ${v.n} — ${SITE}`)}">💬 استفسار</a>
