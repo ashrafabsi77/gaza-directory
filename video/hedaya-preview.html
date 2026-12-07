@@ -28,16 +28,17 @@ header{position:sticky;top:0;z-index:40;background:var(--g);color:#fff;box-shado
 .logo small{font-size:11px;color:#cfe3d8}
 nav.main{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
 nav.main::-webkit-scrollbar{display:none}
-nav.main a{white-space:nowrap;padding:7px 12px;border-radius:12px;font-size:14px;font-weight:600;color:#e8f2ec}
+nav.main a{white-space:nowrap;padding:7px 9px;border-radius:12px;font-size:13.5px;font-weight:600;color:#e8f2ec}
 nav.main a.on,nav.main a:hover{background:var(--gold);color:#1b1404}
 .hbtn{display:flex;gap:8px;flex:0 0 auto}
 .ib{position:relative;border:0;border-radius:12px;padding:8px 12px;background:#ffffff1a;color:#fff;cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:6px}
 .ib.gold{background:var(--gold);color:#1b1404}
+.ib .n[hidden]{display:none}
 .ib .n{position:absolute;top:-6px;left:-6px;background:var(--red);color:#fff;border-radius:99px;font-size:11px;min-width:19px;height:19px;display:grid;place-items:center;padding:0 4px}
-@media(max-width:860px){.hd{flex-wrap:wrap;padding:8px 0;gap:8px}nav.main{order:3;flex-basis:100%;padding-bottom:4px}.logo b{font-size:23px}.ib .t{display:none}}
+@media(max-width:1100px){.hd{flex-wrap:wrap;padding:8px 0;gap:8px}nav.main{order:3;flex-basis:100%;padding-bottom:4px}.logo b{font-size:23px}.ib .t{display:none}}
 main{min-height:60vh;padding:22px 0 40px}
 .hero{position:relative;border-radius:28px;overflow:hidden;min-height:430px;display:flex;align-items:center;color:#fff;background:#0b2b21}
-.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
+.hero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.75}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#071d16f2 0%,#071d16b0 45%,#071d1640 100%)}
 .hero .in{position:relative;z-index:1;padding:40px;max-width:680px}
 .tag{display:inline-flex;align-items:center;gap:6px;background:#ffffff1f;border:1px solid #ffffff33;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
@@ -389,7 +390,7 @@ function home() {
   const popular = ALLI.filter((x) => x.off).sort((a, b) => b.off - a.off || a.price - b.price).slice(0, 12);
   const top = [...V].sort((a, b) => b.r - a.r || b.d - a.d).slice(0, 8);
   const teachers = V.filter((v) => v.t === "teacher").slice(0, 8);
-  return `<section class="hero"><div class="bg" style="background-image:url('${img("blue", 1400)}')"></div><div class="in">
+  return `<section class="hero"><div class="bg" style="background-image:url('${img("quran", 1400)}')"></div><div class="in">
     <span class="tag">🕌 Be Online Hedaya</span>
     <h1>هداية<mark>القرآن والمسجد وكل ما يحتاجه المسلم</mark></h1>
     <p>مراكز تحفيظ القرآن والتجويد، الدورات الشرعية واللغة العربية، المكتبة الإسلامية، مستلزمات الصلاة والعطور، الحج والعمرة وفرق الإنشاد — ومعها مواقيت الصلاة ودليل المساجد والأذكار وحاسبة الزكاة مجاناً.</p>
