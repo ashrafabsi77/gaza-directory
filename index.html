@@ -108,6 +108,16 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .maplist{max-height:520px;overflow:auto;border-top:1px solid var(--rule)}
 .minimap{height:150px;border-radius:14px;overflow:hidden;background:light-dark(#dff1f3,#0f2a2d);position:relative}
 .minimap svg{position:absolute;inset:0;width:100%;height:100%}
+.gal{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
+.gal button{flex:none;width:72px;height:56px;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:#f3efe8;cursor:pointer}
+.gal button[aria-current=true]{border-color:var(--sea)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.showcase{margin:14px 0 6px}
+.showcase h2{font-size:18px;margin:0 0 8px}
+.showcase .strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
+.showcase .strip button{flex:none;width:200px;height:140px;border:0;padding:0;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;background:#f3efe8}
+.showcase .strip img{width:100%;height:100%;object-fit:cover;display:block}
+.showcase .strip span{position:absolute;inset:auto 0 0 0;padding:16px 8px 6px;color:#fff;font-size:13px;font-weight:700;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.7))}
 .shot{min-height:160px;background:var(--c)}
 .shot svg{height:220px}
 .entry h3{font-size:18px;margin:0;line-height:1.3}
@@ -553,7 +563,7 @@ const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" s
 const ICON={fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
 function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;{const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}}if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,b.sub||"",govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
-function render(){queueMicrotask(()=>{const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
+function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
   const pool=DATA.filter(match),rows=pool.filter(b=>(state.cat==="all"||b.cat===state.cat)&&(!state.sub||b.sub===state.sub)&&(!state.sq||squareOf(b)?.id===state.sq));
   const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
   $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside" id="adSide"></div>`;
@@ -616,7 +626,7 @@ function openCard(id){
     :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
   $("card").style.setProperty("--c",c.c);
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
-  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div><div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>${b.imgs&&b.imgs.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${b.imgs.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
   <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
   <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
@@ -648,6 +658,12 @@ document.addEventListener("click",e=>{
   else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}\nالموقع: ${mapsUrl(b)}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
   else if(t.id==="reset"){state.q="";state.cat="all";state.sub="";state.sq="";state.gov="all";$("q").value="";render()}
 });
+document.addEventListener("click",e=>{const g=e.target.closest("[data-gal]");if(!g)return;const im=$("card").querySelector(".shot img");if(im){im.src=g.dataset.gal;im.removeAttribute("data-fb")}
+  $("card").querySelectorAll("[data-gal]").forEach(x=>x.removeAttribute("aria-current"));g.setAttribute("aria-current","true")});
+function drawShowcase(){let box=$("showcase");if(!box){box=document.createElement("section");box.id="showcase";box.className="showcase";$("listView").prepend(box)}
+  const rows=DATA.filter(b=>b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
+  if(!rows.length||state.q){box.hidden=true;return}box.hidden=false;
+  box.innerHTML=`<h2>من صور الأفراح في أفراح غزة</h2><div class="strip">${rows.map(b=>`<button type="button" data-id="${b.id}" aria-label="${esc(b.name)}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(b.imgs[0])}"><span>${esc(b.name)}</span></button>`).join("")}</div>`}
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
 document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
 mapRO.observe($("map"));
@@ -755,7 +771,7 @@ async function loadAfrah(){if(!sb)return;
     AFRAH=v.data.filter(r=>!r.is_sample&&AF_GOV[r.governorate]).map(r=>{const g=govBy[AF_GOV[r.governorate]],pl=afrahPlace(cn[r.category_id]||"",r.name),sl=r.social_links||{};
       const wa=String(sl.whatsapp||"").replace(/\D/g,"").replace(/^(00)?970/,"0").replace(/^(5)/,"05");
       return{id:"af-"+r.id,name:r.name,cat:pl.cat,sub:pl.sub,gov:g.id,area:(r.address||"").trim(),street:"",phone:/^05\d{8}$/.test(wa)?wa:"",hours:"",
-        lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:(r.media_urls||[])[0]||"",sample:true,afrah:AFRAH_URL+r.id}});
+        lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:(r.media_urls||[])[0]||"",imgs:(r.media_urls||[]).filter(u=>/^https?:\/\//i.test(u)).slice(0,12),sample:true,afrah:AFRAH_URL+r.id}});
     applyDb();fillCats();render()}catch(e){}}
 async function loadEntries(){if(!sb)return;
   const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
