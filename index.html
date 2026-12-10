@@ -589,7 +589,7 @@ function drawMap(){
   if(!lmap){lmap=L.map("map",{zoomControl:true,attributionControl:true}).setView([31.42,34.38],11);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(lmap);layer=L.layerGroup().addTo(lmap);
     const GC={north:"#1864ab",gaza:"#d9480f",mid:"#2b8a3e",khy:"#7048e8",rafah:"#c2255c"};sqLayer=L.layerGroup().addTo(lmap);
-    SQ.forEach(q=>{const rc=L.rectangle([[LAT0+q.r*DLAT,LNG0+q.k*DLNG],[LAT0+(q.r+1)*DLAT,LNG0+(q.k+1)*DLNG]],{color:GC[q.gov],weight:.6,fillOpacity:.06,opacity:.5}).bindTooltip(sqName(q),{sticky:true}).on("click",()=>{state.sq=state.sq===q.id?"":q.id;track("view_square",{square:q.id});render()});q.rect=rc;rc.addTo(sqLayer)});
+    SQ.forEach(q=>{const rc=L.rectangle([[LAT0+q.r*DLAT,LNG0+q.k*DLNG],[LAT0+(q.r+1)*DLAT,LNG0+(q.k+1)*DLNG]],{color:GC[q.gov],weight:1,fillOpacity:.13,opacity:.85}).bindTooltip(sqName(q),{sticky:true}).on("click",()=>{state.sq=state.sq===q.id?"":q.id;track("view_square",{square:q.id});render()});q.rect=rc;rc.addTo(sqLayer)});
     GOVS.forEach(g=>L.marker(GOVLBL[g.id],{interactive:false,icon:L.divIcon({className:"",html:`<div class="glbl">${esc(g.n)}</div>`,iconSize:[110,24],iconAnchor:[55,12]})}).addTo(lmap))}
   layer.clearLayers();
   SQ.forEach(q=>q.rect&&q.rect.setStyle(q.id===state.sq?{fillOpacity:.35,weight:2}:{fillOpacity:.06,weight:.6}));
