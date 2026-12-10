@@ -454,6 +454,14 @@ const catBy={},govBy=Object.fromEntries(GOVS.map(g=>[g.id,g]));
 const reindex=()=>{for(const k in catBy)delete catBy[k];CATS.forEach(c=>catBy[c.id]=c)};reindex();
 /* Sections and shops the admin adds or edits are kept in Supabase and laid over the built-in examples. */
 let DBCATS=[],DBBIZ=[];
+/* Providers from the weddings site (أفراح غزة), shown here as «مثال» so their owners can review them before we publish. */
+let AFRAH=[];const AFRAH_URL="https://afrah-gaza.vercel.app/vendors/";
+const AF_GOV={"غزة":"gaza","الشمال":"north","الوسطى":"mid","خان يونس":"khy","رفح":"rafah"};
+const AF_MAP=[[/صال|قاع/,"wed","قاعات أفراح"],[/كوافير|تجميل|ميك/,"wed","كوافير عرائس"],[/مطرب|فنان|دي ?جي|dj/i,"wed","مطربون"],[/دبك|مديح|زف/,"wed","فرق زفة ودبكة"],
+ [/باص/,"move","خدمات مشاوير"],[/سيار/,"wed","تأجير سيارات زفاف"],[/تصوير|فيديو|مصور/,"wed","تصوير مناسبات"],[/فستان|فساتين/,"wed","فساتين زفاف"],[/بدل/,"wed","بدل أفراح"],
+ [/كيك|حلو|حلا/,"wed","كيك مناسبات"],[/ضياف|بوفيه|طعام|مطبخ|ولائم/,"wed","ضيافة وتقديم"],[/ديكور|بالون|هدايا|ورد|زين|كوش/,"wed","هدايا وبالونات وديكور"]];
+function afrahPlace(catName,name){const t=catName+" "+name;for(const[re,c,sub]of AF_MAP)if(re.test(t))return{cat:c,sub};
+  for(const c of S_CATS){const sub=guessSub(catName,c.subs);if(sub)return{cat:c.id,sub}}return{cat:"wed",sub:""}}
 function applyDb(){
   const cats=S_CATS.map(c=>({...c}));
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
@@ -462,6 +470,7 @@ function applyDb(){
   DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,db:true};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
+  AFRAH.forEach(a=>{if(!data.some(x=>x.id===a.id))data.push({...a})});
   DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&catBy[b.cat]&&govBy[b.gov]));
   if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
   if(state.sub&&!(catBy[state.cat]?.subs||[]).includes(state.sub))state.sub="";
@@ -523,9 +532,9 @@ const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo
 /* Golden pen: the general manager (ADMIN account of أفراح غزة) replaces a shop's photo. Photos are kept in Supabase. */
 const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
 const OVR={};let sb=null,isAdmin=false,adminId=null;
-const photoUrl=(b,w)=>OVR[b.id]||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
+const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
 const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
-const badge=(b,t)=>OVR[b.id]||!b.sample?"":`<span class="mitha">${t}</span>`;
+const badge=(b,t)=>b.afrah?`<span class="mitha">مثال · من أفراح غزة</span>`:OVR[b.id]||!b.sample?"":`<span class="mitha">${t}</span>`;
 const pen=b=>isAdmin?`<span class="pen" role="button" tabindex="0" data-pen="${b.id}" title="تغيير الصورة" aria-label="تغيير صورة ${esc(b.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>`:"";
 /* Storefront illustration (fallback when a photo fails to load): awning in the trade colour, window, sign with the name. Replaced by the shop's real photos on the live site. */
 const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
@@ -617,7 +626,8 @@ function openCard(id){
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
-  ${b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
+  ${b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
+  ${b.afrah?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع أفراح غزة ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
 function toast(t){const el=$("toast");const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
@@ -669,7 +679,7 @@ async function initSupa(){
   if(!window.supabase)return;
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
   const{data}=await sb.from("directory_photos").select("business_id,url");(data||[]).forEach(r=>OVR[r.business_id]=r.url);
-  await loadEntries();
+  await loadAfrah();await loadEntries();
   await checkAdmin();await loadAds();
 }
 $("adminLink").addEventListener("click",()=>{if(!sb)return toast("جاري الاتصال… انتظر ثانية وحاول مرة أخرى");$("lerr").textContent="";$("login").showModal()});
@@ -739,6 +749,14 @@ $("adsList").addEventListener("click",async e=>{const pb=e.target.closest("[data
   else{if(!confirm(`حذف إعلان «${r.title}» نهائياً؟`))return;q=sb.from("directory_ads").delete().eq("id",id)}
   const{error}=await q;if(error)return dbErr(error,"تعذّر الحفظ");toast("تم");await loadAds()});
 /* ---------- Sections and shops (admin) ---------- */
+async function loadAfrah(){if(!sb)return;
+  try{const[c,v]=await Promise.all([sb.from("categories").select("id,name").eq("site","ronaq"),sb.from("vendors").select("id,name,category_id,governorate,address,lat,lng,media_urls,social_links,is_sample").eq("site","ronaq")]);
+    if(v.error||!v.data)return;const cn=Object.fromEntries((c.data||[]).map(r=>[r.id,r.name]));
+    AFRAH=v.data.filter(r=>!r.is_sample&&AF_GOV[r.governorate]).map(r=>{const g=govBy[AF_GOV[r.governorate]],pl=afrahPlace(cn[r.category_id]||"",r.name),sl=r.social_links||{};
+      const wa=String(sl.whatsapp||"").replace(/\D/g,"").replace(/^(00)?970/,"0").replace(/^(5)/,"05");
+      return{id:"af-"+r.id,name:r.name,cat:pl.cat,sub:pl.sub,gov:g.id,area:(r.address||"").trim(),street:"",phone:/^05\d{8}$/.test(wa)?wa:"",hours:"",
+        lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:(r.media_urls||[])[0]||"",sample:true,afrah:AFRAH_URL+r.id}});
+    applyDb();fillCats();render()}catch(e){}}
 async function loadEntries(){if(!sb)return;
   const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
   if(c.error&&b.error)return;DBCATS=c.data||[];DBBIZ=b.data||[];applyDb();fillCats();render();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats()}
