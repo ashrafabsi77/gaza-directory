@@ -444,7 +444,7 @@ const stem=w=>w.replace(/^(ال|و)/,"").replace(/(ات|ة|ون|ين)$/,"");
 const guessSub=(name,subs=[])=>subs.find(x=>x.split(/\s+/).some(w=>w.length>2&&name.includes(stem(w))))||"";
 DATA.forEach(b=>{const c=CATS.find(x=>x.id===b.cat);b.sub=guessSub(b.name,c&&c.subs)});
 const S_CATS=CATS.map(c=>({...c})),S_DATA=DATA.map(b=>({...b}));
-const state={cat:"all",sub:"",gov:"all",q:"",view:"list"};
+const state={cat:"all",sub:"",sq:"",gov:"all",q:"",view:"list"};
 let ADS=[];
 /* Visitor analytics hook: every view, search and contact click goes through track().
    On the live site it feeds the analytics tool and ad audiences; here it only keeps the last events in memory. */
@@ -543,9 +543,9 @@ const $=id=>document.getElementById(id);
 const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" style="--t:${TIERS[t].c}">${TIERS[t].l}</span>`};
 const ICON={fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
-function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,b.sub||"",govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
+function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;{const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}}if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,b.sub||"",govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
 function render(){queueMicrotask(()=>{const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
-  const pool=DATA.filter(match),rows=pool.filter(b=>(state.cat==="all"||b.cat===state.cat)&&(!state.sub||b.sub===state.sub));
+  const pool=DATA.filter(match),rows=pool.filter(b=>(state.cat==="all"||b.cat===state.cat)&&(!state.sub||b.sub===state.sub)&&(!state.sq||squareOf(b)?.id===state.sq));
   const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
   $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside" id="adSide"></div>`;
   rotator($("adSide"),ADS.filter(a=>a.slot==="side"),ROT_MS.side);
@@ -554,7 +554,8 @@ function render(){queueMicrotask(()=>{const n=$("sampleNote");if(n)n.hidden=!las
   {const subs=cat?.subs||[],inCat=pool.filter(b=>b.cat===state.cat);
    $("subs").hidden=!subs.length;
    $("subs").innerHTML=subs.length?[["","الكل",inCat.length],...subs.map(x=>[x,x,inCat.filter(b=>b.sub===x).length])].map(([v,t,n])=>`<button type="button" class="subchip" style="--c:${cat.c}" data-sub="${esc(v)}" aria-pressed="${state.sub===v}">${esc(t)} <span class="num">${n}</span></button>`).join(""):""}
-  $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}`;
+  $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}${state.sq?" في "+sqName(SQ.find(q=>q.id===state.sq)):""}`+(state.sq?" ":"");
+  if(state.sq)$("pageMeta").insertAdjacentHTML("beforeend",`<button type="button" class="subchip" style="--c:#141210" data-sqclear>إلغاء المربع ✕</button>`);
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
@@ -565,15 +566,33 @@ function render(){queueMicrotask(()=>{const n=$("sampleNote");if(n)n.hidden=!las
   $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
   renderGovs();
 }
+
+/* ---------- Approximate 1 km squares ----------
+   The strip's outline and the lines between governorates are approximate (no official boundary file yet).
+   Each square is about 1 km × 1 km, numbered inside its governorate from north to south. */
+const STRIP=[[31.594,34.490],[31.590,34.558],[31.555,34.567],[31.520,34.537],[31.470,34.492],[31.420,34.440],[31.370,34.400],[31.320,34.362],[31.280,34.328],[31.245,34.295],[31.222,34.268],[31.247,34.214],[31.290,34.240],[31.330,34.262],[31.370,34.295],[31.420,34.330],[31.470,34.380],[31.520,34.432],[31.560,34.463]];
+const GOVCUT=[["north",31.535],["gaza",31.455],["mid",31.380],["khy",31.300],["rafah",0]];
+const DLAT=0.009,DLNG=0.01055,LAT0=31.215,LNG0=34.205;
+const inPoly=(la,ln,P=STRIP)=>{let o=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[c,d]=P[j];if(((b>ln)!==(d>ln))&&la<(c-a)*(ln-b)/(d-b)+a)o=!o}return o};
+const govAt=la=>GOVCUT.find(([,t])=>la>=t)[0];
+const SQ=[];{const per={};
+  for(let r=Math.ceil((31.6-LAT0)/DLAT);r>=0;r--)for(let k=0;k*DLNG<0.37;k++){const la=LAT0+(r+.5)*DLAT,ln=LNG0+(k+.5)*DLNG;
+    if(!inPoly(la,ln))continue;const g=govAt(la);per[g]=(per[g]||0)+1;SQ.push({id:g+"-"+per[g],r,k,gov:g,n:per[g],la,ln})}}
+const SQBY=Object.fromEntries(SQ.map(q=>[q.r+":"+q.k,q]));
+const squareOf=b=>b&&b.lat!=null?SQBY[Math.floor((b.lat-LAT0)/DLAT)+":"+Math.floor((b.lng-LNG0)/DLNG)]||null:null;
+const sqName=q=>q?`${govBy[q.gov].n} — مربع ${q.n}`:"";
 let lastRows=[];
 const GOVLBL={north:[31.545,34.52],gaza:[31.505,34.465],mid:[31.43,34.40],khy:[31.345,34.34],rafah:[31.285,34.27]};
-let lmap=null,layer=null;
+let lmap=null,layer=null,sqLayer=null;
 function drawMap(){
   if(!window.L){$("map").textContent="تعذّر تحميل الخريطة. تأكد من الاتصال بالإنترنت.";return}
   if(!lmap){lmap=L.map("map",{zoomControl:true,attributionControl:true}).setView([31.42,34.38],11);
     L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png",{maxZoom:19,subdomains:"abcd",attribution:"© OpenStreetMap © CARTO"}).addTo(lmap);layer=L.layerGroup().addTo(lmap);
+    const GC={north:"#1864ab",gaza:"#d9480f",mid:"#2b8a3e",khy:"#7048e8",rafah:"#c2255c"};sqLayer=L.layerGroup().addTo(lmap);
+    SQ.forEach(q=>{const rc=L.rectangle([[LAT0+q.r*DLAT,LNG0+q.k*DLNG],[LAT0+(q.r+1)*DLAT,LNG0+(q.k+1)*DLNG]],{color:GC[q.gov],weight:.6,fillOpacity:.06,opacity:.5}).bindTooltip(sqName(q),{sticky:true}).on("click",()=>{state.sq=state.sq===q.id?"":q.id;track("view_square",{square:q.id});render()});q.rect=rc;rc.addTo(sqLayer)});
     GOVS.forEach(g=>L.marker(GOVLBL[g.id],{interactive:false,icon:L.divIcon({className:"",html:`<div class="glbl">${esc(g.n)}</div>`,iconSize:[110,24],iconAnchor:[55,12]})}).addTo(lmap))}
   layer.clearLayers();
+  SQ.forEach(q=>q.rect&&q.rect.setStyle(q.id===state.sq?{fillOpacity:.35,weight:2}:{fillOpacity:.06,weight:.6}));
   lastRows.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
   setTimeout(()=>lmap.invalidateSize(),50);
   if(lastRows.length)lmap.fitBounds(L.latLngBounds(lastRows.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
@@ -591,7 +610,7 @@ function openCard(id){
   $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div><div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
   <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
-  <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>
+  <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
   ${b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
   <div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>
@@ -608,15 +627,16 @@ document.addEventListener("click",e=>{
   const soc=e.target.closest(".social a");if(soc){track("contact_click",{via:soc.textContent.trim()});return}
   const vw=e.target.closest("[data-view]");if(vw){state.view=vw.dataset.view;track("view_mode",{mode:state.view});render();return}
   const mo=e.target.closest("[data-track]");if(mo){track(mo.dataset.track,{});return}
-  const t=e.target.closest(".subchip,[data-cat],[data-gov],[data-id],[data-close],[data-copy],[data-share],#reset");if(!t)return;
-  if(t.dataset.sub!==undefined&&t.classList.contains("subchip")){state.sub=t.dataset.sub;track("view_subcategory",{sub:state.sub});render()}
+  const t=e.target.closest("[data-sqclear],.subchip,[data-cat],[data-gov],[data-id],[data-close],[data-copy],[data-share],#reset");if(!t)return;
+  if(t.hasAttribute("data-sqclear")){state.sq="";render()}
+  else if(t.dataset.sub!==undefined&&t.classList.contains("subchip")){state.sub=t.dataset.sub;track("view_subcategory",{sub:state.sub});render()}
   else if(t.dataset.cat){state.cat=t.dataset.cat;state.sub="";track("view_category",{category:state.cat});render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})}
   else if(t.dataset.gov){state.gov=t.dataset.gov;track("view_governorate",{governorate:state.gov});try{localStorage.setItem("gzdir",JSON.stringify({gov:state.gov}))}catch(e){}render()}
   else if(t.dataset.id){track("view_business",{business:t.dataset.id});openCard(t.dataset.id)}
   else if(t.hasAttribute("data-close"))$("card").close();
   else if(t.dataset.copy){track("contact_click",{via:"phone"});copy(fmtPhone(t.dataset.copy),"تم نسخ الرقم")}
   else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}\nالموقع: ${mapsUrl(b)}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
-  else if(t.id==="reset"){state.q="";state.cat="all";state.sub="";state.gov="all";$("q").value="";render()}
+  else if(t.id==="reset"){state.q="";state.cat="all";state.sub="";state.sq="";state.gov="all";$("q").value="";render()}
 });
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
 document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
