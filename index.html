@@ -27,13 +27,18 @@ a{color:var(--sea)}
 button,input{font:inherit}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
-.cover{background:var(--or);color:var(--cover-ink);position:relative;overflow:hidden}
+.cover{--cover-ink:#fff;background:linear-gradient(rgba(6,26,44,.32),rgba(6,26,44,.42)),linear-gradient(to left,rgba(6,26,44,.5),rgba(6,26,44,0) 60%),#0c2a45 url(cover-gaza.jpg) center/cover no-repeat;color:#fff;position:relative;overflow:hidden;text-shadow:0 1px 8px rgba(6,22,38,.85)}
+.cover .search,.cover .chip,.cover .ed{text-shadow:none}
+@media(max-width:700px){.cover{background-position:center,center,35% center}}
+.yr{display:flex;direction:ltr;align-items:flex-end;justify-content:space-between;gap:12px}
+.yr .year{font-size:clamp(68px,10vw,140px)}
+.gmap{width:clamp(130px,17vw,210px);height:auto;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
 .adminbtn{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#1a120b;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
 .adminbtn:hover{background:#000}
 .cover>.wrap{padding-top:44px}
 @media(max-width:560px){.adminbtn{top:10px;left:10px;min-height:38px;padding:0 12px;font-size:13px}}
 .cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
-.ed{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:var(--cover-ink);color:var(--or);padding:4px 12px;border-radius:999px}
+.ed{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:#fff;color:#0c2a45;padding:4px 12px;border-radius:999px}
 h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 10px;text-wrap:balance}
 .lede{font-size:17px;max-width:34em;margin:0}
 .year{font-size:clamp(84px,15vw,190px);line-height:.8;font-weight:700;color:#fff;opacity:.95;text-align:left;margin:0;font-family:"Readex Pro",sans-serif;letter-spacing:-.04em}
@@ -41,10 +46,10 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .stats b{font-family:"Readex Pro",sans-serif;font-size:22px}
 .search{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 2px 0 var(--cover-ink)}
 .search input{border:0;outline:0;padding:10px 14px;font-size:17px;background:transparent;color:#141210}
-.search button{border:0;border-radius:10px;background:var(--cover-ink);color:#fff;padding:0 22px;font-weight:700;min-height:48px;cursor:pointer}
+.search button{border:0;border-radius:10px;background:#0c2a45;color:#fff;padding:0 22px;font-weight:700;min-height:48px;cursor:pointer}
 .govs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:2px solid var(--cover-ink);background:transparent;color:var(--cover-ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
-.chip[aria-pressed=true]{background:var(--cover-ink);color:#fff}
+.chip{border:2px solid var(--cover-ink);background:rgba(8,32,52,.6);color:var(--cover-ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
+.chip[aria-pressed=true]{background:#fff;color:#0c2a45}
 .book{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;max-width:1240px;margin-inline:auto}
 .tabs{display:flex;flex-direction:column;gap:4px;padding-top:24px;position:sticky;top:0;align-self:start;max-height:100svh;overflow:auto}
 .tab{display:flex;align-items:center;gap:10px;border:0;background:var(--paper);color:var(--ink);text-align:start;padding:10px 12px;border-radius:0 12px 12px 0;cursor:pointer;min-height:44px;border-inline-start:8px solid var(--c);font-weight:500}
@@ -257,7 +262,7 @@ dialog{max-height:calc(100svh - 32px)}
       <p class="lede">كل محل وشركة وحرفة في المحافظات الخمس: الهاتف والعنوان وروابط التواصل في بطاقة واحدة.</p>
     </div>
     <div>
-      <p class="year">2027</p>
+      <div class="yr"><p class="year">2027</p><img class="gmap" src="gaza-map.svg" alt="خارطة قطاع غزة بمحافظاته الخمس"></div>
       <div class="stats" id="stats"></div>
     </div>
     <form class="search" id="searchForm" role="search">
