@@ -283,6 +283,12 @@ dialog{max-height:calc(100svh - 32px)}
 .social a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
 .social svg{width:18px;height:18px}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
+.jump{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1001;display:grid;gap:8px}
+.jump button{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:#0c2a45;color:#ffd45a;cursor:pointer;box-shadow:0 6px 18px -4px rgba(0,0,0,.55);transition:opacity .2s}
+.jump button:hover{background:#15507c}.jump button:focus-visible{outline:3px solid #f26b1d;outline-offset:2px}
+.jump button:disabled{opacity:.35;cursor:default}
+.jump svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:700px){footer .wrap{padding-inline-end:56px}.jump{left:10px}.jump button{width:46px;height:46px}body:has(.adminbar:not([hidden])) .jump{bottom:120px}}
 .toast{position:fixed;bottom:80px;max-width:calc(100vw - 32px);text-align:center;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 @media(max-width:900px){html{scroll-padding-top:84px}.book{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(5vw,16px);max-height:none;scroll-snap-type:x proximity}.tab{flex:none;border-radius:12px;border-inline-start:0;border-bottom:5px solid var(--c);scroll-snap-align:start}.page{border:0}}
@@ -452,6 +458,7 @@ dialog{max-height:calc(100svh - 32px)}
   <div id="getBody"></div>
   <div class="gd-btns"><button type="button" class="btn sea" id="getGo" hidden>تثبيت الآن</button><button type="button" class="btn ghost" id="getCopy" hidden>نسخ رابط الدليل</button><button type="button" class="btn ghost" id="getClose">إغلاق</button></div>
 </div></dialog>
+<div class="jump" id="jump" hidden><button type="button" id="jumpUp" aria-label="الرجوع إلى الأعلى" title="إلى الأعلى"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m-7 7 7-7 7 7"/></svg></button><button type="button" id="jumpDown" aria-label="النزول إلى الأسفل" title="إلى الأسفل"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-7-7 7 7 7-7"/></svg></button></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -551,21 +558,12 @@ function applyDb(){
    Side every 4 s, in-list and governorate ads every 5 s. Each visit starts at a random point;
    a link ending in #ad-<id> starts on that ad (to show an advertiser his ad). */
 const ROT_MS={top:3000,side:4000,list:5000};
-const OFFER={food:"عروض اليوم وتوصيل لكل الأحياء",market:"تخفيضات نهاية الأسبوع على المواد الغذائية",fashion:"تشكيلة الشتاء الجديدة وصلت",mobile:"أحدث الأجهزة وصيانة في ساعة",health:"خدمة على مدار الساعة",build:"أسعار الجملة للمقاولين",home:"خصم حتى 30% على غرف النوم والجلوس",beauty:"احجزي موعدك اليوم",cars:"فحص مجاني مع كل صيانة",crafts:"نصل إليك في نفس اليوم",edu:"التسجيل مفتوح للفصل الجديد",office:"خدمة سريعة وأسعار مناسبة"};
-function buildAds(){
-  const mk=(b,slot,x={})=>({id:slot+"-"+b.id,slot,biz:b.id,cat:null,gov:null,t:b.name,s:OFFER[b.cat]||"",a1:catBy[b.cat].c,...x});
-  const DATA=S_DATA.filter(b=>catBy[b.cat]&&!(DBBIZ.find(r=>r.id===b.id)?.hidden));
-  ADS=[...DATA.filter((b,i)=>i%3===0).slice(0,20).map(b=>mk(b,"top")),
-       ...DATA.filter((b,i)=>i%3===1).slice(0,8).map(b=>mk(b,"side")),
-       ...DATA.filter((b,i)=>i%5===1||i%5===3).map(b=>mk(b,"cat",{cat:b.cat})),
-       ...GOVS.flatMap(g=>DATA.filter(b=>b.gov===g.id).slice(0,3).map(b=>mk(b,"gov",{gov:g.id,s:"في "+g.n+" · "+(OFFER[b.cat]||"")})))];
-}
+/* Only ads from the ads list (directory_ads) are shown, and only those with a picture that opens. */
 const adHtml=a=>{
-  if(a.real){const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
-    return `<a class="ad R${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:""}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.imgs.length>1?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}" onload="adFit(this)">`).join("")}</span>`:a.imgs.length?`<span class="adimg"><img alt="" src="${esc(a.imgs[0])}" onload="adFit(this)"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`}
-  const b=DATA.find(x=>x.id===a.biz)||S_DATA.find(x=>x.id===a.biz);return `<a class="ad" href="#ad-${a.id}" data-ad="${a.id}" style="--a1:${a.a1}"><span class="tag">إعلان · مثال</span><span class="adimg">${pic(b,600)}</span><span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s)}</span></span><span class="go">اعرف أكثر</span></a>`};
+  const href=a.biz?`#ad-${a.id}`:a.phone?`https://wa.me/${a.phone.replace(/\D/g,"").replace(/^0/,"970")}`:(a.link||`#ad-${a.id}`);
+    return `<a class="ad R${a.lay==="wide"||a.lay==="tall"?" L-"+a.lay:""}" href="${esc(href)}" ${href.startsWith("#")?"":'target="_blank" rel="noopener"'} data-ad="${esc(a.id)}" style="--a1:${esc(a.a1)}"><span class="tag">إعلان</span>${a.imgs.length>1?`<span class="adimgs">${a.imgs.map(u=>`<img alt="" src="${esc(u)}" onload="adFit(this)">`).join("")}</span>`:a.imgs.length?`<span class="adimg"><img alt="" src="${esc(a.imgs[0])}" onload="adFit(this)"></span>`:""}<span class="adtxt"><b>${esc(a.t)}</b><span class="s">${esc(a.s||"")}</span></span><span class="go">${a.phone?"تواصل الآن":"اعرف أكثر"}</span></a>`};
 let DBADS=[];
-const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,imgs:(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).slice(0,4),lay:r.layout||"auto",phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
+const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,imgs:(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).filter(Boolean).slice(0,4),lay:r.layout||"auto",phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
 /* «تلقائي»: a single picture decides the shape from its own width and height. */
 window.adFit=im=>{const ad=im.closest(".ad");if(!ad||ad.classList.contains("L-wide")||ad.classList.contains("L-tall"))return;
   if(im!==im.parentNode.firstElementChild)return;const r=im.naturalWidth/im.naturalHeight;ad.classList.add(r<0.95?"L-tall":"L-wide")};
@@ -577,21 +575,34 @@ async function uploadAdImages(files){const urls=[];let ratio=null;
   return{urls,ratio}}
 /* An ad bought N times shows N times per round, spread evenly between the other ads. */
 const spread=list=>list.flatMap((a,i)=>Array.from({length:a.rep||1},(_,j)=>({a,k:(j+.5)/(a.rep||1)+i*1e-6}))).sort((x,y)=>x.k-y.k).map(x=>x.a);
-function mergeDbAds(){const live=spread(DBADS.filter(r=>r.active&&r.starts_on<=today()&&r.ends_on>=today()).map(fromDb));
-  const slots=new Set(live.map(a=>a.slot));buildAds();ADS=[...ADS.filter(a=>!slots.has(a.slot)),...live];
+function mergeDbAds(){const live=spread(DBADS.filter(r=>r.active&&r.starts_on<=today()&&r.ends_on>=today()).map(fromDb).filter(a=>a.imgs.length));
+  ADS=live;
   {const t=targetAd(),a=t&&live.find(x=>x.id===t);if(a?.cat)state.cat=a.cat;if(a?.gov)state.gov=a.gov}
   for(const r of [...ROTS])if(r.el.id==="adTop")ROTS.delete(r);rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);render()}
 const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
 const ROTS=new Set();
 const targetAd=()=>location.hash.startsWith("#ad-")?location.hash.slice(4):null;
+/* Does a picture open? Each is checked once; a failed one is tried again later. */
+const IMGS=new Map();
+const imgOk=u=>{if(!IMGS.has(u))IMGS.set(u,new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth>1);im.onerror=()=>{setTimeout(()=>IMGS.delete(u),60000);r(false)};im.src=u}));
+  return Promise.race([IMGS.get(u),new Promise(r=>setTimeout(()=>r(false),12000))])};
+/* The next ad appears only once its pictures are ready; until then the place keeps the current ad, or stays hidden. */
 function rotator(el,items,ms,offset=0,rand=true){
-  if(!el||!items.length){if(el)el.hidden=true;return}
+  if(!el)return;
+  for(const x of [...ROTS])if(x.el===el)ROTS.delete(x);
+  if(!items.length){el.hidden=true;el.innerHTML="";return}
+  if(!el.firstElementChild)el.hidden=true;
   const t=targetAd(),ti=items.findIndex(a=>a.id===t);
-  const r={el,items,ms,i:ti>=0?ti:((rand?Math.floor(Math.random()*items.length):0)+offset)%items.length,last:Date.now()};
-  const show=()=>{el.innerHTML=adHtml(r.items[r.i]);el.firstElementChild.classList.add("fade")};
-  r.show=show;show();ROTS.add(r);return r;
+  const r={el,items,ms,i:ti>=0?ti:((rand?Math.floor(Math.random()*items.length):0)+offset)%items.length,last:Date.now(),busy:false};
+  r.show=async()=>{r.busy=true;let done=false;
+    for(let k=0;k<items.length&&!done&&ROTS.has(r);k++){const n=(r.i+k)%items.length,a=items[n],ok=await Promise.all(a.imgs.map(imgOk)),imgs=a.imgs.filter((_,j)=>ok[j]);
+      if(!imgs.length||!ROTS.has(r))continue;
+      r.i=n;el.innerHTML=adHtml({...a,imgs});el.hidden=false;el.firstElementChild.classList.add("fade");done=true}
+    if(!done&&ROTS.has(r)){el.hidden=true;el.innerHTML=""}
+    r.last=Date.now();r.busy=false};
+  ROTS.add(r);r.show();return r;
 }
-setInterval(()=>{if(document.hidden)return;const now=Date.now();for(const r of ROTS){if(!r.el.isConnected){ROTS.delete(r);continue}if(r.items.length>1&&now-r.last>=r.ms){r.i=(r.i+1)%r.items.length;r.last=now;r.show()}}},250);
+setInterval(()=>{if(document.hidden)return;const now=Date.now();for(const r of ROTS){if(!r.el.isConnected){ROTS.delete(r);continue}if(!r.busy&&(r.items.length>1||r.el.hidden)&&now-r.last>=(r.el.hidden?15000:r.ms)){r.i=(r.i+1)%r.items.length;r.show()}}},250);
 function listAdPool(){
   const gov=state.gov!=="all"?ADS.filter(a=>a.slot==="gov"&&a.gov===state.gov):[];
   const cat=ADS.filter(a=>a.slot==="cat"&&(state.cat==="all"||a.cat===state.cat));
@@ -731,7 +742,6 @@ mapRO.observe($("map"));
 $("card").addEventListener("click",e=>{if(e.target===$("card"))$("card").close()});
 $("searchForm").addEventListener("submit",e=>{e.preventDefault();state.q=$("q").value.trim();track("search",{term:state.q});state.cat="all";state.sub="";render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})});
 $("q").addEventListener("input",()=>{state.q=$("q").value.trim();render()});
-buildAds();
 {const t=targetAd(),a=t&&ADS.find(x=>x.id===t);if(a?.cat)state.cat=a.cat;if(a?.gov)state.gov=a.gov}
 rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);
 render();
@@ -785,7 +795,7 @@ const syncSlot=()=>{$("w_cat").hidden=$("f_slot").value!=="cat";$("w_gov").hidde
 $("f_slot").addEventListener("change",syncSlot);
 const plus=(d,n)=>{const x=new Date(d+"T12:00:00");x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
 function renderAdsAdmin(){
-  const t=today(),stat=r=>!r.active?["موقوف","st-off"]:r.ends_on<t?["منتهٍ","st-off"]:r.starts_on>t?["يبدأ "+dmy(r.starts_on),""]:["يعمل","st-on"];
+  const t=today(),stat=r=>!r.active?["موقوف","st-off"]:r.ends_on<t?["منتهٍ","st-off"]:!((r.images&&r.images.length)||r.image_url)?["بدون صور — لا يظهر للزوار","st-off"]:r.starts_on>t?["يبدأ "+dmy(r.starts_on),""]:["يعمل","st-on"];
   const counts=Object.keys(SLOTN).map(k=>`${SLOTN[k]}: ${DBADS.filter(r=>r.slot===k&&stat(r)[0]==="يعمل").reduce((n,r)=>n+(r.repeats||1),0)}`).join(" · ");
   $("adsList").innerHTML=`<p style="margin:0 0 4px;color:var(--mute);font-size:14px">الإعلانات العاملة الآن — ${counts}</p>`+(DBADS.length?DBADS.map(r=>{const[st,cl]=stat(r);return `<div class="adrow"><span class="sw" style="background:${/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#999"}"></span><div><b>${esc(r.title)}</b> <span class="${cl}">${esc(st)}</span><small>${SLOTN[r.slot]||""}${r.cat&&catBy[r.cat]?" · "+esc(catBy[r.cat].n):""}${r.gov&&govBy[r.gov]?" · "+esc(govBy[r.gov].n):""} · من ${esc(dmy(r.starts_on))} حتى ${esc(dmy(r.ends_on))}</small></div><div class="acts"><select class="rep" data-adlay="${esc(r.id)}" aria-label="شكل الإعلان">${[["auto","تلقائي"],["wide","عرضي"],["tall","طولي"]].map(([v,t])=>`<option value="${v}"${((r.layout==="wide"||r.layout==="tall")?r.layout:"auto")===v?" selected":""}>${t}</option>`).join("")}</select><button type="button" data-adpics="${esc(r.id)}">الصور (${(r.images&&r.images.length)||(r.image_url?1:0)})</button><select class="rep" data-adrep="${esc(r.id)}" aria-label="عدد مرات الظهور في الدورة">${Array.from({length:20},(_,i)=>`<option value="${i+1}"${(r.repeats||1)===i+1?" selected":""}>×${i+1}</option>`).join("")}</select><button type="button" data-adlink="${esc(r.id)}">نسخ رابط المعلن</button><button type="button" data-adext="${esc(r.id)}">تمديد أسبوع</button><button type="button" data-adtog="${esc(r.id)}">${r.active?"إيقاف":"تشغيل"}</button><button type="button" data-addel="${esc(r.id)}">حذف</button></div></div>`}).join(""):`<p style="color:var(--mute)">لا توجد إعلانات حقيقية بعد، فالدليل يعرض الإعلانات الأمثلة.</p>`);
 }
@@ -806,12 +816,13 @@ document.querySelector("[data-adclose]").addEventListener("click",()=>$("adsAdmi
 $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;$("f_save").disabled=true;
   try{const up=await uploadAdImages(adPics.map(p=>p.file));let image_url=up.urls[0]||null;
     if(!image_url&&pickBiz)image_url=photoUrl(pickBiz,800);
+    if(!image_url)throw new Error("noimg");
     const layout=$("f_lay").value;
     const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls.length?up.urls:(image_url?[image_url]:[]),layout};
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
     $("adForm").reset();adPics=[];drawAdPics();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
-  catch(err){console.error(err);err?.message==="dates"?toast("تاريخ النهاية قبل البداية"):dbErr(err,"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
+  catch(err){console.error(err);err?.message==="noimg"?toast("أضف صورة واحدة على الأقل، فالإعلان لا يظهر بدون صور"):err?.message==="dates"?toast("تاريخ النهاية قبل البداية"):dbErr(err,"تعذّرت إضافة الإعلان")}finally{$("f_save").disabled=false}});
 $("adsList").addEventListener("change",async e=>{const l=e.target.closest("[data-adlay]");if(l&&isAdmin){
     const{error}=await sb.from("directory_ads").update({layout:l.value}).eq("id",l.dataset.adlay);if(error)return dbErr(error,"تعذّر الحفظ");toast("تم تغيير شكل الإعلان");return loadAds()}
   const s=e.target.closest("[data-adrep]");if(!s||!isAdmin)return;
@@ -935,6 +946,21 @@ $("e_save").addEventListener("click",async()=>{if(!editAd||!isAdmin)return;const
   const{error}=await sb.from("directory_ads").update({images:urls,image_url:urls[0]||null}).eq("id",editAd);if(error)return dbErr(error,"تعذّر الحفظ");
   $("picsDlg").close();toast(`تم حفظ ${urls.length} ${urls.length===1?"صورة":"صور"}`);await loadAds()});
 $("openAds").addEventListener("click",()=>{fillPickCats();choosePick(null);$("p_biz").disabled=true});
+/* ---------- Arrows: to the top and to the bottom of whatever is open (the page, or a long window) ---------- */
+{const box=$("jump"),page=document.scrollingElement;
+ const target=()=>[...document.querySelectorAll("dialog[open]")].pop()||page;
+ const sync=()=>{const t=target(),host=t===page?document.body:t,max=t.scrollHeight-t.clientHeight;
+  if(box.parentNode!==host)host.appendChild(box);
+  box.hidden=max<(t===page?400:160);$("jumpUp").disabled=t.scrollTop<8;$("jumpDown").disabled=t.scrollTop>max-8};
+ /* Short moves glide; on a very long page the jump is immediate. */
+ const go=down=>{const t=target(),to=down?t.scrollHeight:0,far=Math.abs(to-t.scrollTop)>6000||matchMedia("(prefers-reduced-motion:reduce)").matches;t.scrollTo({top:to,behavior:far?"instant":"smooth"})};
+ $("jumpUp").addEventListener("click",()=>go(false));$("jumpDown").addEventListener("click",()=>go(true));
+ let q=0;const later=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;sync()})};
+ document.addEventListener("scroll",later,{passive:true,capture:true});addEventListener("resize",later);
+ const ro=new ResizeObserver(later);ro.observe(document.body);
+ document.querySelectorAll("dialog").forEach(d=>{new MutationObserver(later).observe(d,{attributes:true,attributeFilter:["open"]});ro.observe(d)});
+ new MutationObserver(later).observe($("card"),{childList:true});
+ sync()}
 /* ---------- Phone app: the install button on the cover ---------- */
 {const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua);
  /* Facebook, Instagram and similar open links in their own small browser, which cannot install apps. */
