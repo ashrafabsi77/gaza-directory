@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دليل قطاع غزة التجاري 2027</title>
 <meta name="description" content="دليل قطاع غزة التجاري 2027: محلات وشركات وحرف المحافظات الخمس مع الهاتف والعنوان والخريطة وروابط التواصل.">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0c2a45">
+<link rel="icon" type="image/png" sizes="48x48" href="/app/favicon-48.png">
+<link rel="apple-touch-icon" href="/app/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="دليل غزة">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>/* The browser offers installation once, possibly before the page script is ready: keep the offer for the button. */
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();window.installEvt=e;dispatchEvent(new Event("install-ready"))});</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -38,10 +47,34 @@ button,input{font:inherit}
 .yr{display:flex;direction:ltr;align-items:flex-end;justify-content:space-between;gap:12px}
 .yr .year{font-size:clamp(68px,10vw,140px)}
 .gmap{width:clamp(130px,17vw,210px);height:auto;flex:none;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
-.adminbtn{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#1a120b;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.coverbar{position:absolute;top:14px;left:14px;z-index:3;display:flex;direction:ltr;align-items:center;gap:12px}
+.getapp{display:inline-flex;direction:rtl;align-items:center;gap:12px;border:2px solid #fff;border-radius:18px;padding:7px 8px 7px 18px;background:linear-gradient(#ffe58f,#ffd045 55%,#f3b524);color:#0c2a45;font:inherit;font-weight:700;text-align:start;text-shadow:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.75)}
+.getapp:hover{background:linear-gradient(#fff0b8,#ffda66 55%,#ffc233)}
+.getapp:focus-visible,.adminbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.getapp img{display:block;width:54px;height:54px;border-radius:13px}
+.getapp b{display:block;font-family:"Readex Pro",sans-serif;font-size:21px;line-height:1.3;white-space:nowrap}
+.getapp small{display:block;font-size:14px;line-height:1.3;white-space:nowrap}
+.getapp svg{flex:none;width:30px;height:30px}
+#getDlg{max-width:min(460px,calc(100vw - 32px))}
+.gd{padding:20px;display:grid;gap:14px}
+.gd-head{display:flex;align-items:center;gap:14px}
+.gd-head img{width:64px;height:64px;border-radius:15px;flex:none}
+.gd h3{margin:0;font-size:21px;line-height:1.35}
+.gd p{margin:0}
+.gd-steps{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:s}
+.gd-steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:12px}
+.gd-steps li::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#0c2a45;color:#ffd45a;font:700 17px "Readex Pro",sans-serif}
+.gd-steps small{display:block;color:var(--mute);font-size:14px}
+.gd-steps svg{width:22px;height:22px;vertical-align:-5px;color:var(--sea)}
+.gd-qr{display:block;width:min(220px,60vw);height:auto;margin-inline:auto;border:1px solid var(--rule);border-radius:12px}
+.gd-btns{display:flex;flex-wrap:wrap;gap:8px}
+.adminbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;border:0;background:#1a120b;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
 .adminbtn:hover{background:#000}
 .cover>.wrap{padding-top:44px}
-@media(max-width:560px){.adminbtn{top:10px;left:10px;min-height:38px;padding:0 12px;font-size:13px}}
+@media(max-width:900px){.getapp{gap:8px;border-radius:14px;padding:4px 5px 4px 12px}.getapp img{width:40px;height:40px;border-radius:10px}.getapp b{font-size:16px}.getapp small{display:none}.getapp svg{width:22px;height:22px}}
+@media(max-width:560px){.coverbar{top:10px;left:10px;right:10px;justify-content:space-between;gap:8px}.adminbtn{min-height:38px;padding:0 12px;font-size:13px}}
+@media(max-width:375px){.getapp{gap:6px;padding-left:9px}.getapp img{width:36px;height:36px}.adminbtn{padding:0 10px}#advertise .price{gap:6px}#advertise .price .big{font-size:56px}}
+@media(max-width:345px){.getapp img{display:none}.getapp{padding:8px 12px}}
 .cover .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
 .ed{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:15px;background:#fff;color:#0c2a45;padding:4px 12px;border-radius:999px}
 h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margin:14px 0 10px;text-wrap:balance}
@@ -225,6 +258,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .m-slot b,.slots i{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#fff;color:#141210;font:700 13px "Readex Pro",sans-serif;flex:none;font-style:normal}
 .s1{background:#7048e8;padding:12px 8px}.s2{background:#1864ab;min-height:70px}.s3{background:#e8590c}.s4{background:#343a40}
 .slots{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.slots{grid-template-columns:minmax(0,1fr)}
 .slots li{background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
 .slots b{font-family:"Readex Pro",sans-serif;font-size:17px;display:flex;gap:8px;align-items:center}
 .slots span{color:var(--mute);font-size:14px;grid-column:1}
@@ -270,7 +304,10 @@ dialog{max-height:calc(100svh - 32px)}
 </head>
 <body>
 <header class="band cover">
-  <button type="button" class="adminbtn" id="adminLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>دخول الموظفين</button>
+  <div class="coverbar">
+    <button type="button" class="getapp" id="getApp"><img src="/app/icon-192.png" alt="" width="54" height="54"><span><b>تنزيل التطبيق</b><small>مجاناً على جوالك</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg></button>
+    <button type="button" class="adminbtn" id="adminLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>دخول الموظفين</button>
+  </div>
   <div class="wrap">
     <div class="titlebox">
       <span class="ed brand" dir="ltr"><img src="beonline-b.jpg" alt="" width="58" height="58"><span class="who"><small dir="rtl">تنفيذ وإشراف</small><bdi>Be Online IT</bdi></span></span>
@@ -410,6 +447,11 @@ dialog{max-height:calc(100svh - 32px)}
 <div style="display:flex;align-items:center;gap:10px"><h3 id="catT" style="margin:0;font-size:22px">الأقسام</h3><button type="button" class="btn ghost" data-catclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="catForm" class="adform"><label class="wide">اسم القسم الجديد<input id="c_name" required maxlength="40" placeholder="مثلاً: محطات تحلية المياه"></label><label>اللون<input id="c_color" type="color" value="#0b7285"></label><button class="btn sea" type="submit">إضافة القسم</button></form>
 <div id="catList" style="display:grid;gap:8px"></div></div></dialog>
+<dialog id="getDlg" aria-labelledby="getT"><div class="gd">
+  <div class="gd-head"><img src="/app/icon-192.png" alt="" width="64" height="64"><div><h3 id="getT">تنزيل تطبيق دليل غزة</h3><p id="getLead" style="color:var(--mute)"></p></div></div>
+  <div id="getBody"></div>
+  <div class="gd-btns"><button type="button" class="btn sea" id="getGo" hidden>تثبيت الآن</button><button type="button" class="btn ghost" id="getCopy" hidden>نسخ رابط الدليل</button><button type="button" class="btn ghost" id="getClose">إغلاق</button></div>
+</div></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -893,6 +935,34 @@ $("e_save").addEventListener("click",async()=>{if(!editAd||!isAdmin)return;const
   const{error}=await sb.from("directory_ads").update({images:urls,image_url:urls[0]||null}).eq("id",editAd);if(error)return dbErr(error,"تعذّر الحفظ");
   $("picsDlg").close();toast(`تم حفظ ${urls.length} ${urls.length===1?"صورة":"صور"}`);await loadAds()});
 $("openAds").addEventListener("click",()=>{fillPickCats();choosePick(null);$("p_biz").disabled=true});
+/* ---------- Phone app: the install button on the cover ---------- */
+{const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1),isAndroid=/Android/.test(ua);
+ /* Facebook, Instagram and similar open links in their own small browser, which cannot install apps. */
+ const inApp=/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Snapchat|Twitter|Line\//.test(ua)||(isAndroid&&/; wv\)/.test(ua))||(isIOS&&!/Safari\//.test(ua));
+ const standalone=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+ const SHARE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M7 11H5v10h14V11h-2"/></svg>';
+ const steps=a=>`<ol class="gd-steps">${a.map(x=>`<li><div>${x}</div></li>`).join("")}</ol>`;
+ const help=()=>{
+  if(inApp)return{copy:1,lead:"أنت الآن داخل متصفح تطبيق آخر، والتنزيل يتم من متصفح الجوال.",body:isIOS
+    ?steps(["اضغط زر <b>•••</b> أو زر المشاركة "+SHARE+" في طرف الشاشة.","اختر <b>«فتح في Safari»</b> أو «فتح في المتصفح».<small>إن لم تجده، انسخ الرابط من الزر بالأسفل وافتحه في Safari.</small>","اضغط <b>«تنزيل التطبيق»</b> من جديد."])
+    :`<a class="btn sea" style="display:flex;justify-content:center;margin-bottom:10px" href="intent://${location.host}/#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=${encodeURIComponent(location.origin+"/")};end">افتح الدليل في Chrome</a>`+steps(["افتح الدليل في <b>Chrome</b> من الزر بالأعلى.<small>إن لم يفتح، انسخ الرابط من الزر بالأسفل والصقه في Chrome.</small>","اضغط <b>«تنزيل التطبيق»</b> من جديد."])};
+  if(isIOS)return{lead:"على الآيفون يُضاف التطبيق بثلاث خطوات.",body:steps(["اضغط زر المشاركة "+SHARE+" في المتصفح.<small>إن لم يظهر، اضغط <b>•••</b> ثم «مشاركة».</small>","انزل في القائمة واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.","اضغط <b>«إضافة»</b>، فتظهر أيقونة دليل غزة على شاشتك."])};
+  if(isAndroid)return{lead:"أضفه من قائمة المتصفح.",body:steps(["اضغط قائمة المتصفح <b>⋮</b> أو <b>☰</b>.","اختر <b>«تثبيت التطبيق»</b> أو <b>«الإضافة إلى الشاشة الرئيسية»</b>.","اضغط <b>«تثبيت»</b>.<small>إن كان التطبيق مثبتاً من قبل، ستجد أيقونته على شاشة جوالك.</small>"])};
+  return{copy:1,lead:"وجّه كاميرا جوالك إلى الرمز ليفتح الدليل، ثم اضغط «تنزيل التطبيق».",body:'<img class="gd-qr" src="/app/qr.svg" alt="رمز يفتح الدليل على الجوال" width="220" height="220">'}};
+ const sync=()=>{$("getApp").hidden=standalone();$("getGo").hidden=!window.installEvt;$("getGo").textContent=isAndroid?"تثبيت الآن":"تثبيت على هذا الكمبيوتر"};
+ const ask=async()=>{const ev=window.installEvt;if(!ev)return false;window.installEvt=null;$("getDlg").close();
+  try{await ev.prompt();const r=await ev.userChoice;track("app_install_choice",{outcome:r.outcome})}catch(e){}sync();return true};
+ $("getApp").addEventListener("click",()=>{track("app_install_click",{});if(isAndroid&&window.installEvt)return ask();
+  const h=help();$("getLead").textContent=h.lead;$("getBody").innerHTML=h.body;$("getCopy").hidden=!h.copy;sync();$("getDlg").showModal()});
+ $("getGo").addEventListener("click",ask);
+ $("getCopy").addEventListener("click",()=>copy(location.origin+"/","تم نسخ الرابط"));
+ $("getClose").addEventListener("click",()=>$("getDlg").close());
+ $("getDlg").addEventListener("click",e=>{if(e.target===$("getDlg"))$("getDlg").close()});
+ addEventListener("install-ready",sync);
+ addEventListener("appinstalled",()=>{window.installEvt=null;track("app_installed",{});if($("getDlg").open)$("getDlg").close();$("getApp").hidden=true;toast("تم تثبيت التطبيق — ستجد أيقونة «دليل غزة» على شاشتك")});
+ sync();if(standalone())track("app_open",{});
+ addEventListener("offline",()=>toast("انقطع الإنترنت — ما يظهر الآن آخر نسخة محفوظة"));
+ if("serviceWorker"in navigator){const reg=()=>navigator.serviceWorker.register("/sw.js").catch(()=>{});document.readyState==="complete"?reg():addEventListener("load",reg,{once:true})}}
 initSupa();
 }
 </script>
