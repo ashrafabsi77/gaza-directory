@@ -534,6 +534,213 @@ DATA.forEach(b=>b.sample=true);
 const stem=w=>w.replace(/^(ال|و)/,"").replace(/(ات|ة|ون|ين)$/,"");
 const guessSub=(name,subs=[])=>subs.find(x=>x.split(/\s+/).some(w=>w.length>2&&name.includes(stem(w))))||"";
 DATA.forEach(b=>{const c=CATS.find(x=>x.id===b.cat);b.sub=guessSub(b.name,c&&c.subs)});
+/* Real shops in the free listing: [id, name, section, subsection, governorate, address, phone].
+   Staff edit them from the site like any other shop; their edits (directory_businesses) take the place of these lines. */
+const SHOPS=[
+["gm001","C House سي هاوس","food","مطاعم","gaza","جمال عبد الناصر","0594333211"],
+["gm002","برشلونة كتشن","food","مطاعم","gaza","تل الهوا، شارع الأبراج","082625258"],
+["gm003","بيليني Bellini","food","مطاعم","gaza","كابيتال مول","0595500010"],
+["gm004","جاردن بيتش","food","مطاعم","gaza","الشاطئ",""],
+["gm005","كزا ميزا","food","مطاعم","gaza","الرمال، عمر المختار","082866888"],
+["gm006","مزاج كافيه","food","مطاعم","gaza","النصر","082831022"],
+["gm007","مطعم بيت ستي","food","مطاعم","gaza","الزيتون",""],
+["gm008","مطعم سنونو","food","مطاعم","gaza","تل الهوا، شارع بيروت","0599468542"],
+["gm009","مطعم لانوفا","food","مطاعم","gaza","عمر المختار","0598664444"],
+["gm010","مطعم ومطبخ التاج","food","مطاعم","gaza","","0593104000"],
+["gm011","مطاعم زهران","food","مطاعم","mid","النصيرات","0592070704"],
+["gm012","مطبخ خليل النجار","food","مطاعم","mid","دير البلح، شارع الحتو","0597046046"],
+["gm013","مطعم جار القلعة 2","food","مطاعم","mid","النصيرات","0595417089"],
+["gm014","مطعم جنين","food","مطاعم","mid","النصيرات، الدوار العام","0595864888"],
+["gm015","مطعم سمرة للمأكولات الشعبية","food","مطاعم","mid","البريج، شارع مصطفى حافظ","0599607129"],
+["gm016","مطعم سمرة للمأكولات الشعبية 2","food","مطاعم","mid","النصيرات","0598693005"],
+["gm017","مطعم عبود للمأكولات الشعبية","food","مطاعم","mid","دير البلح",""],
+["gm018","مطعم وكافتيريا النويري","food","مطاعم","mid","النصيرات","082557255"],
+["gm019","مطعم وكافيه العاصمة","food","مطاعم","mid","النصيرات","0594804807"],
+["gm020","دجاج بروست — فرع خان يونس","food","مطاعم","khy","",""],
+["gm021","مطعم وبحيرة فش فرش","food","مطاعم","khy","المحررات",""],
+["gm022","مطعم حسن أبو شر","food","مطاعم","rafah","تل السلطان",""],
+["gm023","مطعم حمدان للمأكولات الشعبية","food","مطاعم","north","جباليا، الفالوجا",""],
+["gm024","مطعم زاد الشام","food","مطاعم","north","جباليا",""],
+["gm025","ملحمة ومشاوي أبو خضر البحيصي","food","مشاوي","mid","دير البلح، شارع السوق","0599356087"],
+["gm026","مطعم وملحمة عاهد الشوا 2","food","مشاوي","khy","","0599344430"],
+["gm027","شاورما إياد","food","شاورما","gaza","الرمال",""],
+["gm028","مطعم الشاورما التركي","food","شاورما","gaza","الوحدة، مقابل الشفاء","0599406550"],
+["gm029","مطعم الشيف وريف","food","شاورما","gaza","الرمال",""],
+["gm030","مطعم وشاورما سلمان","food","شاورما","gaza","الرمال، برج الشفاء","0595062030"],
+["gm031","شاورما يوسف أبو حصيرة","food","شاورما","mid","النصيرات","0592106160"],
+["gm032","شاورما زاد","food","شاورما","khy","","0593940004"],
+["gm033","شاورما أمجد","food","شاورما","north","جباليا","0592555960"],
+["gm034","بيتزا ومطعم محمد سعيد","food","بيتزا","gaza","مقر العيون","0599244882"],
+["gm035","جلاسيه الأمير — فرع الرمال","food","حلويات وكيك","gaza","الرمال، شارع الشهداء","0592226522"],
+["gm036","حلويات القاضي","food","حلويات وكيك","gaza","","0592800001"],
+["gm037","متجر غزة أونلاين (حلويات عمانية)","food","حلويات وكيك","gaza","ممدوح صيدم","0597109795"],
+["gm038","حلويات الأمراء","food","حلويات وكيك","mid","النصيرات","0598330066"],
+["gm039","مرطبات الشام","food","حلويات وكيك","mid","دير البلح","0599690289"],
+["gm040","بوظة حمادة — فرع رفح","food","حلويات وكيك","rafah","","082141410"],
+["gm041","مطبخ الحارة — بيت الأكيلة","food","مطابخ منزلية","gaza","",""],
+["gm042","Cupresso","food","كافيهات","gaza","الرمال","0566666694"],
+["gm043","برانش كافيه","food","كافيهات","gaza","","082868697"],
+["gm044","كوفي شوب الباقة","food","كافيهات","gaza","شارع الرشيد، دوار الميناء","0599162284"],
+["gm045","دريم كافيه","food","كافيهات","mid","النصيرات",""],
+["gm046","فلامنجو","food","كافيهات","mid","دير البلح","0598619564"],
+["gm047","هوانا كافيه","food","كافيهات","khy","","0592380305"],
+["gm048","باندا مول","market","سوبرماركت","gaza","","0593555782"],
+["gm049","بيج ماركت","market","سوبرماركت","gaza","الشجاعية","1700800080"],
+["gm050","سوبرماركت 24","market","سوبرماركت","gaza","دوار حيدر عبد الشافي","0599392552"],
+["gm051","سوبرماركت الصحابة","market","سوبرماركت","gaza","شارع الصحابة","0566106006"],
+["gm052","سوبرماركت سبينس","market","سوبرماركت","gaza","الشيخ رضوان","0595888680"],
+["gm053","كابيتال مول","market","سوبرماركت","gaza","عمر المختار","0566333320"],
+["gm054","مول مترو","market","سوبرماركت","gaza","شارع الشهداء","1700700600"],
+["gm055","الدنف هايبر مول","market","سوبرماركت","mid","النصيرات",""],
+["gm056","سوبرماركت أبو دلال","market","سوبرماركت","mid","النصيرات","082567879"],
+["gm057","سوبرماركت الهور","market","سوبرماركت","mid","النصيرات","0598870855"],
+["gm058","سوبرماركت شاهين","market","سوبرماركت","mid","دير البلح","0599106106"],
+["gm059","مركز البحيصي للتسوق","market","سوبرماركت","mid","دير البلح، شارع الشهداء","0599906266"],
+["gm060","مركز النخلة للتسوق","market","سوبرماركت","mid","دير البلح","0592501500"],
+["gm061","مركز النمنم التجاري","market","سوبرماركت","mid","النصيرات",""],
+["gm062","مركز طلال عواد","market","سوبرماركت","mid","دير البلح، الشارع العام","082530115"],
+["gm063","الزاد ماركت","market","سوبرماركت","khy","شارع الهندي","0592277244"],
+["gm064","القدرة ماركت","market","سوبرماركت","khy","","0599484221"],
+["gm065","سوبرماركت أطلس","market","سوبرماركت","khy","شارع جلال","0592217567"],
+["gm066","سوبرماركت الطيبات","market","سوبرماركت","khy","","0597504042"],
+["gm067","سوبرماركت العبدساوي","market","سوبرماركت","khy","",""],
+["gm068","المدينة مول","market","سوبرماركت","rafah","الشارع العام","0592654929"],
+["gm069","مول العرب","market","سوبرماركت","rafah","الجنينة","0592712712"],
+["gm070","مول المنارة لايت","market","سوبرماركت","rafah","",""],
+["gm071","سوبرماركت الرحمة","market","سوبرماركت","north","جباليا، دوار أبو شرخ","0599623823"],
+["gm072","سوبرماركت الفالوجا","market","سوبرماركت","north","جباليا، الفالوجا",""],
+["gm073","فيشارا ماركت","market","سوبرماركت","north","جباليا، النزلة","0592624222"],
+["gm074","صيدلية دلول","health","صيدليات","gaza","تل الهوا","0592527273"],
+["gm075","اليازوري فارم","health","صيدليات","khy","","0598822090"],
+["gm076","صيدلية إيلين","health","صيدليات","khy","","0598333871"],
+["gm077","صيدلية كنعان الحديثة","health","صيدليات","khy","دوار السنية","0599695247"],
+["gm078","مختبر آدم الطبي","health","مختبرات تحاليل","gaza","الشجاعية","082806485"],
+["gm079","مختبر ابن الهيثم","health","مختبرات تحاليل","gaza","مقابل الشفاء","082881569"],
+["gm080","مختبر الخطيب للتحاليل","health","مختبرات تحاليل","gaza","شارع الجلاء","082846106"],
+["gm081","Dentex dental clinic","health","عيادات أسنان","gaza","الرمال",""],
+["gm082","Global Dental Center","health","عيادات أسنان","gaza","الرمال، بنك فلسطين","0592626006"],
+["gm083","العيادة الحديثة لطب وتجميل الأسنان","health","عيادات أسنان","gaza","الشاطئ","0595070221"],
+["gm084","المركز العالمي للأسنان (World Dental Center)","health","عيادات أسنان","gaza","الوحدة","0592626003"],
+["gm085","المركز العالمي للأسنان — فرع الشيخ رضوان","health","عيادات أسنان","gaza","شارع النصر، مقابل محطة بهلول","082897020"],
+["gm086","عيادة أوركيد لطب وجراحة الفم والأسنان — د. محمد الخالدي","health","عيادات أسنان","gaza","مفترق أبو الأمين","0597837642"],
+["gm087","عيادة البسمة لطب وتقويم الأسنان","health","عيادات أسنان","gaza","قرب ميدان العيد","0595422228"],
+["gm088","عيادة السامر لتقويم وتجميل الأسنان — د. وسيم زمو","health","عيادات أسنان","gaza","الرمال، السامر","0598326926"],
+["gm089","عيادة د. شادي رمضان لتقويم وتجميل الأسنان","health","عيادات أسنان","gaza","الوحدة، مفترق بالميرا","0594142008"],
+["gm090","عيادة روتس لطب وتجميل الأسنان — د. محمد حرزالله","health","عيادات أسنان","gaza","الوحدة",""],
+["gm091","عيادة سرايفو لطب الأسنان — د. وفائي السوسي","health","عيادات أسنان","gaza","الرمال","0599602285"],
+["gm092","مركز البسمة لطب وتقويم الأسنان","health","عيادات أسنان","gaza","النصر","0568820228"],
+["gm093","مركز الليزر لطب وزراعة الأسنان","health","عيادات أسنان","gaza","الرمال، شارع الشهداء","082880038"],
+["gm094","مركز النبيل لطب الأسنان","health","عيادات أسنان","gaza","الوحدة، مقابل مركز غزة التشخيصي",""],
+["gm095","مركز النخال لطب الأسنان","health","عيادات أسنان","gaza","","0593280082"],
+["gm096","مركز وايت لطب الأسنان","health","عيادات أسنان","gaza","عز الدين القسام","0599655554"],
+["gm097","HM dental care — د. حازم أبو معيلق","health","عيادات أسنان","mid","دير البلح، شارع عكيلة","0567833563"],
+["gm098","المركز العالمي للأسنان — فرع النصيرات","health","عيادات أسنان","mid","النصيرات، مقابل موقف الزهراء","082556333"],
+["gm099","عيادة أسنان د. محمود حمد","health","عيادات أسنان","mid","النصيرات، الشارع العام","0599201280"],
+["gm100","عيادة كروما للأسنان","health","عيادات أسنان","mid","دير البلح، شارع البركة","0592655332"],
+["gm101","Artista dental clinic","health","عيادات أسنان","khy","","0595298881"],
+["gm102","المركز العالمي للأسنان — فرع خان يونس","health","عيادات أسنان","khy","شارع البحر","082068374"],
+["gm103","عيادة د. حسام المجايدة","health","عيادات أسنان","khy","شارع الكتيبة",""],
+["gm104","عيادة د. خليل الآغا","health","عيادات أسنان","khy","",""],
+["gm105","عيادة رويال للأسنان — د. أحمد ضاهر","health","عيادات أسنان","khy","شارع البحر","0592867105"],
+["gm106","مركز إكسبرت لطب الفم والأسنان","health","عيادات أسنان","khy","","0598123124"],
+["gm107","مركز النسمة لطب الفم والأسنان","health","عيادات أسنان","khy","","0567670707"],
+["gm108","المركز العالمي للأسنان — فرع رفح","health","عيادات أسنان","rafah","الكراج الشرقي","0592626006"],
+["gm109","المركز الألماني التخصصي لطب الأسنان","health","عيادات أسنان","north","جباليا، شارع الترنس","0592705888"],
+["gm110","المركز العالمي للأسنان — فرع جباليا","health","عيادات أسنان","north","جباليا، المعسكر، مقابل مركز الشرطة","082453020"],
+["gm111","عيادة بيرفكت سمايل لتقويم وزراعة الأسنان","health","عيادات أسنان","north","جباليا، الصفطاوي",""],
+["gm112","عيادة جوري لطب وتجميل الأسنان","health","عيادات أسنان","north","جباليا، مفترق مدرسة شادية أبو غزالة","0598268896"],
+["gm113","Medical City","health","عيادات أطباء","gaza","الوحدة مقابل الشفاء","082884222"],
+["gm114","المركز الفلسطيني الألماني للتشخيص PGC","health","عيادات أطباء","gaza","تل الهوا، شارع الجامعة العربية","0597082527"],
+["gm115","عيادة العيون التخصصية — د. عمرو أبو عمارة","health","عيادات أطباء","gaza","عمر المختار، قرب مستشفى الوفاء","0595048970"],
+["gm116","عيادة د. أيمن السحباني","health","عيادات أطباء","gaza","الرمال، شارع الشهداء","0599465778"],
+["gm117","عيادة د. جمعة الجزار للعيون","health","عيادات أطباء","gaza","البلدة القديمة",""],
+["gm118","عيادة د. زياد أبو دقة لطب التجميل","health","عيادات أطباء","gaza","الرمال، بناية أمديست","082830326"],
+["gm119","عيادة د. شادي أبو غزة","health","عيادات أطباء","gaza","عمر المختار","0597834433"],
+["gm120","عيادة د. منذر أبو سرية","health","عيادات أطباء","gaza","الزيتون، شارع النديم","0599853005"],
+["gm121","مركز البسمة للإخصاب وأطفال الأنابيب","health","عيادات أطباء","gaza","شارع الجلاء","082833589"],
+["gm122","مركز بنون للإخصاب وأطفال الأنابيب","health","عيادات أطباء","gaza","مجمع الحويطي","0597575006"],
+["gm123","مركز عجور الطبي التشخيصي","health","عيادات أطباء","gaza","الثلاثيني، ميدان عسقولة","0598334334"],
+["gm124","مركز غزة التشخيصي GDC","health","عيادات أطباء","gaza","شارع الوحدة","0599781340"],
+["gm125","مركز غزة لطب وجراحة العيون","health","عيادات أطباء","gaza","الرمال، تقاطع الوحدة","0599778642"],
+["gm126","مركز مطر الطبي — د. سهيل مطر","health","عيادات أطباء","gaza","الرمال الشرقي، مفترق السرايا","0599602886"],
+["gm127","مركز هلا للإخصاب","health","عيادات أطباء","gaza","الرمال الغربي، شارع الجزائر","0592628448"],
+["gm128","مركز وطن الطبي","health","عيادات أطباء","gaza","شارع اللبابيدي","0599286961"],
+["gm129","عيادة متابعة الحمل — د. مؤيد العصار","health","عيادات أطباء","mid","النصيرات","0599770119"],
+["gm130","العيادة الإيطالية","health","عيادات أطباء","khy","شارع السينما","0592491010"],
+["gm131","عيادة الطب النفسي وعلاج الإدمان","health","عيادات أطباء","rafah","شارع البحر","0598785007"],
+["gm132","عيادة خُطى PhysioPaces","health","مراكز علاج طبيعي","gaza","شارع الوحدة",""],
+["gm133","Be fashion","fashion","ملابس نسائية","gaza","عمر المختار","0593650365"],
+["gm134","WOW Fashion","fashion","ملابس نسائية","gaza","الرمال","0595201720"],
+["gm135","شركة عمر وداوود السر للمجوهرات","fashion","إكسسوارات وموضة","gaza","سوق الذهب","082860388"],
+["gm136","أوليفيم مول","fashion","","gaza","الرمال، الجلاء","082882000"],
+["gm137","الواحة سنتر","fashion","","gaza","","082821787"],
+["gm138","تركمان سنتر","fashion","","gaza","الرمال","0599881176"],
+["gm139","توب سنتر","fashion","","gaza","عمر بن الخطاب","0599515230"],
+["gm140","مطر سنتر","fashion","","gaza","","0598916901"],
+["gm141","صالة هابي نايت","wed","قاعات أفراح","gaza","","0595214991"],
+["gm142","صالة الملكات للأفراح","wed","قاعات أفراح","khy","عبسان الكبيرة","0599990342"],
+["gm143","May Salon","wed","كوافير عرائس","gaza","تل الهوا، شارع أبو مازن","0594553553"],
+["gm144","Asmaa Studio","wed","تصوير مناسبات","gaza","","0597755168"],
+["gm145","ستوديو معتز 4K للتصوير","wed","تصوير مناسبات","gaza","صلاح الدين","0597516615"],
+["gm146","Munasabat — هدايا وورود","wed","هدايا وبالونات وديكور","gaza","تل الهوا، مفترق المالية","0595052512"],
+["gm147","جبريل للاتصالات","mobile","جوالات جديدة","gaza","الجندي المجهول","082825456"],
+["gm148","سيتي فون City Phone","mobile","جوالات جديدة","gaza","الرمال، عمر المختار","082888988"],
+["gm149","معرض حجازي للجوالات","mobile","جوالات جديدة","gaza","النصر","0562333444"],
+["gm150","شركة ضبان للأجهزة الكهربائية","elec","","gaza","عسقولة","1800888333"],
+["gm151","شركة أرتيكا للأثاث والديكور","home","أثاث منزلي","gaza","النصر","0599995114"],
+["gm152","شركة ماجيك تاتش للأثاث","home","أثاث منزلي","gaza","دوار الدحدوح","0594333443"],
+["gm153","شركة المشهراوي إلكتريك","power","مواد كهربائية","gaza","شارع الوحدة","0599899905"],
+["gm154","محلات عبد الواحد — فرع الجلاء","power","مواد كهربائية","gaza","الشيخ رضوان","0597700776"],
+["gm155","محلات ومصنع عبد الواحد — المقر","power","مواد كهربائية","gaza","الدرج","0599723218"],
+["gm156","ورشة هشام مشعل","cars","كراجات صيانة","mid","دير البلح","0598737779"],
+["gm157","مكتب تاكسيات القدس","move","مكاتب تاكسيات","gaza","تل الهوى","0599780100"],
+["gm158","مكتب تاكسيات معاً","move","مكاتب تاكسيات","gaza","","0592606063"],
+["gm159","مركز الأمل التعليمي","edu","مراكز تقوية وتوجيهي","gaza","","0597361414"],
+["gm160","مركز تالنت التعليمي","edu","مراكز تقوية وتوجيهي","gaza","",""],
+["gm161","مركز رواد المستقبل التعليمي","edu","مراكز تقوية وتوجيهي","gaza","النصر","0597184308"],
+["gm162","مركز سكيك التعليمي","edu","مراكز تقوية وتوجيهي","gaza","الرمال","0599667604"],
+["gm163","مركز واعد التعليمي","edu","مراكز تقوية وتوجيهي","gaza","","0599309204"],
+["gm164","First Education Center","edu","مراكز تقوية وتوجيهي","mid","النصيرات","0599410924"],
+["gm165","Sunrise Education Centre","edu","مراكز تقوية وتوجيهي","mid","النصيرات، السوق","0595107415"],
+["gm166","مركز الإمارات للتعليم والتدريب","edu","مراكز تقوية وتوجيهي","mid","دير البلح، شارع الأقصى","0594094421"],
+["gm167","مركز البشير","edu","مراكز تقوية وتوجيهي","mid","النصيرات","0599247463"],
+["gm168","مركز النورس التعليمي","edu","مراكز تقوية وتوجيهي","mid","النصيرات","0595564047"],
+["gm169","One Connect","edu","مراكز تقوية وتوجيهي","khy","","0599095182"],
+["gm170","Access Center","edu","تعليم لغات","gaza","مفترق السرايا","0598288050"],
+["gm171","مجموعة السلام التدريبية ATG","edu","تعليم لغات","gaza","مفترق الصناعة","0599657777"],
+["gm172","مركز أنجلو أمريكان","edu","تعليم لغات","gaza","شارع الثلاثيني","082820474"],
+["gm173","معهد الكتاب البريطاني BBC English","edu","تعليم لغات","gaza","مفترق السرايا","0566130150"],
+["gm174","المركز الدولي البريطاني IBC","edu","تعليم لغات","mid","النصيرات، شارع المحكمة","0593490010"],
+["gm175","مجموعة السلام للتدريب — خان يونس","edu","تعليم لغات","khy","شارع جلال","0599657777"],
+["gm176","العالمية للتدريب والتطوير","edu","تعليم وتدريب","gaza","مقابل جامعة الأزهر",""],
+["gm177","مركز دليل للتدريب والتطوير","edu","تعليم وتدريب","gaza","مفترق السرايا","0592656064"],
+["gm178","مركز شيفرة للتدريب والتطوير","edu","تعليم وتدريب","gaza","","0597671747"],
+["gm179","مركز مسار للتدريب والتطوير","edu","تعليم وتدريب","gaza","الوحدة","0592550781"],
+["gm180","مركز مهارة للتدريب والتطوير","edu","تعليم وتدريب","gaza","شارع الثلاثيني","0598243411"],
+["gm181","المركز الريادي للتدريب والتطوير","edu","تعليم وتدريب","khy","","0567056376"],
+["gm182","مركز رؤيا للتدريب والتطوير","edu","تعليم وتدريب","khy","شارع المحكمة الشرعية","0592311730"],
+["gm183","مركز فكرة للتدريب والتطوير","edu","تعليم وتدريب","khy","شارع البحر","0599991362"],
+["gm184","المحامي جبر البسيوني","office","محامون","gaza","",""],
+["gm185","المحامي فادي نافذ الزعيم","office","محامون","gaza","قرب الكلية الجامعية","0592337168"],
+["gm186","المحامي محمد باسم عبيد","office","محامون","gaza","الشارع الثالث","0599909201"],
+["gm187","المحامي ناصر دلول","office","محامون","gaza","الزيتون","0592711051"],
+["gm188","مكتب الحذيفي للمحاماة","office","محامون","gaza","الرمال، شارع الكنز","0598000674"],
+["gm189","المحامي محمد محمد شحادة","office","محامون","mid","النصيرات","0599787999"],
+["gm190","المحامي وسام أبو ميري","office","محامون","mid","دير البلح","0595750575"],
+["gm191","المحامي بسام أبو فسيفس","office","محامون","khy","",""],
+["gm192","المحامي جبريل أبو دقة","office","محامون","khy","بني سهيلا","0599400651"],
+["gm193","المستشار د. عبد الكريم شبير","office","محامون","khy","","0592373111"],
+["gm194","مكتب فلسطين للمحاماة","office","محامون","khy","بني سهيلا","0597197976"],
+["gm195","المحامي إبراهيم الحوراني","office","محامون","north","جباليا، قرب محكمة الصلح","0598700870"],
+["gm196","Enfra Consulting","office","مكاتب هندسية","gaza","شارع الكنز","0597728390"],
+["gm197","إنشاءات الجزيرة للاستشارات الهندسية","office","مكاتب هندسية","gaza","الدرج، شارع الصحابة","0599842763"],
+["gm198","العماد للتصاميم والاستشارات الهندسية","office","مكاتب هندسية","gaza","سعيد العاص","0599402936"],
+["gm199","بدران للاستشارات الهندسية","office","مكاتب هندسية","gaza","تل الهوا","0592200478"],
+["gm200","مجموعة MCE للخدمات الهندسية","office","مكاتب هندسية","gaza","مفترق السرايا","0597136612"],
+["gm201","مكتب المدينة للهندسة والعمارة","office","مكاتب هندسية","gaza","شارع كمال عدوان","0599148150"],
+["gm202","شركة مطابع النبراس","books","طباعة وتصوير","gaza","عسقولة","0597581212"],
+["gm203","تكنو جيم","fun","صالات رياضية","gaza","تل الهوا","082621439"]];
+SHOPS.forEach(([id,name,cat,sub,gov,area,phone])=>{const g=GOVS.find(x=>x.id===gov);DATA.push({id,name,cat,sub,gov,area,street:"",phone,hours:"",lat:g.ll[0][0],lng:g.ll[0][1],paid:false,sample:false})});
 const S_CATS=CATS.map(c=>({...c})),S_DATA=DATA.map(b=>({...b}));
 const state={cat:"all",sub:"",sq:"",gov:"all",q:"",view:"list"};
 let ADS=[];
@@ -640,7 +847,7 @@ const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce
 const OUT=[[31.596,34.490],[31.560,34.567],[31.520,34.520],[31.470,34.480],[31.420,34.410],[31.360,34.380],[31.300,34.290],[31.220,34.268],[31.318,34.220],[31.400,34.320],[31.470,34.395],[31.530,34.440]];
 const proj=(W,H,pad=24)=>{const la0=31.21,la1=31.60,lo0=34.21,lo1=34.58,kx=Math.cos(31.4*Math.PI/180);const sx=(W-2*pad)/((lo1-lo0)*kx),sy=(H-2*pad)/(la1-la0),k=Math.min(sx,sy);const ox=(W-(lo1-lo0)*kx*k)/2,oy=(H-(la1-la0)*k)/2;return(la,lo)=>[ox+(lo-lo0)*kx*k,H-oy-(la-la0)*k]};
 const mapsUrl=b=>`https://www.google.com/maps?q=${b.lat},${b.lng}`;
-const fmtPhone=p=>p?p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6):"";
+const fmtPhone=p=>p?/^1[78]00/.test(p)?p.slice(0,4)+"-"+p.slice(4,7)+"-"+p.slice(7):p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6):"";
 const addrOf=b=>[b.street,b.area].filter(Boolean).join("، ");
 const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
 try{const s=JSON.parse(localStorage.getItem("gzdir")||"{}");if(s.gov&&(s.gov==="all"||govBy[s.gov]))state.gov=s.gov}catch(e){}
@@ -664,7 +871,7 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
-  if(state.view==="map"){const on=rows.filter(b=>b.paid);$("maplist").innerHTML=on.length?on.map(entry).join(""):`<div class="empty">لا توجد محلات مشتركة هنا على الخريطة.</div>`;drawMap()}
+  if(state.view==="map"){const on=rows.filter(b=>b.paid&&hasLoc(b));$("maplist").innerHTML=on.length?on.map(entry).join(""):`<div class="empty">لا توجد محلات مشتركة هنا على الخريطة.</div>`;drawMap()}
   $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
   {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
    slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
@@ -684,7 +891,8 @@ const SQ=[];{const per={};
   for(let r=Math.ceil((31.6-LAT0)/DLAT);r>=0;r--)for(let k=0;k*DLNG<0.37;k++){const la=LAT0+(r+.5)*DLAT,ln=LNG0+(k+.5)*DLNG;
     if(!inPoly(la,ln))continue;const g=govAt(la);per[g]=(per[g]||0)+1;SQ.push({id:g+"-"+per[g],r,k,gov:g,n:per[g],la,ln})}}
 const SQBY=Object.fromEntries(SQ.map(q=>[q.r+":"+q.k,q]));
-const squareOf=b=>b&&b.paid!==false&&b.lat!=null?SQBY[Math.floor((b.lat-LAT0)/DLAT)+":"+Math.floor((b.lng-LNG0)/DLNG)]||null:null;
+const hasLoc=b=>b.lat!=null&&!GOVS.some(g=>g.ll[0][0]===+b.lat&&g.ll[0][1]===+b.lng);
+const squareOf=b=>b&&b.paid!==false&&hasLoc(b)?SQBY[Math.floor((b.lat-LAT0)/DLAT)+":"+Math.floor((b.lng-LNG0)/DLNG)]||null:null;
 const sqName=q=>q?`${govBy[q.gov].n} — مربع ${q.n}`:"";
 let lastRows=[];
 const GOVLBL={north:[31.545,34.52],gaza:[31.505,34.465],mid:[31.43,34.40],khy:[31.345,34.34],rafah:[31.285,34.27]};
@@ -698,7 +906,7 @@ function drawMap(){
     GOVS.forEach(g=>L.marker(GOVLBL[g.id],{interactive:false,icon:L.divIcon({className:"",html:`<div class="glbl">${esc(g.n)}</div>`,iconSize:[110,24],iconAnchor:[55,12]})}).addTo(lmap))}
   layer.clearLayers();
   SQ.forEach(q=>q.rect&&q.rect.setStyle(q.id===state.sq?{fillOpacity:.35,weight:2}:{fillOpacity:.06,weight:.6}));
-  const on=lastRows.filter(b=>b.paid);
+  const on=lastRows.filter(b=>b.paid&&hasLoc(b));
   on.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
   setTimeout(()=>lmap.invalidateSize(),50);
   if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
@@ -707,7 +915,7 @@ const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
 function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${b.paid?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${b.paid?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!b.paid&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
-  const wa=b.phone?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
+  const wa=/^05\d{8}$/.test(b.phone||"")?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
   const link=(v,base)=>!v?null:/^https?:\/\//i.test(v)?v:base+v.replace(/^@/,"");
   const soc=!b.paid?[]:(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")]]
     :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
@@ -718,11 +926,11 @@ function openCard(id){
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
   <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${b.paid&&squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
   ${b.paid&&b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
-  ${b.paid?`<div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
+  ${b.paid&&hasLoc(b)?`<div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>`:""}
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك حتى ${esc(dmy(b.paidUntil))}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الصور والخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الصور والخريطة والروابط لا تظهر للزوار حتى يشترك"}</p>`:""}
+  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الصور والخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الصور والخريطة والروابط لا تظهر للزوار حتى يشترك"}</p>`:""}
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.paid||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>هل هذا محلك؟</b><span>أضف الصور والموقع على الخريطة وروابط التواصل بشيكل واحد في اليوم.</span><a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشترك عبر واتساب</a></div>`}
   ${b.paid&&b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
@@ -744,7 +952,7 @@ document.addEventListener("click",e=>{
   else if(t.dataset.id){track("view_business",{business:t.dataset.id});openCard(t.dataset.id)}
   else if(t.hasAttribute("data-close"))$("card").close();
   else if(t.dataset.copy){track("contact_click",{via:"phone"});copy(fmtPhone(t.dataset.copy),"تم نسخ الرقم")}
-  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}${b.paid?"\nالموقع: "+mapsUrl(b):""}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
+  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}${b.paid&&hasLoc(b)?"\nالموقع: "+mapsUrl(b):""}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
   else if(t.id==="reset"){state.q="";state.cat="all";state.sub="";state.sq="";state.gov="all";$("q").value="";render()}
 });
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gal]");if(!g)return;const im=$("card").querySelector(".shot img");if(im){im.src=g.dataset.gal;im.removeAttribute("data-fb")}
@@ -880,7 +1088,7 @@ const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\
 function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
   if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;fillSubs(b.sub||"");$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
-    $("b_loc").value=`${b.lat},${b.lng}`;$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
+    $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
   $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";syncPaid();
@@ -897,7 +1105,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   try{const id=bizFor||newId("n"),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,sub:$("b_sub").value||null,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
       phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:getHours(),
-      lat:ll?ll[0]:(old?old.lat:null),lng:ll?ll[1]:(old?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
+      lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
     /* Only managers change a subscription; an employee's save leaves it as it was. */
     if(canManage&&($("b_paid").value||"")!==(old?.paidUntil||""))row.paid_until=$("b_paid").value||null;
