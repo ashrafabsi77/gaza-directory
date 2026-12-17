@@ -113,6 +113,14 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .thumb img{display:block;width:100%;height:100%;object-fit:contain;background:#f3efe8}
 .shot img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#f3efe8}
 .mitha{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6}
+.mitha.in{position:static;display:inline-block;vertical-align:middle}
+.entry.free{grid-template-columns:minmax(0,1fr);padding-inline-start:14px;position:relative}
+.entry.free::before{content:"";position:absolute;inset-inline-start:0;top:16px;bottom:16px;width:4px;border-radius:4px;background:var(--c)}
+.upsell{display:grid;gap:8px;justify-items:start;background:var(--bg);border:1px solid var(--rule);border-radius:14px;padding:14px 16px}
+.planline{margin:0;font-size:14px;font-weight:700}
+.planbox{display:grid;gap:8px;border:2px solid #c9971c;border-radius:12px;padding:12px}.planbox small{color:var(--mute)}.planbox[hidden]{display:none}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0 16px}.plans>div{border:2px solid currentColor;border-radius:16px;padding:16px 18px}.plans h3{margin:0 0 8px;font-size:22px}.plans ul{margin:0}
+@media(max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}}
 .shot .mitha{font-size:14px;bottom:10px;right:10px;padding:2px 12px}
 .pen{position:absolute;top:6px;left:6px;z-index:3;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f7d774,#c9971c);color:#3b2a00;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;border:2px solid #fff}
 .shot .pen{width:40px;height:40px;top:auto;bottom:10px;left:10px}
@@ -319,7 +327,7 @@ dialog{max-height:calc(100svh - 32px)}
       <span class="ed brand" dir="ltr"><img src="beonline-b.jpg" alt="" width="58" height="58"><span class="who"><small dir="rtl">تنفيذ وإشراف</small><bdi>Be Online IT</bdi></span></span>
       <h1>دليل قطاع غزة التجاري</h1>
       <div class="yr"><img class="gmap" src="gaza-map.svg" alt="خارطة قطاع غزة بمحافظاته الخمس"><p class="year">2027</p></div>
-      <p class="lede">كل محل وشركة وحرفة في المحافظات الخمس: الهاتف والعنوان وروابط التواصل في بطاقة واحدة.</p>
+      <p class="lede">كل محل وشركة وحرفة في المحافظات الخمس: الاسم والهاتف والعنوان في مكان واحد.</p>
       <div class="stats" id="stats"></div>
     </div>
     <form class="search" id="searchForm" role="search">
@@ -343,7 +351,7 @@ dialog{max-height:calc(100svh - 32px)}
       <span class="sample" id="sampleNote">المحلات المكتوب عليها «مثال» أمثلة توضيحية، وصورها ليست صور المحلات</span>
       <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
     </div>
-    <div id="mapView" hidden><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
+    <div id="mapView" hidden><p class="fine" style="margin:12px 0 0;color:var(--mute)">تظهر على الخريطة المحلات المشتركة فقط. باقي المحلات في عرض «قائمة».</p><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
     <div id="listView"><div class="list" id="list"></div></div>
   </section>
 </main>
@@ -379,12 +387,11 @@ dialog{max-height:calc(100svh - 32px)}
     <div>
       <h2>احجز لمتجرك داخل الدليل</h2>
       <div class="price"><span class="big">1 ₪</span><span class="per">فقط<br>في اليوم</span></div>
-      <ul>
-        <li>بطاقة لنشاطك فيها الهاتف والعنوان وساعات العمل</li>
-        <li>كل روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li>
-        <li>ظهور في البحث حسب النشاط والمحافظة والمنطقة</li>
-      </ul>
-      <p class="fine">يُدفع 30 ₪ شهرياً، بدون عقود طويلة.</p>
+      <div class="plans">
+        <div><h3>مجاناً</h3><ul><li>اسم المحل</li><li>رقم الجوال</li><li>العنوان</li><li>ظهور في البحث</li></ul></div>
+        <div><h3>بالاشتراك</h3><ul><li>كل ما في المجاني، ومعه:</li><li>صور المحل</li><li>موقعه على الخريطة وساعات العمل</li><li>روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li></ul></div>
+      </div>
+      <p class="fine">الاشتراك 30 ₪ شهرياً، بدون عقود طويلة.</p>
       <a class="btn wa" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%202027">احجز لمتجرك عبر واتساب</a>
       <p class="fine">واتساب: <span class="phone">0567603375</span></p>
     </div>
@@ -443,6 +450,9 @@ dialog{max-height:calc(100svh - 32px)}
  <label>تلغرام<input id="b_tg" dir="ltr" placeholder="رابط القناة أو اسمها"></label>
  <label>صورة المحل<input id="b_img" type="file" accept="image/*"></label>
  <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال»</label>
+ <div class="wide planbox" id="w_paid"><b>الاشتراك (1 ₪ في اليوم)</b>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn gold" id="b_plus30" style="min-height:42px">+ 30 يوماً (30 ₪)</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
+  <small id="b_paidmsg"></small></div>
  <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
 </form></div></dialog>
 <dialog id="picsDlg" aria-labelledby="picsT" style="max-width:min(560px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
@@ -517,6 +527,9 @@ CATS.forEach((c,ci)=>c.names.forEach((nm,i)=>{
     hours:HOURS[(k+ci)%HOURS.length],handle:"gaza.biz."+(k+101)});
 }));
 DATA.forEach(b=>b.sample=true);
+/* Two kinds of listing. Free: name, phone and address only. Subscribed (1 ₪ a day): also photos, map and social links.
+   A shop is subscribed until the date in directory_businesses.paid_until. The first example of each section shows what a subscription looks like. */
+{const seen={};DATA.forEach(b=>{b.demo=b.paid=!seen[b.cat];seen[b.cat]=1})}
 /* Puts a shop in the subsection whose words appear in its name (for the built-in examples). */
 const stem=w=>w.replace(/^(ال|و)/,"").replace(/(ات|ة|ون|ين)$/,"");
 const guessSub=(name,subs=[])=>subs.find(x=>x.split(/\s+/).some(w=>w.length>2&&name.includes(stem(w))))||"";
@@ -545,10 +558,11 @@ function applyDb(){
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b}));
-  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,db:true};
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",db:true};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
-  AFRAH.forEach(a=>{if(!data.some(x=>x.id===a.id))data.push({...a})});
+  AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else{x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
+  data.forEach(b=>b.paid=(b.paidUntil||"")>=today()||!!(b.demo&&b.sample));
   DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&catBy[b.cat]&&govBy[b.gov]));
   if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
   if(state.sub&&!(catBy[state.cat]?.subs||[]).includes(state.sub))state.sub="";
@@ -616,7 +630,7 @@ const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1
 const OVR={};let sb=null,isAdmin=false,adminId=null;
 const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
 const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
-const badge=(b,t)=>b.afrah?`<span class="mitha">${t==="مثال"?"مثال":"مثال · من أفراح غزة"}</span>`:OVR[b.id]||!b.sample?"":`<span class="mitha">${t}</span>`;
+const badge=(b,t)=>!b.sample?"":`<span class="mitha">${b.afrah&&t!=="مثال"?"مثال · من أفراح غزة":t}</span>`;
 const pen=b=>isAdmin?`<span class="pen" role="button" tabindex="0" data-pen="${b.id}" title="تغيير الصورة" aria-label="تغيير صورة ${esc(b.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>`:"";
 /* Storefront illustration (fallback when a photo fails to load): awning in the trade colour, window, sign with the name. Replaced by the shop's real photos on the live site. */
 const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
@@ -650,7 +664,7 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
-  if(state.view==="map"){$("maplist").innerHTML=rows.length?rows.map(entry).join(""):`<div class="empty">لا توجد نتائج.</div>`;drawMap()}
+  if(state.view==="map"){const on=rows.filter(b=>b.paid);$("maplist").innerHTML=on.length?on.map(entry).join(""):`<div class="empty">لا توجد محلات مشتركة هنا على الخريطة.</div>`;drawMap()}
   $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
   {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
    slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
@@ -670,7 +684,7 @@ const SQ=[];{const per={};
   for(let r=Math.ceil((31.6-LAT0)/DLAT);r>=0;r--)for(let k=0;k*DLNG<0.37;k++){const la=LAT0+(r+.5)*DLAT,ln=LNG0+(k+.5)*DLNG;
     if(!inPoly(la,ln))continue;const g=govAt(la);per[g]=(per[g]||0)+1;SQ.push({id:g+"-"+per[g],r,k,gov:g,n:per[g],la,ln})}}
 const SQBY=Object.fromEntries(SQ.map(q=>[q.r+":"+q.k,q]));
-const squareOf=b=>b&&b.lat!=null?SQBY[Math.floor((b.lat-LAT0)/DLAT)+":"+Math.floor((b.lng-LNG0)/DLNG)]||null:null;
+const squareOf=b=>b&&b.paid!==false&&b.lat!=null?SQBY[Math.floor((b.lat-LAT0)/DLAT)+":"+Math.floor((b.lng-LNG0)/DLNG)]||null:null;
 const sqName=q=>q?`${govBy[q.gov].n} — مربع ${q.n}`:"";
 let lastRows=[];
 const GOVLBL={north:[31.545,34.52],gaza:[31.505,34.465],mid:[31.43,34.40],khy:[31.345,34.34],rafah:[31.285,34.27]};
@@ -684,32 +698,35 @@ function drawMap(){
     GOVS.forEach(g=>L.marker(GOVLBL[g.id],{interactive:false,icon:L.divIcon({className:"",html:`<div class="glbl">${esc(g.n)}</div>`,iconSize:[110,24],iconAnchor:[55,12]})}).addTo(lmap))}
   layer.clearLayers();
   SQ.forEach(q=>q.rect&&q.rect.setStyle(q.id===state.sq?{fillOpacity:.35,weight:2}:{fillOpacity:.06,weight:.6}));
-  lastRows.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
+  const on=lastRows.filter(b=>b.paid);
+  on.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
   setTimeout(()=>lmap.invalidateSize(),50);
-  if(lastRows.length)lmap.fitBounds(L.latLngBounds(lastRows.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
+  if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
 const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
-function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry" data-id="${b.id}" style="--c:${c.c}"><span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span><span><h3>${esc(b.name)}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${b.paid?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${b.paid?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!b.paid&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
   const wa=b.phone?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
   const link=(v,base)=>!v?null:/^https?:\/\//i.test(v)?v:base+v.replace(/^@/,"");
-  const soc=(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")]]
+  const soc=!b.paid?[]:(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")]]
     :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
   $("card").style.setProperty("--c",c.c);
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
-  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>${b.imgs&&b.imgs.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${b.imgs.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}</h3></div>
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${b.paid?`<div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>`:""}${b.paid&&b.imgs&&b.imgs.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${b.imgs.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!b.paid&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3></div>
   <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
-  <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
-  ${b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
-  <div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
-  <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>
+  <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${b.paid&&squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
+  ${b.paid&&b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
+  ${b.paid?`<div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
+  <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>`:""}
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
+  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك حتى ${esc(dmy(b.paidUntil))}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الصور والخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الصور والخريطة والروابط لا تظهر للزوار حتى يشترك"}</p>`:""}
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
-  ${b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
-  ${b.afrah?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع أفراح غزة ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.</p>`:""}</div>`;
+  ${b.paid||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>هل هذا محلك؟</b><span>أضف الصور والموقع على الخريطة وروابط التواصل بشيكل واحد في اليوم.</span><a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشترك عبر واتساب</a></div>`}
+  ${b.paid&&b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
+  ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع أفراح غزة ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
 function toast(t){const el=$("toast");const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
@@ -727,13 +744,13 @@ document.addEventListener("click",e=>{
   else if(t.dataset.id){track("view_business",{business:t.dataset.id});openCard(t.dataset.id)}
   else if(t.hasAttribute("data-close"))$("card").close();
   else if(t.dataset.copy){track("contact_click",{via:"phone"});copy(fmtPhone(t.dataset.copy),"تم نسخ الرقم")}
-  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}\nالموقع: ${mapsUrl(b)}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
+  else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}${b.paid?"\nالموقع: "+mapsUrl(b):""}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
   else if(t.id==="reset"){state.q="";state.cat="all";state.sub="";state.sq="";state.gov="all";$("q").value="";render()}
 });
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gal]");if(!g)return;const im=$("card").querySelector(".shot img");if(im){im.src=g.dataset.gal;im.removeAttribute("data-fb")}
   $("card").querySelectorAll("[data-gal]").forEach(x=>x.removeAttribute("aria-current"));g.setAttribute("aria-current","true")});
 function drawShowcase(){let box=$("showcase");if(!box){box=document.createElement("section");box.id="showcase";box.className="showcase";$("listView").prepend(box)}
-  const rows=DATA.filter(b=>b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
+  const rows=DATA.filter(b=>b.paid&&b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
   if(!rows.length||state.q){box.hidden=true;return}box.hidden=false;
   box.innerHTML=`<h2>من صور الأفراح في أفراح غزة</h2><div class="strip">${rows.map(b=>`<button type="button" data-id="${b.id}" aria-label="${esc(b.name)}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(b.imgs[0])}"><span>${esc(b.name)}</span></button>`).join("")}</div>`}
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
@@ -851,6 +868,11 @@ async function loadEntries(){if(!sb)return;
 const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
+const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
+const syncPaid=()=>{const v=$("b_paid").value;$("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان فقط. ما تضيفه من صور وخريطة وروابط يُحفظ ولا يظهر حتى يشترك.":v<today()?"الاشتراك منتهٍ: الصور والخريطة والروابط محفوظة ومخفية عن الزوار.":`مشترك: تظهر الصور والخريطة والروابط حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
+$("b_paid").addEventListener("change",syncPaid);
+$("b_plus30").addEventListener("click",()=>{const v=$("b_paid").value;$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid()});
+$("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";syncPaid()});
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
 $("b_gov").addEventListener("change",syncAreas);
@@ -861,6 +883,7 @@ function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizFor
     $("b_loc").value=`${b.lat},${b.lng}`;$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
+  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";syncPaid();
   $("b_locmsg").textContent="";syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
 document.querySelector("[data-bizclose]").addEventListener("click",()=>$("bizDlg").close());
@@ -876,7 +899,10 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
       phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:getHours(),
       lat:ll?ll[0]:(old?old.lat:null),lng:ll?ll[1]:(old?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
+    /* Only managers change a subscription; an employee's save leaves it as it was. */
+    if(canManage&&($("b_paid").value||"")!==(old?.paidUntil||""))row.paid_until=$("b_paid").value||null;
     let{error}=await sb.from("directory_businesses").upsert(row);
+    if(error&&/paid_until/.test(error.message||"")){toast("لم يُحفظ: شغّل أولاً أمر الاشتراكات في Supabase");return}
     if(error&&/sub/.test(error.message||"")){delete row.sub;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون القسم الفرعي — شغّل أمر قاعدة البيانات الجديد")}
     if(error)throw error;
     const f=$("b_img").files[0];
