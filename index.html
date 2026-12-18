@@ -962,7 +962,11 @@ function drawShowcase(){let box=$("showcase");if(!box){box=document.createElemen
   const rows=DATA.filter(b=>showPic(b)&&b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
   if(!rows.length||state.q){box.hidden=true;return}box.hidden=false;
   box.innerHTML=`<h2>من صور الأفراح في أفراح غزة</h2><div class="strip">${rows.map(b=>`<button type="button" data-id="${b.id}" aria-label="${esc(b.name)}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(b.imgs[0])}"><span>${esc(b.name)}</span></button>`).join("")}</div>`}
-document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.fb)return;
+  const th=im.closest(".entry .thumb"),sh=im.closest("#card .shot");
+  if(th){const en=th.closest(".entry"),m=th.querySelector(".mitha");th.remove();en.classList.add("free");if(m){const h=en.querySelector("h3");if(h&&!h.querySelector(".mitha"))h.insertAdjacentHTML("beforeend",' <span class="mitha in">مثال</span>')}return}
+  if(sh){sh.nextElementSibling?.classList.contains("gal")&&sh.nextElementSibling.remove();sh.remove();return}
+  const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)},true);
 document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
 mapRO.observe($("map"));
 $("card").addEventListener("click",e=>{if(e.target===$("card"))$("card").close()});
