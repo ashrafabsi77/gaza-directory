@@ -1067,13 +1067,15 @@ $("adsList").addEventListener("click",async e=>{const pb=e.target.closest("[data
   else{if(!confirm(`حذف إعلان «${r.title}» نهائياً؟`))return;q=sb.from("directory_ads").delete().eq("id",id)}
   const{error}=await q;if(error)return dbErr(error,"تعذّر الحفظ");toast("تم");await loadAds()});
 /* ---------- Sections and shops (admin) ---------- */
+/* أفراح غزة keeps some photos on its own site as /v/... paths */
+const afImgs=r=>(r.media_urls||[]).filter(u=>typeof u==="string"&&!/\.(mp4|webm|mov)(\?|$)/i.test(u)).map(u=>u.startsWith("/")?"https://afrah-gaza.vercel.app"+u:u).filter(u=>/^https:\/\//i.test(u));
 async function loadAfrah(){if(!sb)return;
   try{const[c,v]=await Promise.all([sb.from("categories").select("id,name").eq("site","ronaq"),sb.from("vendors").select("id,name,category_id,governorate,address,lat,lng,media_urls,social_links,is_sample").eq("site","ronaq")]);
     if(v.error||!v.data)return;const cn=Object.fromEntries((c.data||[]).map(r=>[r.id,r.name]));
     AFRAH=v.data.filter(r=>!r.is_sample&&AF_GOV[r.governorate]).map(r=>{const g=govBy[AF_GOV[r.governorate]],pl=afrahPlace(cn[r.category_id]||"",r.name),sl=r.social_links||{};
       const wa=String(sl.whatsapp||"").replace(/\D/g,"").replace(/^(00)?970/,"0").replace(/^(5)/,"05");
       return{id:"af-"+r.id,name:r.name,cat:pl.cat,sub:pl.sub,gov:g.id,area:(r.address||"").trim(),street:"",phone:/^05\d{8}$/.test(wa)?wa:"",hours:"",
-        lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:(r.media_urls||[])[0]||"",imgs:(r.media_urls||[]).filter(u=>/^https?:\/\//i.test(u)).slice(0,12),sample:true,afrah:AFRAH_URL+r.id}});
+        lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:afImgs(r)[0]||"",imgs:afImgs(r).slice(0,12),sample:true,afrah:AFRAH_URL+r.id}});
     applyDb();fillCats();render()}catch(e){}}
 async function loadEntries(){if(!sb)return;
   const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
