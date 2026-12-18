@@ -462,11 +462,11 @@ dialog{max-height:calc(100svh - 32px)}
   <small>افتح صفحته على فيسبوك واسحب الصورة إلى المربع. إن لم تقبلها: اضغط على الصورة بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V).</small>
   <div class="ps main" data-ps="0" tabindex="0"></div>
   <div class="psg"><div class="ps" data-ps="1" tabindex="0"></div><div class="ps" data-ps="2" tabindex="0"></div><div class="ps" data-ps="3" tabindex="0"></div><div class="ps" data-ps="4" tabindex="0"></div><div class="ps" data-ps="5" tabindex="0"></div><div class="ps" data-ps="6" tabindex="0"></div><div class="ps" data-ps="7" tabindex="0"></div><div class="ps" data-ps="8" tabindex="0"></div><div class="ps" data-ps="9" tabindex="0"></div><div class="ps" data-ps="10" tabindex="0"></div></div>
-  <small>الصورة الرئيسية تظهر في الدليل للجميع. الصور العشر تظهر للزوار في الاشتراك الكامل فقط.</small></div>
+  <small>الصورة الرئيسية تظهر في الدليل للجميع. الصور العشر تظهر للزوار في الاشتراك الكامل فقط.</small><p class="fine" id="b_psnote" role="status" style="margin:0;font-weight:700"></p></div>
  <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال»</label>
  <div class="wide planbox" id="w_paid"><b>الاشتراك</b>
   <label>نوع الاشتراك<select id="b_plan"><option value="regular">عادي — 30 ₪ شهرياً (الخريطة والروابط)</option><option value="full">كامل — 50 ₪ شهرياً (ومعه 10 صور إضافية)</option></select></label>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn gold" id="b_plus30" style="min-height:42px">+ 30 يوماً</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn ghost" id="b_plus30" style="min-height:42px">اشتراك عادي +30 يوماً (30 ₪)</button><button type="button" class="btn gold" id="b_full30" style="min-height:42px">اشتراك كامل +30 يوماً (50 ₪)</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
   <small id="b_paidmsg"></small></div>
  <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
 </form></div></dialog>
@@ -947,7 +947,7 @@ function openCard(id){
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>`:""}
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}</p>`:""}
+  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك ليظهر موقعك على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.paid&&b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
@@ -1101,11 +1101,12 @@ const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
-const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";$("b_plus30").textContent=`+ 30 يوماً (${full?50:30} ₪)`;
+const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";
   $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان والصورة الرئيسية. الخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
-$("b_plan").addEventListener("change",syncPaid);
+$("b_plan").addEventListener("change",()=>{syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
 $("b_paid").addEventListener("change",syncPaid);
-$("b_plus30").addEventListener("click",()=>{const v=$("b_paid").value;$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid()});
+const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
+$("b_plus30").addEventListener("click",()=>add30("regular"));$("b_full30").addEventListener("click",()=>add30("full"));
 $("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";syncPaid()});
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
@@ -1194,7 +1195,9 @@ const fbHref=()=>{const v=$("b_fb").value.trim();if(v)return /^https?:\/\//i.tes
   const n=$("b_name").value.trim();return "https://www.facebook.com/search/pages/?q="+encodeURIComponent((n||"")+" "+(govBy[$("b_gov").value]?.n||"غزة"))};
 const syncFb=()=>{const a=$("b_fblink");a.href=fbHref();a.textContent=$("b_fb").value.trim()?"افتح صفحته على فيسبوك":"ابحث عنه في فيسبوك"};
 ["b_fb","b_name"].forEach(i=>$(i).addEventListener("input",syncFb));$("b_gov").addEventListener("change",syncFb);
-function drawPS(){document.querySelectorAll("#w_photos .ps").forEach(el=>{const i=+el.dataset.ps,x=PS[i]||{},src=x.blob?x.prev:x.url;
+function psNote(){const n=PS.slice(1).filter(x=>x&&(x.url||x.blob)).length,v=$("b_paid").value,full=$("b_plan").value==="full"&&isDate(v)&&v>=today(),el=$("b_psnote");
+  el.style.color=full?"var(--sea)":"#b3261e";el.textContent=!n?"":full?`الصور الإضافية (${n}) تظهر للزوار.`:`الصور الإضافية (${n}) لا تظهر للزوار إلا في الاشتراك الكامل: اضغط «اشتراك كامل +30 يوماً» في خانة الاشتراك${canManage?" أدناه":" (للمدير)"}.`}
+function drawPS(){psNote();document.querySelectorAll("#w_photos .ps").forEach(el=>{const i=+el.dataset.ps,x=PS[i]||{},src=x.blob?x.prev:x.url;
   el.classList.toggle("on",i===psAt);el.setAttribute("aria-label",(i?"الصورة "+i:"الصورة الرئيسية")+(src?"":" — فارغة"));
   el.innerHTML=src?`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}"><button type="button" class="rm" data-psrm="${i}" aria-label="إزالة الصورة">×</button>${i?`<span class="no">${i}</span>`:""}`
     :`<span>${i?"صورة "+i:"<b>الصورة الرئيسية</b>"}<br><small>اسحب هنا أو الصق</small><br><button type="button" class="dev" data-psdev="${i}">من الجهاز</button></span>`})}
