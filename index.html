@@ -836,6 +836,7 @@ const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo
 const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
 const OVR={};let sb=null,isAdmin=false,adminId=null;
 const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
+const showPic=b=>!!(OVR[b.id]||b.img)&&!(b.sample&&!b.afrah);
 const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
 const badge=(b,t)=>!b.sample?"":`<span class="mitha">${b.afrah&&t!=="مثال"?"مثال · من أفراح غزة":t}</span>`;
 const pen=b=>isAdmin?`<span class="pen" role="button" tabindex="0" data-pen="${b.id}" title="تغيير الصورة" aria-label="تغيير صورة ${esc(b.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>`:"";
@@ -912,7 +913,7 @@ function drawMap(){
   if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
 const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
-function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${b.paid?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${b.paid?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!b.paid&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${showPic(b)?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${showPic(b)?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
   const wa=/^05\d{8}$/.test(b.phone||"")?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
@@ -921,7 +922,7 @@ function openCard(id){
     :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
   $("card").style.setProperty("--c",c.c);
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
-  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${b.paid?`<div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>`:""}${b.paid&&b.imgs&&b.imgs.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${b.imgs.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!b.paid&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3></div>
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${showPic(b)?`<div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>`:""}${showPic(b)&&b.imgs&&b.imgs.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${b.imgs.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3></div>
   <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
   <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${b.paid&&squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
@@ -930,11 +931,11 @@ function openCard(id){
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>`:""}
   ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الصور والخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الصور والخريطة والروابط لا تظهر للزوار حتى يشترك"}</p>`:""}
+  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}</p>`:""}
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
-  ${b.paid||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>هل هذا محلك؟</b><span>أضف الصور والموقع على الخريطة وروابط التواصل بشيكل واحد في اليوم.</span><a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشترك عبر واتساب</a></div>`}
+  ${b.paid||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>هل هذا محلك؟</b><span>${showPic(b)?"أضف موقعك على الخريطة وروابط التواصل":"أضف الصور والموقع على الخريطة وروابط التواصل"} بشيكل واحد في اليوم.</span><a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشترك عبر واتساب</a></div>`}
   ${b.paid&&b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
-  ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع أفراح غزة ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الصورة والهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
+  ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع أفراح غزة ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
 function toast(t){const el=$("toast");const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
@@ -958,7 +959,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gal]");if(!g)return;const im=$("card").querySelector(".shot img");if(im){im.src=g.dataset.gal;im.removeAttribute("data-fb")}
   $("card").querySelectorAll("[data-gal]").forEach(x=>x.removeAttribute("aria-current"));g.setAttribute("aria-current","true")});
 function drawShowcase(){let box=$("showcase");if(!box){box=document.createElement("section");box.id="showcase";box.className="showcase";$("listView").prepend(box)}
-  const rows=DATA.filter(b=>b.paid&&b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
+  const rows=DATA.filter(b=>showPic(b)&&b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
   if(!rows.length||state.q){box.hidden=true;return}box.hidden=false;
   box.innerHTML=`<h2>من صور الأفراح في أفراح غزة</h2><div class="strip">${rows.map(b=>`<button type="button" data-id="${b.id}" aria-label="${esc(b.name)}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(b.imgs[0])}"><span>${esc(b.name)}</span></button>`).join("")}</div>`}
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName==="IMG"&&im.dataset.fb){const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)}},true);
@@ -1077,7 +1078,7 @@ const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
-const syncPaid=()=>{const v=$("b_paid").value;$("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان فقط. ما تضيفه من صور وخريطة وروابط يُحفظ ولا يظهر حتى يشترك.":v<today()?"الاشتراك منتهٍ: الصور والخريطة والروابط محفوظة ومخفية عن الزوار.":`مشترك: تظهر الصور والخريطة والروابط حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
+const syncPaid=()=>{const v=$("b_paid").value;$("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان وصورة المحل. الخريطة والروابط تُحفظ ولا تظهر حتى يشترك.":v<today()?"الاشتراك منتهٍ: الخريطة والروابط محفوظة ومخفية عن الزوار.":`مشترك: تظهر الخريطة والروابط حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
 $("b_paid").addEventListener("change",syncPaid);
 $("b_plus30").addEventListener("click",()=>{const v=$("b_paid").value;$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid()});
 $("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";syncPaid()});
