@@ -127,6 +127,13 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .ps .no{position:absolute;bottom:4px;right:6px;z-index:1;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:0 6px}
 .psg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.psg{grid-template-columns:repeat(3,minmax(0,1fr))}.psg .ps small,.psg .ps br+small+br{display:none}}
 .upsell .actions{display:flex;gap:8px;flex-wrap:wrap}
+.rep{display:grid;gap:18px}.rep h4{margin:0 0 8px;font-size:18px}.rep .tw{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
+.rep table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}.rep th,.rep td{padding:8px 10px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.rep th{background:#f1ece3;font-weight:700;white-space:nowrap}.rep td.n{font-variant-numeric:tabular-nums;white-space:nowrap}.rep tr.tot td{font-weight:700;background:#faf6ee}
+.rep .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rep .cards div{border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.rep .cards b{display:block;font-size:22px}
+@media(max-width:700px){.rep .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rep .rates{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;max-width:620px}.rep .rates input{width:100%;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;font:inherit}
+.rep details{border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.rep summary{cursor:pointer;font-weight:700}
 .planbox{display:grid;gap:8px;border:2px solid #c9971c;border-radius:12px;padding:12px}.planbox small{color:var(--mute)}.planbox[hidden]{display:none}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 16px}.plans>div{border:2px solid currentColor;border-radius:16px;padding:16px 18px}.plans h3{margin:0 0 8px;font-size:22px}.plans ul{margin:0}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
@@ -418,7 +425,7 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="card" aria-labelledby="cardName"></dialog>
 <dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="adForm" class="adform">
@@ -451,6 +458,7 @@ dialog{max-height:calc(100svh - 32px)}
  <label>المنطقة<input id="b_area" list="b_areas" maxlength="40" placeholder="مثلاً: الرمال"><datalist id="b_areas"></datalist></label>
  <label>الشارع والعنوان<input id="b_street" maxlength="120" placeholder="مثلاً: شارع عمر المختار، قرب البنك"></label>
  <label>رقم الهاتف أو الواتساب<input id="b_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
+ <label>المسوق الذي جلب المحل<select id="b_mkt"><option value="">— بدون مسوق —</option></select></label>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">ساعات العمل</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="hh">من<select id="h_from"></select></label><label class="hh">إلى<select id="h_to"></select></label><label class="hh" style="flex-direction:row;display:flex;align-items:center;gap:6px"><input type="checkbox" id="h_24"> 24 ساعة</label></div></div>
  <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
  <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
@@ -467,6 +475,7 @@ dialog{max-height:calc(100svh - 32px)}
  <div class="wide planbox" id="w_paid"><b>الاشتراك</b>
   <label>نوع الاشتراك<select id="b_plan"><option value="regular">عادي — 30 ₪ شهرياً (الخريطة والروابط)</option><option value="full">كامل — 50 ₪ شهرياً (ومعه 10 صور إضافية)</option></select></label>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn ghost" id="b_plus30" style="min-height:42px">اشتراك عادي +30 يوماً (30 ₪)</button><button type="button" class="btn gold" id="b_full30" style="min-height:42px">اشتراك كامل +30 يوماً (50 ₪)</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
+  <label style="max-width:260px">المبلغ المحصّل الآن (₪)<input id="b_amount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
   <small id="b_paidmsg"></small></div>
  <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
 </form></div></dialog>
@@ -474,6 +483,11 @@ dialog{max-height:calc(100svh - 32px)}
 <div style="display:flex;align-items:center;gap:10px"><h3 id="picsT" style="margin:0;font-size:20px">صور الإعلان</h3><button type="button" class="btn ghost" data-picsclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <p style="margin:0;color:var(--mute);font-size:14px">أضف حتى 4 صور واحدة واحدة، واحذف ما لا تريده. الصور العرضية يظهر منها أول صورتين.</p>
 <div class="slots" id="e_slots"></div><button type="button" class="btn sea" id="e_save">حفظ الصور</button></div></dialog>
+<dialog id="repDlg" aria-labelledby="repT" style="max-width:min(1100px,calc(100vw - 24px))"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 id="repT" style="margin:0;font-size:22px">التقارير والحسابات</h3><button type="button" class="btn ghost" id="repCsv" style="margin-inline-start:auto;min-height:38px">تنزيل التقرير (Excel)</button><button type="button" class="btn ghost" data-repclose style="min-height:38px">إغلاق</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="display:grid;gap:4px">من<input id="r_from" type="date"></label><label style="display:grid;gap:4px">إلى<input id="r_to" type="date"></label>
+<button type="button" class="btn sea" id="r_go" style="min-height:42px">عرض</button><button type="button" class="btn ghost" id="r_this" style="min-height:42px">هذا الشهر</button><button type="button" class="btn ghost" id="r_last" style="min-height:42px">الشهر الماضي</button></div>
+<div id="repBody" class="rep" aria-live="polite"></div></div></dialog>
 <dialog id="catDlg" aria-labelledby="catT" style="max-width:min(640px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="catT" style="margin:0;font-size:22px">الأقسام</h3><button type="button" class="btn ghost" data-catclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="catForm" class="adform"><label class="wide">اسم القسم الجديد<input id="c_name" required maxlength="40" placeholder="مثلاً: محطات تحلية المياه"></label><label>اللون<input id="c_color" type="color" value="#0b7285"></label><button class="btn sea" type="submit">إضافة القسم</button></form>
@@ -780,7 +794,7 @@ function applyDb(){
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b}));
-  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",db:true};
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
   AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else{x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
@@ -995,16 +1009,16 @@ render();
 let penFor=null;
 const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.88)};im.onerror=rej;im.src=URL.createObjectURL(f)});
 /* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الهيكل والصلاحيات). */
-const SITE="gaza-directory";let canManage=false,canAds=false;
+const SITE="gaza-directory";let canManage=false,canAds=false,myDept="",STAFF=[];
 async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;adminId=null;
   if(u){adminId=u.id;let r=null;
     const res=await sb.rpc("my_staff_role");if(!res.error)r=(res.data||[])[0]||null;
     if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();if(p?.role==="ADMIN")r={level:1,all_sites:true,sites:[]}}
     const lv=r?.level??99,onSite=!!r&&(lv<=3||r.all_sites||(r.sites||[]).includes(SITE));
-    isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&r.department==="marketing");
+    isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&r.department==="marketing");myDept=r?.department||"";
     if(!isAdmin){await sb.auth.signOut();toast("ليست لك صلاحية على هذا الموقع. اطلبها من مديرك في بوابة الموظفين")}}
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
-  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;render()}
+  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=!canManage;if(isAdmin)loadStaff();render()}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 async function initSupa(){
   if(!SUPA.key)return;
@@ -1105,9 +1119,9 @@ const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=
   $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان والصورة الرئيسية. الخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
 $("b_plan").addEventListener("change",()=>{syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
 $("b_paid").addEventListener("change",syncPaid);
-const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
+const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
 $("b_plus30").addEventListener("click",()=>add30("regular"));$("b_full30").addEventListener("click",()=>add30("full"));
-$("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";syncPaid()});
+$("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";$("b_amount").value="";payDays=0;syncPaid()});
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
 $("b_gov").addEventListener("change",syncAreas);
@@ -1118,7 +1132,8 @@ function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizFor
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
-  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";syncPaid();fillPS(b);
+  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";$("b_amount").value="";payDays=0;syncPaid();fillPS(b);
+  fillMkt();$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_mkt").disabled=!!b&&!canManage;
   $("b_locmsg").textContent="";syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
 document.querySelector("[data-bizclose]").addEventListener("click",()=>$("bizDlg").close());
@@ -1135,13 +1150,17 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
       lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
     /* Only managers change a subscription; an employee's save leaves it as it was. */
+    const mkt=$("b_mkt").value||"";if((!old||canManage)&&mkt!==(old?.marketer||""))row.marketer=mkt||null;
     if(canManage){if(($("b_paid").value||"")!==(old?.paidUntil||""))row.paid_until=$("b_paid").value||null;if($("b_plan").value!==(old?.plan||"regular"))row.plan=$("b_plan").value}
     let{error}=await sb.from("directory_businesses").upsert(row);
+    if(error&&/marketer/.test(error.message||"")&&!/لمدير/.test(error.message||"")){delete row.marketer;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون المسوق — شغّل أمر التقارير في Supabase")}
     if(error&&/paid_until|plan/.test(error.message||"")){toast("لم يُحفظ: شغّل أولاً أمر الاشتراكات في Supabase");return}
     if(error&&/sub/.test(error.message||"")){delete row.sub;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون القسم الفرعي — شغّل أمر قاعدة البيانات الجديد")}
     if(error)throw error;
-    const extraFail=await savePS(id);
-    $("bizDlg").close();toast(extraFail?"حُفظ المحل، لكن الصور الإضافية لم تُحفظ: شغّل أمر Supabase الجديد أولاً":bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
+    const extraFail=await savePS(id);let payFail=false;
+    const amt=+$("b_amount").value||0;
+    if(canManage&&amt>0){const r=await sb.from("directory_payments").insert({business_id:id,business_name:row.name,plan:$("b_plan").value,amount:amt,days:payDays||30,paid_until:$("b_paid").value||null,marketer:(mkt||old?.marketer)||null});payFail=!!r.error;if(r.error)console.error(r.error)}
+    $("bizDlg").close();toast(payFail?"حُفظ المحل، لكن المبلغ المحصّل لم يُسجَّل: شغّل أمر التقارير في Supabase":extraFail?"حُفظ المحل، لكن الصور الإضافية لم تُحفظ: شغّل أمر Supabase الجديد أولاً":bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
   catch(err){console.error(err);dbErr(err,"تعذّر الحفظ")}finally{$("b_save").disabled=false}});
 async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
   const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
@@ -1235,6 +1254,78 @@ async function savePS(id){const urls=[];
   if(r.error)throw r.error;
   if(mainCh){if(main)OVR[id]=main;else delete OVR[id]}if(exCh&&!fail)EXTRA[id]=extra;
   PS0=PS.map(x=>x.url);return fail}
+/* ---------- Staff, marketers and collections report (managers only) ---------- */
+let payDays=0,RATES=null,REP=null;
+const R0={d_new:0,d_edit:0,d_main:0,d_extra:0,d_pct:0,m_new:0,m_edit:0,m_main:0,m_extra:0,m_pct:0};
+const money=n=>(Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+" ₪";
+const stName=id=>{const s=STAFF.find(x=>x.id===id);return s?`${s.full_name}${s.unique_code?" ("+s.unique_code+")":""}`:id?"موظف غير معروف":"—"};
+const DEPN={marketing:"التسويق",data_entry:"إدخال البيانات",programming:"البرمجة",design:"التصميم",social:"السوشيال ميديا",pages:"إدارة الصفحات",secretary:"السكرتارية"};
+async function loadStaff(){if(!sb)return;const r=await sb.rpc("directory_staff");STAFF=r.error?[]:(r.data||[]);fillMkt()}
+function fillMkt(){const el=$("b_mkt"),v=el.value;el.innerHTML='<option value="">— بدون مسوق —</option>'+STAFF.map(s=>`<option value="${esc(s.id)}">${esc(stName(s.id))}${s.department==="marketing"?" — تسويق":""}</option>`).join("");el.value=v}
+async function allRows(q){let out=[];for(let f=0;;f+=1000){const{data,error}=await q().range(f,f+999);if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)return out}}
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+const monthRange=k=>{const n=new Date(),a=new Date(n.getFullYear(),n.getMonth()+k,1),b=new Date(n.getFullYear(),n.getMonth()+k+1,0);return[ymd(a),ymd(b)]};
+async function openReports(){if(!canManage)return;const[a,b]=monthRange(0);if(!$("r_from").value){$("r_from").value=a;$("r_to").value=b}$("repDlg").showModal();await runReport()}
+async function runReport(){const from=$("r_from").value,to=$("r_to").value;if(!from||!to||to<from)return toast("اختر فترة صحيحة");
+  const body=$("repBody");body.innerHTML="<p>جاري تحضير التقرير…</p>";
+  try{if(!STAFF.length)await loadStaff();
+    const end=plus(to,1);
+    const[log,adds,pays,rt]=await Promise.all([
+      allRows(()=>sb.from("directory_log").select("*").gte("at",from).lt("at",end).order("at")),
+      allRows(()=>sb.from("directory_log").select("staff,business_id").eq("action","add")),
+      allRows(()=>sb.from("directory_payments").select("*").order("at")),
+      sb.from("directory_pay_rates").select("*").eq("id",1).maybeSingle()]);
+    if(rt.error)throw rt.error;RATES={...R0,...(rt.data?.rates||{})};const mpct=+(rt.data?.marketer_pct??33.33);
+    REP={from,to,log,adds,pays,mpct};drawReport()}
+  catch(e){console.error(e);body.innerHTML=/directory_(log|payments|pay_rates)|directory_staff|does not exist|schema cache/i.test(e.message||"")?"<p><b>التقارير تحتاج أمر Supabase الجديد.</b> شغّل ملف directory_staff_reports.sql ثم افتح التقارير مرة أخرى.</p>":"<p>تعذّر تحضير التقرير. حاول مرة أخرى.</p>"}}
+function calcReport(){const{from,to,log,adds,pays,mpct}=REP,inP=x=>{const d=x.at.slice(0,10);return d>=from&&d<=to};
+  const addedBy={};adds.forEach(a=>{if(!addedBy[a.business_id])addedBy[a.business_id]=a.staff});
+  const P=pays.filter(inP),first={};pays.forEach(p=>{if(!first[p.business_id])first[p.business_id]=p.id});
+  const ent={},get=id=>ent[id]||(ent[id]={id,add:0,edit:0,main_photo:0,extra_photo:0,coll:0,items:[]});
+  log.forEach(l=>{const e=get(l.staff);e[l.action]+=l.qty;e.items.push(l)});
+  P.forEach(p=>{const s=addedBy[p.business_id];if(s)get(s).coll+=+p.amount});
+  Object.values(ent).forEach(e=>{const dept=STAFF.find(s=>s.id===e.id)?.department,k=dept==="marketing"?"m_":"d_";e.dept=dept;
+    e.pay=e.add*RATES[k+"new"]+e.edit*RATES[k+"edit"]+e.main_photo*RATES[k+"main"]+e.extra_photo*RATES[k+"extra"]+e.coll*RATES[k+"pct"]/100});
+  const mk={},getM=id=>mk[id]||(mk[id]={id,shops:0,firstN:0,firstSum:0,allSum:0});
+  DATA.forEach(b=>{if(b.marketer)getM(b.marketer).shops++});
+  P.forEach(p=>{if(!p.marketer)return;const m=getM(p.marketer);m.allSum+=+p.amount;if(first[p.business_id]===p.id){m.firstN++;m.firstSum+=+p.amount}});
+  Object.values(mk).forEach(m=>m.share=m.firstSum*mpct/100);
+  return{ent:Object.values(ent).sort((a,b)=>b.pay-a.pay||b.add-a.add),mk:Object.values(mk).sort((a,b)=>b.share-a.share||b.shops-a.shops),P,first,mpct}}
+const ACTN={add:"محل جديد",edit:"تعديل بيانات",main_photo:"صورة رئيسية",extra_photo:"صور إضافية"};
+function drawReport(){const c=calcReport(),{P}=c,sum=P.reduce((t,p)=>t+ +p.amount,0),tot=k=>c.ent.reduce((t,e)=>t+e[k],0);
+  const rateRow=(lbl,k)=>`<span>${lbl}</span><input type="number" min="0" step="0.05" data-rate="d_${k}" value="${RATES["d_"+k]}" aria-label="${lbl} — مدخل البيانات"><input type="number" min="0" step="0.05" data-rate="m_${k}" value="${RATES["m_"+k]}" aria-label="${lbl} — المسوق">`;
+  $("repBody").innerHTML=`
+  <div class="cards"><div>المحصّل في الفترة<b>${money(sum)}</b></div><div>عمليات التحصيل<b>${P.length}</b></div><div>محلات جديدة<b>${tot("add")}</b></div><div>صور مضافة<b>${tot("main_photo")+tot("extra_photo")}</b></div></div>
+  <section><h4>إدخالات الموظفين وأجرها</h4><div class="tw"><table><thead><tr><th>الموظف</th><th>القسم</th><th>محلات جديدة</th><th>تعديلات</th><th>صور رئيسية</th><th>صور إضافية</th><th>المحصّل من محلات أدخلها</th><th>أجر الإدخال</th></tr></thead><tbody>
+  ${c.ent.map(e=>`<tr><td>${esc(stName(e.id))}</td><td>${esc(DEPN[e.dept]||"")}</td><td class="n">${e.add}</td><td class="n">${e.edit}</td><td class="n">${e.main_photo}</td><td class="n">${e.extra_photo}</td><td class="n">${money(e.coll)}</td><td class="n"><b>${money(e.pay)}</b></td></tr>`).join("")||'<tr><td colspan="8">لا إدخالات في هذه الفترة.</td></tr>'}
+  ${c.ent.length?`<tr class="tot"><td colspan="2">المجموع</td><td class="n">${tot("add")}</td><td class="n">${tot("edit")}</td><td class="n">${tot("main_photo")}</td><td class="n">${tot("extra_photo")}</td><td class="n">${money(tot("coll"))}</td><td class="n">${money(tot("pay"))}</td></tr>`:""}</tbody></table></div>
+  <p class="fine" style="margin:6px 0 0">يُحسب الأجر حسب أسعار قسم الموظف: أسعار المسوق لموظفي التسويق، وأسعار مدخل البيانات لغيرهم.</p></section>
+  <section><h4>المسوقون (نصيبهم ${c.mpct}% من أول اشتراك لكل محل، مرة واحدة)</h4><div class="tw"><table><thead><tr><th>المسوق</th><th>محلات منسوبة له</th><th>اشتراكات أولى في الفترة</th><th>مبلغها</th><th>نصيبه</th><th>كل التحصيل من محلاته</th></tr></thead><tbody>
+  ${c.mk.map(m=>`<tr><td>${esc(stName(m.id))}</td><td class="n">${m.shops}</td><td class="n">${m.firstN}</td><td class="n">${money(m.firstSum)}</td><td class="n"><b>${money(m.share)}</b></td><td class="n">${money(m.allSum)}</td></tr>`).join("")||'<tr><td colspan="6">لا محلات منسوبة لمسوقين بعد.</td></tr>'}</tbody></table></div></section>
+  <section><h4>سجل التحصيل في الفترة</h4><div class="tw"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>الاشتراك</th><th>المبلغ</th><th>المسوق</th><th>سجّله</th><th></th></tr></thead><tbody>
+  ${P.slice().reverse().map(p=>`<tr><td class="n">${esc(dmy(p.at.slice(0,10)))}</td><td>${esc(p.business_name||p.business_id)}${c.first[p.business_id]===p.id?' <small>(أول اشتراك)</small>':""}</td><td>${p.plan==="full"?"كامل":"عادي"}</td><td class="n">${money(+p.amount)}</td><td>${esc(stName(p.marketer))}</td><td>${esc(stName(p.collected_by))}</td><td><button type="button" class="btn ghost" data-paydel="${p.id}" style="min-height:32px;padding:0 10px">حذف</button></td></tr>`).join("")||'<tr><td colspan="7">لا تحصيل في هذه الفترة.</td></tr>'}</tbody></table></div></section>
+  <section><h4>تفاصيل إدخالات كل موظف</h4><div style="display:grid;gap:8px">${c.ent.map(e=>`<details><summary>${esc(stName(e.id))} — ${e.items.length} عملية</summary><div class="tw" style="margin-top:8px"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>العملية</th><th>العدد</th></tr></thead><tbody>${e.items.map(l=>`<tr><td class="n">${esc(dmy(l.at.slice(0,10)))} ${esc(l.at.slice(11,16))}</td><td>${esc(l.business_name||l.business_id)}</td><td>${ACTN[l.action]}</td><td class="n">${l.qty}</td></tr>`).join("")}</tbody></table></div></details>`).join("")||"<p>لا إدخالات.</p>"}</div></section>
+  <section><h4>الأسعار والنسب</h4><div class="rates"><b>العملية</b><b>مدخل البيانات (₪)</b><b>المسوق (₪)</b>${rateRow("محل جديد","new")}${rateRow("تعديل بيانات","edit")}${rateRow("صورة رئيسية","main")}${rateRow("كل صورة إضافية","extra")}${rateRow("نسبة من تحصيل محلات أدخلها (%)","pct")}
+  <span>نصيب المسوق من أول اشتراك (%)</span><input type="number" min="0" max="100" step="0.01" id="r_mpct" value="${c.mpct}" aria-label="نصيب المسوق من أول اشتراك"><span></span></div>
+  <button type="button" class="btn sea" id="r_save" style="margin-top:10px;min-height:42px">حفظ الأسعار</button></section>`}
+function repCsv(){if(!REP)return;const c=calcReport(),q=v=>`"${String(v??"").replace(/"/g,'""')}"`,L=[];
+  L.push([`تقرير دليل قطاع غزة التجاري من ${REP.from} إلى ${REP.to}`]);L.push([]);
+  L.push(["الموظف","القسم","محلات جديدة","تعديلات","صور رئيسية","صور إضافية","المحصّل من محلات أدخلها","أجر الإدخال"]);
+  c.ent.forEach(e=>L.push([stName(e.id),DEPN[e.dept]||"",e.add,e.edit,e.main_photo,e.extra_photo,e.coll,Math.round(e.pay*100)/100]));L.push([]);
+  L.push(["المسوق","محلات منسوبة له","اشتراكات أولى","مبلغها","نصيبه","كل التحصيل من محلاته"]);
+  c.mk.forEach(m=>L.push([stName(m.id),m.shops,m.firstN,m.firstSum,Math.round(m.share*100)/100,m.allSum]));L.push([]);
+  L.push(["التاريخ","المحل","الاشتراك","المبلغ","المسوق","سجّله","أول اشتراك"]);
+  c.P.forEach(p=>L.push([p.at.slice(0,10),p.business_name||p.business_id,p.plan==="full"?"كامل":"عادي",+p.amount,stName(p.marketer),stName(p.collected_by),c.first[p.business_id]===p.id?"نعم":""]));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=`تقرير الدليل ${REP.from} - ${REP.to}.csv`;a.click()}
+$("openReports").addEventListener("click",openReports);$("r_go").addEventListener("click",runReport);
+$("r_this").addEventListener("click",()=>{[$("r_from").value,$("r_to").value]=monthRange(0);runReport()});
+$("r_last").addEventListener("click",()=>{[$("r_from").value,$("r_to").value]=monthRange(-1);runReport()});
+$("repCsv").addEventListener("click",repCsv);$("repDlg").addEventListener("click",async e=>{
+  if(e.target.closest("[data-repclose]"))return $("repDlg").close();
+  const del=e.target.closest("[data-paydel]");if(del){if(!confirm("حذف هذا المبلغ من سجل التحصيل؟"))return;const{error}=await sb.from("directory_payments").delete().eq("id",del.dataset.paydel);if(error)return toast("تعذّر الحذف");toast("حُذف المبلغ");return runReport()}
+  if(e.target.closest("#r_save")){const rates={...R0};$("repBody").querySelectorAll("[data-rate]").forEach(i=>rates[i.dataset.rate]=Math.max(0,+i.value||0));
+    const{error}=await sb.from("directory_pay_rates").update({rates,marketer_pct:Math.min(100,Math.max(0,+$("r_mpct").value||0)),updated_at:new Date().toISOString()}).eq("id",1);
+    if(error)return toast("تعذّر حفظ الأسعار");toast("حُفظت الأسعار");runReport()}});
 const pickOne=()=>new Promise(r=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.onchange=()=>r(i.files[0]||null);i.click()});
 function drawSlots(box,items,onAdd,onDel){
   box.innerHTML=Array.from({length:4},(_,k)=>items[k]?`<div class="slot"><img alt="" src="${esc(items[k].src)}"><button type="button" class="x" data-del="${k}" aria-label="حذف الصورة">×</button><span class="n">${k+1}</span></div>`
