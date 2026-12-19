@@ -25,7 +25,7 @@ grant select on public.directory_log to authenticated;
 create or replace function public.directory_log_business()
 returns trigger language plpgsql security definer set search_path = public as $$
 begin
-  if auth.uid() is null then return new; end if;
+  if auth.uid() is null or coalesce(current_setting('beonline.sync', true), '') = 'on' then return new; end if;
   if tg_op = 'INSERT' then
     if new.hidden then return new; end if;
     insert into public.directory_log (staff, business_id, business_name, action)
@@ -47,7 +47,7 @@ create or replace function public.directory_log_photos()
 returns trigger language plpgsql security definer set search_path = public as $$
 declare v_name text; v_new int;
 begin
-  if auth.uid() is null then return new; end if;
+  if auth.uid() is null or coalesce(current_setting('beonline.sync', true), '') = 'on' then return new; end if;
   select name into v_name from public.directory_businesses where id = new.business_id;
   if new.url is not null and (tg_op = 'INSERT' or new.url is distinct from old.url) then
     insert into public.directory_log (staff, business_id, business_name, action) values (auth.uid(), new.business_id, v_name, 'main_photo');

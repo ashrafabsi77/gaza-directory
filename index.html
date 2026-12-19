@@ -306,6 +306,7 @@ dialog{max-height:calc(100svh - 32px)}
 .social{display:flex;flex-wrap:wrap;gap:8px}
 .social a{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
 .social svg{width:18px;height:18px}
+.social a.bo{border-color:#b08d1e;background:linear-gradient(#fffaf0,#fff4dc);font-weight:700}
 .actions{display:flex;flex-wrap:wrap;gap:8px}
 .jump{position:fixed;left:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:1001;display:grid;gap:8px}
 .jump button{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px solid #fff;background:#0c2a45;color:#ffd45a;cursor:pointer;box-shadow:0 6px 18px -4px rgba(0,0,0,.55);transition:opacity .2s}
@@ -471,7 +472,7 @@ dialog{max-height:calc(100svh - 32px)}
   <div class="ps main" data-ps="0" tabindex="0"></div>
   <div class="psg"><div class="ps" data-ps="1" tabindex="0"></div><div class="ps" data-ps="2" tabindex="0"></div><div class="ps" data-ps="3" tabindex="0"></div><div class="ps" data-ps="4" tabindex="0"></div><div class="ps" data-ps="5" tabindex="0"></div><div class="ps" data-ps="6" tabindex="0"></div><div class="ps" data-ps="7" tabindex="0"></div><div class="ps" data-ps="8" tabindex="0"></div><div class="ps" data-ps="9" tabindex="0"></div><div class="ps" data-ps="10" tabindex="0"></div></div>
   <small>الصورة الرئيسية تظهر في الدليل للجميع. الصور العشر تظهر للزوار في الاشتراك الكامل فقط.</small><p class="fine" id="b_psnote" role="status" style="margin:0;font-weight:700"></p></div>
- <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال»</label>
+ <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال» <small style="color:var(--mute)">(أزِلها بعد موافقة صاحب المحل؛ تُزال من المنصة أيضاً)</small></label>
  <div class="wide planbox" id="w_paid"><b>الاشتراك</b>
   <label>نوع الاشتراك<select id="b_plan"><option value="regular">عادي — 30 ₪ شهرياً (الخريطة والروابط)</option><option value="full">كامل — 50 ₪ شهرياً (ومعه 10 صور إضافية)</option></select></label>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn ghost" id="b_plus30" style="min-height:42px">اشتراك عادي +30 يوماً (30 ₪)</button><button type="button" class="btn gold" id="b_full30" style="min-height:42px">اشتراك كامل +30 يوماً (50 ₪)</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
@@ -794,10 +795,10 @@ function applyDb(){
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b}));
-  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true};
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
-  AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else{x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
+  AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
   data.forEach(b=>{b.paid=(b.paidUntil||"")>=today()||!!(b.demo&&b.sample);b.full=b.paid&&b.plan==="full"});
   DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&catBy[b.cat]&&govBy[b.gov]));
   if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
@@ -867,7 +868,9 @@ const OVR={},EXTRA={};let sb=null,isAdmin=false,adminId=null;
 const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
 const showPic=b=>!!(OVR[b.id]||b.img)&&!(b.sample&&!b.afrah);
 const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
-const badge=(b,t)=>!b.sample?"":`<span class="mitha">${b.afrah&&t!=="مثال"?"مثال · من أفراح غزة":t}</span>`;
+/* «مثال 2»: shops moved over by the link with the Be Online platforms, waiting for their owners' approval (shown on both sides). */
+const mlab=b=>b.grp?"مثال "+b.grp:"مثال";
+const badge=(b,t)=>!b.sample?"":`<span class="mitha">${b.afrah&&t!=="مثال"?mlab(b)+" · من "+esc(b.plat||"أفراح غزة"):b.grp?mlab(b):t}</span>`;
 const pen=b=>isAdmin?`<span class="pen" role="button" tabindex="0" data-pen="${b.id}" title="تغيير الصورة" aria-label="تغيير صورة ${esc(b.name)}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zM20.7 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg></span>`:"";
 /* Storefront illustration (fallback when a photo fails to load): awning in the trade colour, window, sign with the name. Replaced by the shop's real photos on the live site. */
 const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
@@ -883,7 +886,7 @@ const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي"
 try{const s=JSON.parse(localStorage.getItem("gzdir")||"{}");if(s.gov&&(s.gov==="all"||govBy[s.gov]))state.gov=s.gov}catch(e){}
 const $=id=>document.getElementById(id);
 const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" style="--t:${TIERS[t].c}">${TIERS[t].l}</span>`};
-const ICON={fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
+const ICON={bo:'<img src="/beonline-b.jpg" alt="" width="22" height="22" style="border-radius:5px">',fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
 function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;{const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}}if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,b.sub||"",govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
 function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
@@ -942,30 +945,30 @@ function drawMap(){
   if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
 const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
-function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${showPic(b)?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${showPic(b)?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${showPic(b)?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${showPic(b)?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
   const wa=/^05\d{8}$/.test(b.phone||"")?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
   const link=(v,base)=>!v?null:/^https?:\/\//i.test(v)?v:base+v.replace(/^@/,"");
   const soc=!b.paid?[]:(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")]]
     :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
+  if(b.afrah)soc.unshift(["bo",(b.plat||"أفراح غزة")+" · بي أون لاين",b.afrah]);
   $("card").style.setProperty("--c",c.c);
   const gal=b.full?[showPic(b)?photoUrl(b,800):null,...(EXTRA[b.id]||(b.imgs||[]).slice(1))].filter(Boolean).slice(0,11):[];
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
-  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${showPic(b)?`<div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>`:gal.length?`<div class="shot"><img alt="${esc("صورة "+b.name)}" referrerpolicy="no-referrer" src="${esc(gal[0])}"></div>`:""}${gal.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${gal.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">مثال</span>`:""}</h3></div>
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${showPic(b)?`<div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>`:gal.length?`<div class="shot"><img alt="${esc("صورة "+b.name)}" referrerpolicy="no-referrer" src="${esc(gal[0])}"></div>`:""}${gal.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${gal.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3></div>
   <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
   <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${b.paid&&squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
   ${b.paid&&b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
   ${b.paid&&hasLoc(b)?`<div class="minimap"><svg viewBox="0 0 480 150" preserveAspectRatio="xMidYMid meet" aria-label="موقع المحل على خريطة القطاع"><path d="${OUT.map((q,i)=>(i?"L":"M")+P(q[0],q[1]).map(v=>v.toFixed(1)).join(" ")).join("")}Z" fill="var(--bg)" stroke="var(--rule)" stroke-width="2"/><circle cx="${px}" cy="${py}" r="14" fill="${c.c}" opacity=".25"/><circle cx="${px}" cy="${py}" r="6" fill="${c.c}" stroke="#fff" stroke-width="2"/></svg></div>
   <a class="btn sea" href="${mapsUrl(b)}" target="_blank" rel="noopener" data-track="map_open">افتح الموقع على خرائط جوجل</a>`:""}
-  ${soc.length?`<div class="social">${soc.map(s=>`<a href="${s[2]}" target="_blank" rel="noopener">${ICON[s[0]]}${s[1]}</a>`).join("")}</div>`:""}
+  ${soc.length?`<div class="social">${soc.map(s=>`<a href="${esc(s[2])}" target="_blank" rel="noopener"${s[0]==="bo"?' class="bo" data-track="platform_open"':""}>${ICON[s[0]]}${esc(s[1])}</a>`).join("")}</div>`:""}
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
-  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
+  ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك ليظهر موقعك على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
-  ${b.paid&&b.afrah?`<a class="btn ghost" href="${esc(b.afrah)}" target="_blank" rel="noopener">صفحته على موقع أفراح غزة</a>`:""}
-  ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع أفراح غزة ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
+  ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع ${esc(b.plat||"أفراح غزة")} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
 function toast(t){const el=$("toast");const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
@@ -994,7 +997,7 @@ function drawShowcase(){let box=$("showcase");if(!box){box=document.createElemen
   box.innerHTML=`<h2>من صور الأفراح في أفراح غزة</h2><div class="strip">${rows.map(b=>`<button type="button" data-id="${b.id}" aria-label="${esc(b.name)}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(b.imgs[0])}"><span>${esc(b.name)}</span></button>`).join("")}</div>`}
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.fb)return;
   const th=im.closest(".entry .thumb"),sh=im.closest("#card .shot");
-  if(th){const en=th.closest(".entry"),m=th.querySelector(".mitha");th.remove();en.classList.add("free");if(m){const h=en.querySelector("h3");if(h&&!h.querySelector(".mitha"))h.insertAdjacentHTML("beforeend",' <span class="mitha in">مثال</span>')}return}
+  if(th){const en=th.closest(".entry"),m=th.querySelector(".mitha");th.remove();en.classList.add("free");if(m){const h=en.querySelector("h3");if(h&&!h.querySelector(".mitha"))h.insertAdjacentHTML("beforeend",` <span class="mitha in">${esc(m.textContent.split(" · ")[0]||"مثال")}</span>`)}return}
   if(sh){sh.nextElementSibling?.classList.contains("gal")&&sh.nextElementSibling.remove();sh.remove();return}
   const b=DATA.find(x=>x.id===im.dataset.fb);if(b)im.outerHTML=front(b)},true);
 document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
@@ -1027,9 +1030,14 @@ async function initSupa(){
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
   let ph=await sb.from("directory_photos").select("business_id,url,extra");if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
   (ph.data||[]).forEach(r=>{if(r.url)OVR[r.business_id]=r.url;if(Array.isArray(r.extra)&&r.extra.length)EXTRA[r.business_id]=r.extra.filter(u=>/^https:\/\//i.test(u))});
-  await loadAfrah();await loadEntries();
+  await loadAfrah();await loadEntries();openTarget();
   await checkAdmin();await loadAds();
 }
+/* A link ending in #b-<id> (from أفراح غزة, عيادات غزة and the other Be Online sites) opens that shop's card directly. */
+const targetBiz=()=>location.hash.startsWith("#b-")?decodeURIComponent(location.hash.slice(3)):null;
+function openTarget(){const id=targetBiz();if(!id)return;if(!DATA.some(x=>x.id===id))return toast("هذا المحل غير معروض في الدليل حالياً");
+  track("view_business",{business:id,from:"platform"});openCard(id)}
+addEventListener("hashchange",openTarget);
 $("adminLink").addEventListener("click",()=>{if(!sb)return toast("جاري الاتصال… انتظر ثانية وحاول مرة أخرى");$("lerr").textContent="";$("login").showModal()});
 document.querySelector("[data-lclose]").addEventListener("click",()=>$("login").close());
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("lerr").textContent="";
