@@ -405,8 +405,8 @@ dialog{max-height:calc(100svh - 32px)}
       <h2>احجز لمتجرك داخل الدليل</h2>
       <div class="price"><span class="big">1 ₪</span><span class="per">فقط<br>في اليوم</span></div>
       <div class="plans">
-        <div><h3>مجاناً</h3><ul><li>اسم المحل</li><li>رقم الجوال</li><li>العنوان</li><li>الصورة الرئيسية للمحل</li><li>ظهور في البحث</li></ul></div>
-        <div><h3>اشتراك عادي<br><small>30 ₪ شهرياً</small></h3><ul><li>كل ما في المجاني، ومعه:</li><li>موقعه على الخريطة وساعات العمل</li><li>روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li></ul></div>
+        <div><h3>مجاناً</h3><ul><li>اسم المحل</li><li>رقم الجوال</li><li>العنوان</li><li>ظهور في البحث</li><li>بدون صور</li></ul></div>
+        <div><h3>اشتراك عادي<br><small>30 ₪ شهرياً</small></h3><ul><li>كل ما في المجاني، ومعه:</li><li>الصورة الرئيسية للمحل</li><li>موقعه على الخريطة وساعات العمل</li><li>روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li></ul></div>
         <div><h3>اشتراك كامل<br><small>50 ₪ شهرياً</small></h3><ul><li>كل ما في الاشتراك العادي، ومعه:</li><li>معرض من 10 صور إضافية لمحلك ومنتجاتك</li></ul></div>
       </div>
       <p class="fine">الاشتراك العادي 30 ₪ شهرياً (1 ₪ في اليوم)، والكامل 50 ₪ شهرياً، بدون عقود طويلة.</p>
@@ -471,7 +471,7 @@ dialog{max-height:calc(100svh - 32px)}
   <small>افتح صفحته على فيسبوك واسحب الصورة إلى المربع. إن لم تقبلها: اضغط على الصورة بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V).</small>
   <div class="ps main" data-ps="0" tabindex="0"></div>
   <div class="psg"><div class="ps" data-ps="1" tabindex="0"></div><div class="ps" data-ps="2" tabindex="0"></div><div class="ps" data-ps="3" tabindex="0"></div><div class="ps" data-ps="4" tabindex="0"></div><div class="ps" data-ps="5" tabindex="0"></div><div class="ps" data-ps="6" tabindex="0"></div><div class="ps" data-ps="7" tabindex="0"></div><div class="ps" data-ps="8" tabindex="0"></div><div class="ps" data-ps="9" tabindex="0"></div><div class="ps" data-ps="10" tabindex="0"></div></div>
-  <small>الصورة الرئيسية تظهر في الدليل للجميع. الصور العشر تظهر للزوار في الاشتراك الكامل فقط.</small><p class="fine" id="b_psnote" role="status" style="margin:0;font-weight:700"></p></div>
+  <small>الصورة الرئيسية تظهر للزوار في الاشتراك العادي والكامل فقط (لا صور في المجاني). الصور العشر تظهر في الاشتراك الكامل فقط.</small><p class="fine" id="b_psnote" role="status" style="margin:0;font-weight:700"></p></div>
  <label style="flex-direction:row;align-items:center;gap:8px;display:flex"><input id="b_sample" type="checkbox"> يظهر عليه «مثال» <small style="color:var(--mute)">(أزِلها بعد موافقة صاحب المحل؛ تُزال من المنصة أيضاً)</small></label>
  <div class="wide planbox" id="w_paid"><b>الاشتراك</b>
   <label>نوع الاشتراك<select id="b_plan"><option value="regular">عادي — 30 ₪ شهرياً (الخريطة والروابط)</option><option value="full">كامل — 50 ₪ شهرياً (ومعه 10 صور إضافية)</option></select></label>
@@ -557,7 +557,7 @@ CATS.forEach((c,ci)=>c.names.forEach((nm,i)=>{
     hours:HOURS[(k+ci)%HOURS.length],handle:"gaza.biz."+(k+101)});
 }));
 DATA.forEach(b=>b.sample=true);
-/* Two kinds of listing. Free: name, phone and address only. Subscribed (1 ₪ a day): also photos, map and social links.
+/* Three kinds of listing. Free: name, phone and address only (no photo). Regular (30 ₪ a month): also main photo, map and social links. Full (50 ₪ a month): also 10 extra photos.
    A shop is subscribed until the date in directory_businesses.paid_until. The first example of each section shows what a subscription looks like. */
 {const seen={};DATA.forEach(b=>{b.demo=b.paid=!seen[b.cat];seen[b.cat]=1})}
 /* Puts a shop in the subsection whose words appear in its name (for the built-in examples). */
@@ -866,7 +866,8 @@ const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo
 const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
 const OVR={},EXTRA={};let sb=null,isAdmin=false,adminId=null;
 const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
-const showPic=b=>!!(OVR[b.id]||b.img)&&!(b.sample&&!b.afrah);
+/* The main photo shows to visitors only for subscribers (regular or full), and on «مثال» example cards. Free listings: name, phone and address only. */
+const showPic=b=>!!(OVR[b.id]||b.img)&&!(b.sample&&!b.afrah)&&(b.paid||!!b.sample);
 const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
 /* «مثال 2»: shops moved over by the link with the Be Online platforms, waiting for their owners' approval (shown on both sides). */
 const mlab=b=>b.grp?"مثال "+b.grp:"مثال";
@@ -967,7 +968,7 @@ function openCard(id){
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button></div>
   ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
   ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
-  ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك ليظهر موقعك على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
+  ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك لتظهر صورة محلك وموقعه على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة من موقع ${esc(b.plat||"أفراح غزة")} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   if(!$("card").open)$("card").showModal();
 }
@@ -1124,7 +1125,7 @@ const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
 const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";
-  $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان والصورة الرئيسية. الخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
+  $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان فقط. الصورة الرئيسية والخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الصورة الرئيسية والخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الصورة الرئيسية والخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
 $("b_plan").addEventListener("change",()=>{syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
 $("b_paid").addEventListener("change",syncPaid);
 const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
