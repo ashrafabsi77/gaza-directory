@@ -2,7 +2,7 @@
 --  تحديث 021: التصنيف الموحّد للأقسام — مرجع واحد لكل مواقع بي أون لاين والدليل
 --  • master_sections / master_subsections: الأقسام والأقسام الفرعية الرسمية (مفاتيح ثابتة).
 --    هي نفس أقسام «دليل قطاع غزة التجاري 2027» بعد إزالة التكرار.
---  • platform_sections: أي منصة تملك أي قسم فرعي. كل قسم فرعي له منصة واحدة فقط تستقبل محلاته.
+--  • platform_sections: أي منصة تعرض أي قسم فرعي. القسم الواحد قد يكون في عدة منصات (وهذا طبيعي).
 --  • map_platform_category(): تربط قسماً في منصة بالتصنيف الموحّد، فيعمل الإدخال المزدوج
 --    مع الدليل (020) تلقائياً لأي منصة جديدة دون تعديل آلية الربط.
 --  • دمج الأقسام الفرعية المكررة في محلات الدليل الحالية.
@@ -27,7 +27,9 @@ create table if not exists public.platform_sections (
   sub_name    text,
   status      text not null default 'planned' check (status in ('live','planned'))
 );
-create unique index if not exists platform_sections_uq on public.platform_sections (section_key, coalesce(sub_name, ''));
+-- القسم الفرعي الواحد يجوز أن يكون في عدة منصات؛ الممنوع فقط تكرار السطر نفسه لمنصة واحدة
+drop index if exists public.platform_sections_uq;
+create unique index if not exists platform_sections_uq on public.platform_sections (site_slug, section_key, coalesce(sub_name, ''));
 alter table public.master_sections    enable row level security;
 alter table public.master_subsections enable row level security;
 alter table public.platform_sections  enable row level security;
@@ -152,7 +154,7 @@ update public.directory_businesses set cat = 'health', sub = 'مستلزمات �
 update public.directory_businesses set cat = 'home', sub = 'أدوات منزلية عامة' where cat = 'home' and sub = 'عدّة البيت';
 update public.directory_businesses set cat = 'fuel', sub = 'محطات وقود' where cat = 'fuel' and sub = 'سولار وبنزين';
 
--- ---------- من يملك كل قسم فرعي ----------
+-- ---------- أي منصة تعرض أي قسم فرعي (للقسم الواحد أكثر من منصة إن لزم) ----------
 -- المنصة المسجَّلة «live» تعمل الآن مع الدليل؛ «planned» تنتظر بناء المنصة وتسجيلها.
 delete from public.platform_sections;
 insert into public.platform_sections (site_slug, section_key, sub_name, status) select 'ronaq', 'wed', name, 'live' from public.master_subsections where section_key = 'wed' on conflict do nothing;
@@ -207,6 +209,7 @@ insert into public.platform_sections (site_slug, section_key, sub_name, status) 
 -- مثال عند بناء منصة جديدة:
 --   select public.map_platform_category('<uuid القسم في المنصة>', 'food', 'مطاعم', true);
 -- p_send = true: محلات هذا القسم الفرعي في الدليل تُرسَل إلى هذه المنصة؛ false: تستقبل فقط.
+-- ملاحظة: الإرسال الآلي من الدليل (020) ما زال إلى منصة واحدة لكل محل؛ الربط بعدة منصات في آن واحد يحتاج جدول ربط (خطوة لاحقة).
 create or replace function public.map_platform_category(p_category uuid, p_section text, p_sub text, p_send boolean default false)
 returns void language plpgsql security definer set search_path = public as $$
 begin
@@ -214,9 +217,6 @@ begin
   if not exists (select 1 from master_sections where key = p_section) then raise exception 'قسم غير موجود في التصنيف الموحّد'; end if;
   if p_sub is not null and not exists (select 1 from master_subsections where section_key = p_section and name = p_sub) then
     raise exception 'قسم فرعي غير موجود في التصنيف الموحّد';
-  end if;
-  if p_send and p_sub is not null then
-    update directory_platform_map set to_platform = false where dir_cat = p_section and dir_sub = p_sub and category_id <> p_category;
   end if;
   insert into directory_platform_map (dir_cat, dir_sub, category_id, to_platform)
   values (p_section, p_sub, p_category, coalesce(p_send, false))
