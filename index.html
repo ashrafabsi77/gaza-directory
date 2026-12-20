@@ -151,6 +151,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .pickbox select,.hrs select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
 .pthumb{width:56px;height:42px;border-radius:8px;overflow:hidden;flex:none;display:block}.pthumb img,.pthumb svg{width:100%;height:100%;object-fit:contain;display:block;background:#f3efe8}
 .hrs{display:grid;gap:4px}#f_rep,#f_lay,.adrow .rep{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.adrow .rep{padding:4px 6px;font-size:13px;min-height:36px}.dmy{display:flex;gap:6px;align-items:center}.dmy select{border:1px solid var(--rule);border-radius:10px;padding:9px 8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.dmy b{color:var(--mute)}.hh{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.adform textarea{border:2px dashed var(--rule);border-radius:10px;padding:10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:84px;resize:vertical;font-family:inherit}.adform textarea.over{border-color:var(--sea,#0b7285);background:rgba(11,114,133,.08)}.adform textarea:focus-visible{outline:3px solid var(--sea,#0b7285)}
 .adform input,.adform select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px}
 .adrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--rule)}
 .adrow .sw{width:14px;height:40px;border-radius:6px}
@@ -452,6 +453,10 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="bizDlg" aria-labelledby="bizT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="bizT" style="margin:0;font-size:22px">إضافة محل</h3><button type="button" class="btn ghost" data-bizclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="bizForm" class="adform">
+ <div class="wide pbox" id="fbq"><div class="ph"><b>لصق سريع من فيسبوك</b></div>
+  <small>افتح صفحة المحل على فيسبوك، وحدّد بالفأرة اسم الصفحة وما تحته (الوصف والرقم)، ثم <b>اسحبه إلى المربع</b> أو انسخه (Ctrl+C) والصقه هنا (Ctrl+V). يمكنك أيضاً سحب رابط الصفحة من شريط العنوان. تُملأ الخانات وحدها، وراجعها قبل الحفظ.</small>
+  <textarea id="fbq_t" rows="3" placeholder="اسحب أو الصق هنا اسم الصفحة والرقم والرابط…"></textarea>
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sea" id="fbq_go" style="min-height:38px">املأ الخانات</button><small id="fbq_msg" role="status" style="font-weight:700"></small></div></div>
  <label class="wide">اسم المحل أو النشاط<input id="b_name" required maxlength="80" placeholder="مثلاً: صيدلية الشفاء"></label>
  <label>القسم<select id="b_cat" required></select></label>
  <label>القسم الفرعي<select id="b_sub"></select></label>
@@ -1143,8 +1148,47 @@ function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizFor
   if(!b)setHours("9:00 ص – 10:00 م");
   $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";$("b_amount").value="";payDays=0;syncPaid();fillPS(b);
   fillMkt();$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_mkt").disabled=!!b&&!canManage;
-  $("b_locmsg").textContent="";syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
+  $("b_locmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbq").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
+/* ---------- Quick paste from Facebook: paste or drag a page's name, phone and links once and the fields fill themselves ---------- */
+const fqAr=t=>String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
+const fqClean=t=>fqAr(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/^\s*\(\d+\+?\)\s*/,"").replace(/\s*[|\-–—]\s*(Facebook|فيسبوك|فايسبوك)\s*$/i,"").replace(/\s+/g," ").trim();
+const fqNrm=t=>fqAr(t).replace(/[\u064b-\u0652\u0640]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/(^|\s)ال/g,"$1").toLowerCase();
+const fqPhone=t=>{const x=fqAr(t),re=/(?:\+|00)?\d[\d\s\-.]{7,17}\d/g;let m;
+  while((m=re.exec(x))){let d=m[0].replace(/\D/g,"").replace(/^(00)?(970|972)/,"");if(d[0]!=="0")d="0"+d;if(/^05[69]\d{7}$/.test(d)||/^08\d{7}$/.test(d))return d}return""};
+const fqLinks=t=>{const out={},re=/(?:https?:\/\/)?(?:www\.|m\.|web\.|l\.)?(?:facebook\.com|fb\.com|fb\.me|instagram\.com|tiktok\.com|t\.me|google\.[a-z.]+\/maps|maps\.app\.goo\.gl|goo\.gl\/maps)[^\s<>"'،]*/gi;let m;
+  while((m=re.exec(t))){let u=m[0].replace(/[).,;:]+$/,"");if(!/^https?:/i.test(u))u="https://"+u;let U;try{U=new URL(u)}catch{continue}const h=U.hostname.replace(/^(www|m|web|l)\./,"");
+    if(/facebook\.com|fb\.com|fb\.me/.test(h)){const keep=U.pathname==="/profile.php"&&U.searchParams.get("id")?"?id="+U.searchParams.get("id"):"";out.fb=out.fb||"https://www.facebook.com"+U.pathname.replace(/\/$/,"")+keep}
+    else if(/instagram\.com/.test(h))out.ig=out.ig||"https://www.instagram.com"+U.pathname.replace(/\/$/,"");
+    else if(/tiktok\.com/.test(h))out.tt=out.tt||"https://www.tiktok.com"+U.pathname.replace(/\/$/,"");
+    else if(h==="t.me")out.tg=out.tg||"https://t.me"+U.pathname.replace(/\/$/,"");
+    else out.map=out.map||u}
+  return out};
+function fqFill(raw){const t=String(raw||"").trim(),done=[],warn=[];if(!t){$("fbq_msg").textContent="الصق أو اسحب شيئاً أولاً";return}
+  const L=fqLinks(t);
+  const lines=t.split(/\r?\n/).map(fqClean).filter(l=>l&&!/^(https?:\/\/|www\.)/i.test(l)&&!/facebook\.com|instagram\.com/i.test(l)&&!/^[\d\s+\-().]+$/.test(l)&&!/^(المتابعون|يتابع|متابع|الإعجابات|الاعجابات|مراسلة|واتساب|متابعة|followers|following|message)\b/i.test(l));
+  if(lines[0]){const parts=lines[0].split(/\s+[-–—|•·]\s+/).map(x=>x.trim()).filter(Boolean);let name=parts[0].slice(0,80),rest=parts.slice(1).join("، ");
+    $("b_name").value=name;done.push("الاسم");
+    if(rest){let hit=null;for(const g of GOVS)for(const a of g.areas)if(!hit&&fqNrm(rest).includes(fqNrm(a)))hit={g,a};
+      if(hit){$("b_gov").value=hit.g.id;syncAreas();$("b_area").value=hit.a;done.push("المنطقة")}else if(!$("b_street").value.trim()){$("b_street").value=rest.slice(0,120);done.push("العنوان (راجعه)")}}}
+  else warn.push("لم أجد اسماً");
+  const ph=fqPhone(t);if(ph){$("b_phone").value=ph;done.push("الهاتف")}
+  if(L.fb){$("b_fb").value=L.fb;done.push("فيسبوك")}if(L.ig){$("b_ig").value=L.ig;done.push("إنستغرام")}if(L.tt){$("b_tt").value=L.tt;done.push("تيك توك")}if(L.tg){$("b_tg").value=L.tg;done.push("تلغرام")}
+  if(L.map){if(parseLoc(L.map)){$("b_loc").value=L.map;done.push("الموقع")}else warn.push("رابط الخرائط مختصر: افتحه والصق الرابط الطويل في خانة الموقع")}
+  if(!$("b_sub").value){const n=fqNrm(t);let best=null;for(const c of CATS)for(const sb of c.subs||[]){const k=fqNrm(sb);if(k.length>=4&&n.includes(k)&&(!best||k.length>best.k.length))best={c,sb,k}}
+    if(best){$("b_cat").value=best.c.id;fillSubs(best.sb);done.push("القسم: "+best.sb+" (غيّره إن لم يناسب)")}}
+  $("fbq_msg").textContent=(done.length?"تم ملء: "+done.join("، ")+". ":"")+warn.join(" · ");$("fbq_msg").style.color=done.length?"var(--sea,#0b7285)":"#b42318";
+  if(done.length)$("b_name").scrollIntoView({block:"center"})}
+const fqT=$("fbq_t");
+fqT.addEventListener("paste",()=>setTimeout(()=>fqFill(fqT.value),30));
+fqT.addEventListener("dragover",e=>{e.preventDefault();fqT.classList.add("over")});fqT.addEventListener("dragleave",()=>fqT.classList.remove("over"));
+fqT.addEventListener("drop",e=>{fqT.classList.remove("over");const dt=e.dataTransfer,txt=dt.getData("text/uri-list")||dt.getData("text/plain");if(txt){e.preventDefault();fqT.value=(fqT.value?fqT.value+"\n":"")+txt;setTimeout(()=>fqFill(fqT.value),30)}});
+$("fbq_go").addEventListener("click",()=>fqFill(fqT.value));
+/* Pasting a whole page header straight into the name box also works. */
+$("b_name").addEventListener("paste",e=>{const txt=(e.clipboardData||window.clipboardData).getData("text");if(!txt)return;
+  if(/[\r\n]|https?:\/\/|\d{7,}/.test(fqAr(txt))){e.preventDefault();fqT.value=txt;fqFill(txt)}
+  else{e.preventDefault();const c=fqClean(txt),el=e.target;el.setRangeText(c,el.selectionStart,el.selectionEnd,"end")}});
+
 document.querySelector("[data-bizclose]").addEventListener("click",()=>$("bizDlg").close());
 $("b_here").addEventListener("click",()=>{if(!navigator.geolocation)return toast("الجهاز لا يدعم تحديد الموقع");$("b_locmsg").textContent="جاري تحديد الموقع…";
   navigator.geolocation.getCurrentPosition(p=>{$("b_loc").value=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);$("b_locmsg").textContent="تم تحديد الموقع"},()=>{$("b_locmsg").textContent="تعذّر تحديد الموقع، الصق رابط خرائط جوجل بدلاً منه"},{enableHighAccuracy:true,timeout:15000})});
