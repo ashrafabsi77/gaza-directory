@@ -473,6 +473,7 @@ dialog{max-height:calc(100svh - 32px)}
  <label>إنستغرام<input id="b_ig" dir="ltr" placeholder="رابط الحساب أو اسمه"></label>
  <label>تيك توك<input id="b_tt" dir="ltr" placeholder="رابط الحساب أو اسمه"></label>
  <label>تلغرام<input id="b_tg" dir="ltr" placeholder="رابط القناة أو اسمها"></label>
+ <label class="wide">موقع المحل الخاص (إن وُجد)<input id="b_web" dir="ltr" inputmode="url" placeholder="www.example.com"></label>
  <div class="wide pbox" id="w_photos"><div class="ph"><b>صور المحل</b><a class="btn ghost" id="b_fblink" target="_blank" rel="noopener" style="min-height:36px">ابحث عنه في فيسبوك</a></div>
   <small>افتح صفحته على فيسبوك واسحب الصورة إلى المربع. إن لم تقبلها: اضغط على الصورة بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V).</small>
   <div class="ps main" data-ps="0" tabindex="0"></div>
@@ -801,7 +802,7 @@ function applyDb(){
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b}));
-  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
   AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
@@ -893,7 +894,7 @@ const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي"
 try{const s=JSON.parse(localStorage.getItem("gzdir")||"{}");if(s.gov&&(s.gov==="all"||govBy[s.gov]))state.gov=s.gov}catch(e){}
 const $=id=>document.getElementById(id);
 const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" style="--t:${TIERS[t].c}">${TIERS[t].l}</span>`};
-const ICON={bo:'<img src="/beonline-b.jpg" alt="" width="22" height="22" style="border-radius:5px">',fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
+const ICON={web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',bo:'<img src="/beonline-b.jpg" alt="" width="22" height="22" style="border-radius:5px">',fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
 function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;{const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}}if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,b.sub||"",govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
 function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
@@ -957,8 +958,8 @@ function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
   const wa=/^05\d{8}$/.test(b.phone||"")?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
   const link=(v,base)=>!v?null:/^https?:\/\//i.test(v)?v:base+v.replace(/^@/,"");
-  const soc=!b.paid?[]:(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")]]
-    :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
+  const soc=!b.paid?[]:(b.handle?[["fb","فيسبوك","https://facebook.com/"+b.handle],["ig","إنستغرام","https://instagram.com/"+b.handle],["tt","تيك توك","https://tiktok.com/@"+b.handle],["tg","تلغرام","https://t.me/"+b.handle.replace(/\./g,"_")],["web","موقع المحل",/^https?:\/\//i.test(b.web||"")?b.web:null]]
+    :[["fb","فيسبوك",link(b.fb,"https://facebook.com/")],["ig","إنستغرام",link(b.ig,"https://instagram.com/")],["tt","تيك توك",link(b.tt,"https://tiktok.com/@")],["tg","تلغرام",link(b.tg,"https://t.me/")],["web","موقع المحل",/^https?:\/\//i.test(b.web||"")?b.web:null]]).concat([["wa","واتساب",wa]]).filter(x=>x[2]);
   if(b.afrah)soc.unshift(["bo",(b.plat||"أفراح غزة")+" · بي أون لاين",b.afrah]);
   $("card").style.setProperty("--c",c.c);
   const gal=b.full?[showPic(b)?photoUrl(b,800):null,...(EXTRA[b.id]||(b.imgs||[]).slice(1))].filter(Boolean).slice(0,11):[];
@@ -1157,7 +1158,7 @@ const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\
 function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
   if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;fillSubs(b.sub||"");$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
-    $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_sample").checked=!!b.sample}
+    $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
   $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";$("b_amount").value="";payDays=0;syncPaid();fillPS(b);
@@ -1176,7 +1177,7 @@ const fqLinks=t=>{const out={},re=/(?:https?:\/\/)?(?:www\.|m\.|web\.|l\.)?(?:fa
     else if(/instagram\.com/.test(h))out.ig=out.ig||"https://www.instagram.com"+U.pathname.replace(/\/$/,"");
     else if(/tiktok\.com/.test(h))out.tt=out.tt||"https://www.tiktok.com"+U.pathname.replace(/\/$/,"");
     else if(h==="t.me")out.tg=out.tg||"https://t.me"+U.pathname.replace(/\/$/,"");
-    else out.map=out.map||u}
+    else if(/google\.|goo\.gl/.test(h))out.map=out.map||u}
   return out};
 function fqFill(raw){const t=String(raw||"").trim(),done=[],warn=[];if(!t){$("fbq_msg").textContent="الصق أو اسحب شيئاً أولاً";return}
   const L=fqLinks(t);
@@ -1188,6 +1189,8 @@ function fqFill(raw){const t=String(raw||"").trim(),done=[],warn=[];if(!t){$("fb
   else warn.push("لم أجد اسماً");
   const ph=fqPhone(t);if(ph){$("b_phone").value=ph;done.push("الهاتف")}
   if(L.fb){$("b_fb").value=L.fb;done.push("فيسبوك")}if(L.ig){$("b_ig").value=L.ig;done.push("إنستغرام")}if(L.tt){$("b_tt").value=L.tt;done.push("تيك توك")}if(L.tg){$("b_tg").value=L.tg;done.push("تلغرام")}
+  {const wm=(fqAr(t).match(/(?:https?:\/\/|www\.)[^\s<>"'،]+/gi)||[]).map(x=>x.replace(/[).,;:]+$/,"")).find(x=>!/facebook\.com|fb\.com|fb\.me|instagram\.com|tiktok\.com|t\.me|google\.|goo\.gl|wa\.me|whatsapp\.com/i.test(x));
+    if(wm){$("b_web").value=/^https?:/i.test(wm)?wm:"https://"+wm;done.push("موقع المحل")}}
   if(L.map){if(parseLoc(L.map)){$("b_loc").value=L.map;done.push("الموقع")}else warn.push("رابط الخرائط مختصر: افتحه والصق الرابط الطويل في خانة الموقع")}
   if(!$("b_sub").value){const n=fqNrm(t);let best=null;for(const c of CATS)for(const sb of c.subs||[]){const k=fqNrm(sb);if(k.length>=4&&n.includes(k)&&(!best||k.length>best.k.length))best={c,sb,k}}
     if(best){$("b_cat").value=best.c.id;fillSubs(best.sb);done.push("القسم: "+best.sb+" (غيّره إن لم يناسب)")}}
@@ -1214,12 +1217,13 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   try{const id=bizFor||newId("n"),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,sub:$("b_sub").value||null,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
       phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:getHours(),
-      lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,
+      lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,...(()=>{let w=$("b_web").value.trim();if(w&&!/^https?:\/\//i.test(w))w="https://"+w;return w||old?.web?{website:w||null}:{}})(),
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
     /* Only managers change a subscription; an employee's save leaves it as it was. */
     const mkt=$("b_mkt").value||"";if((!old||canManage)&&mkt!==(old?.marketer||""))row.marketer=mkt||null;
     if(canManage){if(($("b_paid").value||"")!==(old?.paidUntil||""))row.paid_until=$("b_paid").value||null;if($("b_plan").value!==(old?.plan||"regular"))row.plan=$("b_plan").value}
     let{error}=await sb.from("directory_businesses").upsert(row);
+    if(error&&/website/.test(error.message||"")){delete row.website;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون رابط موقعه — شغّل ملف 028 في قاعدة البيانات أولاً")}
     if(error&&/marketer/.test(error.message||"")&&!/لمدير/.test(error.message||"")){delete row.marketer;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون المسوق — شغّل أمر التقارير في Supabase")}
     if(error&&/paid_until|plan/.test(error.message||"")){toast("لم يُحفظ: شغّل أولاً أمر الاشتراكات في Supabase");return}
     if(error&&/sub/.test(error.message||"")){delete row.sub;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون القسم الفرعي — شغّل أمر قاعدة البيانات الجديد")}
