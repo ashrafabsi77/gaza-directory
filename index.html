@@ -877,7 +877,7 @@ function applyDb(){
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort,...(Array.isArray(r.subs)?{subs:r.subs.map(String)}:{}),alias:r.sub_alias||{}};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b}));
-  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:cleanPhone(r.phone),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
   AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
@@ -970,6 +970,9 @@ const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce
 const OUT=[[31.596,34.490],[31.560,34.567],[31.520,34.520],[31.470,34.480],[31.420,34.410],[31.360,34.380],[31.300,34.290],[31.220,34.268],[31.318,34.220],[31.400,34.320],[31.470,34.395],[31.530,34.440]];
 const proj=(W,H,pad=24)=>{const la0=31.21,la1=31.60,lo0=34.21,lo1=34.58,kx=Math.cos(31.4*Math.PI/180);const sx=(W-2*pad)/((lo1-lo0)*kx),sy=(H-2*pad)/(la1-la0),k=Math.min(sx,sy);const ox=(W-(lo1-lo0)*kx*k)/2,oy=(H-(la1-la0)*k)/2;return(la,lo)=>[ox+(lo-lo0)*kx*k,H-oy-(la-la0)*k]};
 const mapsUrl=b=>`https://www.google.com/maps?q=${b.lat},${b.lng}`;
+/* One way to write a phone everywhere: «0595 192 009», «+970 595-192-009» and «٠٥٩٥١٩٢٠٠٩» all become 0595192009. */
+const digitsOf=v=>String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d)).replace(/\D/g,"");
+const cleanPhone=v=>digitsOf(v).replace(/^(?:00)?97[02]0?(?=\d{8,9}$)/,"0").replace(/^(?=5\d{8}$)/,"0");
 const fmtPhone=p=>p?/^1[78]00/.test(p)?p.slice(0,4)+"-"+p.slice(4,7)+"-"+p.slice(7):p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6):"";
 const addrOf=b=>[b.street,b.area].filter(Boolean).join("، ");
 /* ---------- Search ----------
@@ -1271,6 +1274,8 @@ $("penFile").addEventListener("change",async()=>{const f=$("penFile").files[0];i
 const SLOTN={top:"البانر الرئيسي",side:"الإعلان الجانبي",cat:"داخل القسم",gov:"المحافظة"};
 const fillSubs=(v="")=>{const c=catBy[$("b_cat").value],l=c?.subs||[];$("b_sub").innerHTML=`<option value="">— بدون —</option>`+l.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")};
 $("b_cat").addEventListener("change",()=>fillSubs());
+["b_phone","f_phone"].forEach(i=>{const el=$(i);el.addEventListener("input",()=>{const v=el.value.replace(/[^\d+٠-٩۰-۹]/g,"");if(v!==el.value){const at=el.value.slice(0,el.selectionStart).replace(/[^\d+٠-٩۰-۹]/g,"").length;el.value=v;el.setSelectionRange(at,at)}});
+  el.addEventListener("change",()=>{el.value=cleanPhone(el.value)})});
 const fillCats=()=>{const o=CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");$("f_cat").innerHTML=o;const k=$("b_cat").value,ks=$("b_sub").value;$("b_cat").innerHTML=o;if(k&&catBy[k]){$("b_cat").value=k;fillSubs(ks)}};fillCats();
 const drawFind=()=>{const t=$("b_find").value.trim(),h=t?sectionHits(t,{all:true,max:8}):[];
   $("b_findr").innerHTML=!t?"":h.map(([c,x])=>`<button type="button" style="--c:${c.c}" data-fc="${esc(c.id)}" data-fs="${esc(x)}">${esc(x||c.n)}<small>${x?"داخل "+esc(c.n):"قسم رئيسي"}</small></button>`).join("")+(h.length||norm(t).length<2?"":"<p>لا يوجد قسم بهذا الاسم.</p>")
@@ -1308,7 +1313,7 @@ $("adForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)r
     if(!image_url&&pickBiz)image_url=photoUrl(pickBiz,800);
     if(!image_url)throw new Error("noimg");
     const layout=$("f_lay").value;
-    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:$("f_phone").value.trim()||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls.length?up.urls:(image_url?[image_url]:[]),layout};
+    const slot=$("f_slot").value,row={business_id:pickBiz?pickBiz.id:null,slot,title:$("f_title").value.trim(),subtitle:$("f_sub").value.trim()||null,image_url,color:$("f_color").value,cat:slot==="cat"?$("f_cat").value:null,gov:slot==="gov"?$("f_gov").value:null,phone:cleanPhone($("f_phone").value)||null,link:$("f_link").value.trim()||null,starts_on:$("f_from").value,ends_on:$("f_to").value,repeats:+$("f_rep").value||1,images:up.urls.length?up.urls:(image_url?[image_url]:[]),layout};
     if(row.ends_on<row.starts_on)throw new Error("dates");
     const{error}=await sb.from("directory_ads").insert(row);if(error)throw error;
     $("adForm").reset();adPics=[];drawAdPics();choosePick(null);$("p_cat").value="";$("p_biz").disabled=true;$("f_from").value=today();$("f_to").value=plus(today(),6);syncSlot();toast("تمت إضافة الإعلان");await loadAds()}
@@ -1420,13 +1425,13 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   const loc=$("b_loc").value.trim(),ll=loc?parseLoc(loc):null;
   if(loc&&!ll)return toast("لم أفهم رابط الموقع. افتح المحل في خرائط جوجل وانسخ الرابط من شريط العنوان، أو اترك الخانة فارغة");
   if(ll&&(ll[0]<31.2||ll[0]>31.62||ll[1]<34.2||ll[1]>34.6))return toast("الموقع خارج قطاع غزة، تأكد من الرابط");
-  if(!bizFor){const nm=norm($("b_name").value),ph=$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
+  if(!bizFor){const nm=norm($("b_name").value),ph=cleanPhone($("b_phone").value),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
     if(dup&&!confirm(`«${dup.name}» موجود في الدليل مسبقاً في قسم «${catBy[dup.cat].n}». هل تضيفه مرة ثانية؟`))return}
   if(canManage&&freeNow()&&PS[0]&&(PS[0].url||PS[0].blob)&&!(isDate($("b_paid").value)&&$("b_paid").value>=today())&&!$("b_sample").checked&&confirm(`المحل بدون اشتراك، فلن تظهر صورته للزوار. هل تفعّل له الاشتراك الكامل المجاني حتى ${dmy(FREE_UNTIL)}؟`))add30("full");
   $("b_save").disabled=true;
   try{const id=bizFor||(bizNew=bizNew||newId("n")),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,sub:$("b_sub").value||null,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
-      phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:getHours(),
+      phone:cleanPhone($("b_phone").value)||null,hours:getHours(),
       lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,...(()=>{let w=$("b_web").value.trim();if(w&&!/^https?:\/\//i.test(w))w="https://"+w;return w||old?.web?{website:w||null}:{}})(),
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
     /* Only managers change a subscription; an employee's save leaves it as it was. */
