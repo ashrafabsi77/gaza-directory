@@ -1122,7 +1122,7 @@ render();
 /* ---------- Golden pen ---------- */
 let penFor=null;
 const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.88)};im.onerror=rej;im.src=URL.createObjectURL(f)});
-/* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الهيكل والصلاحيات). */
+/* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الموظفون والصلاحيات). */
 const SITE="gaza-directory";let canManage=false,canAds=false,myDept="",STAFF=[];
 async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;adminId=null;
   if(u){adminId=u.id;let r=null;
@@ -1130,7 +1130,7 @@ async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.us
     if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();if(p?.role==="ADMIN")r={level:1,all_sites:true,sites:[]}}
     const lv=r?.level??99,onSite=!!r&&(lv<=3||r.all_sites||(r.sites||[]).includes(SITE));
     isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&depsOf(r).includes("marketing"));myDept=r?.department||"";
-    if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الهيكل والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الهيكل والصلاحيات»")}}
+    if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الموظفون والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الموظفون والصلاحيات»")}}
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
   $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=!canManage;if(isAdmin)loadStaff();render()}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
