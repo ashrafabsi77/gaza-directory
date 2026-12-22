@@ -537,6 +537,7 @@ dialog{max-height:calc(100svh - 32px)}
  <div class="wide planbox" id="w_paid"><b>الاشتراك</b>
   <label>نوع الاشتراك<select id="b_plan"><option value="regular">عادي — 30 ₪ شهرياً (الخريطة والروابط)</option><option value="full">كامل — 50 ₪ شهرياً (ومعه 10 صور إضافية)</option></select></label>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn ghost" id="b_plus30" style="min-height:42px">اشتراك عادي +30 يوماً (30 ₪)</button><button type="button" class="btn gold" id="b_full30" style="min-height:42px">اشتراك كامل +30 يوماً (50 ₪)</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
+  <p id="b_price" role="status" hidden style="margin:0;padding:10px 12px;border-radius:10px;background:#e6f4ea;color:#14532d;font-weight:700"></p>
   <label style="max-width:260px">المبلغ المحصّل الآن (₪)<input id="b_amount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
   <small id="b_paidmsg"></small></div>
  <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
@@ -1328,10 +1329,12 @@ let bizFor=null,bizNew=null;
 const FREE_UNTIL="2027-02-15",freeNow=()=>today()<=FREE_UNTIL;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
 const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";
+  $("b_paidmsg").style.color=isDate(v)&&v>=today()?"var(--sea)":"#b3261e";$("b_price").hidden=!(isDate(v)&&v>=today()&&freeNow());$("b_price").textContent=`✓ الاشتراك ${n} مفعّل. السعر: ${full?50:30} ₪ شهرياً — مجاناً حتى ${dmy(FREE_UNTIL)}، والمطلوب الآن 0 ₪. اضغط «حفظ المحل».`;
   $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان فقط. الصورة الرئيسية والخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الصورة الرئيسية والخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الصورة الرئيسية والخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
-$("b_plan").addEventListener("change",()=>{syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
+/* Free period: choosing the kind from the list is enough, it does not need the button too. */
+$("b_plan").addEventListener("change",()=>{const v=$("b_paid").value;if(freeNow()&&!(isDate(v)&&v>=today()))return add30($("b_plan").value);syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
 $("b_paid").addEventListener("change",syncPaid);
-const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;if(freeNow()){$("b_paid").value=FREE_UNTIL;$("b_amount").value="";payDays=0;syncPaid();psNote();return}payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
+const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;if(freeNow()){$("b_paid").value=FREE_UNTIL;$("b_amount").value="0";payDays=0;syncPaid();psNote();return}payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
 $("b_plus30").addEventListener("click",()=>add30("regular"));$("b_full30").addEventListener("click",()=>add30("full"));
 if(freeNow()){$("b_plus30").textContent=`اشتراك عادي مجاني حتى ${dmy(FREE_UNTIL)}`;$("b_full30").textContent=`اشتراك كامل مجاني حتى ${dmy(FREE_UNTIL)}`}
 $("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";$("b_amount").value="";payDays=0;syncPaid()});
@@ -1399,6 +1402,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   if(ll&&(ll[0]<31.2||ll[0]>31.62||ll[1]<34.2||ll[1]>34.6))return toast("الموقع خارج قطاع غزة، تأكد من الرابط");
   if(!bizFor){const nm=norm($("b_name").value),ph=$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
     if(dup&&!confirm(`«${dup.name}» موجود في الدليل مسبقاً في قسم «${catBy[dup.cat].n}». هل تضيفه مرة ثانية؟`))return}
+  if(canManage&&freeNow()&&PS[0]&&(PS[0].url||PS[0].blob)&&!(isDate($("b_paid").value)&&$("b_paid").value>=today())&&!$("b_sample").checked&&confirm(`المحل بدون اشتراك، فلن تظهر صورته للزوار. هل تفعّل له الاشتراك الكامل المجاني حتى ${dmy(FREE_UNTIL)}؟`))add30("full");
   $("b_save").disabled=true;
   try{const id=bizFor||(bizNew=bizNew||newId("n")),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,sub:$("b_sub").value||null,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
@@ -1494,7 +1498,7 @@ const fbHref=()=>{const v=$("b_fb").value.trim();if(v)return /^https?:\/\//i.tes
 const syncFb=()=>{const a=$("b_fblink");a.href=fbHref();a.textContent=$("b_fb").value.trim()?"افتح صفحته على فيسبوك":"ابحث عنه في فيسبوك"};
 ["b_fb","b_name"].forEach(i=>$(i).addEventListener("input",syncFb));$("b_gov").addEventListener("change",syncFb);
 function psNote(){const n=PS.slice(1).filter(x=>x&&(x.url||x.blob)).length,v=$("b_paid").value,full=$("b_plan").value==="full"&&isDate(v)&&v>=today(),el=$("b_psnote");
-  el.style.color=full?"var(--sea)":"#b3261e";el.textContent=!n?"":full?`الصور الإضافية (${n}) تظهر للزوار.`:`الصور الإضافية (${n}) لا تظهر للزوار إلا في الاشتراك الكامل: اضغط «اشتراك كامل +30 يوماً» في خانة الاشتراك${canManage?" أدناه":" (للمدير)"}.`}
+  el.style.color=full?"var(--sea)":"#b3261e";el.textContent=!n?"":full?`الصور الإضافية (${n}) تظهر للزوار.`:`الصور الإضافية (${n}) لا تظهر للزوار إلا في الاشتراك الكامل: اضغط «${$("b_full30").textContent}» في خانة الاشتراك${canManage?" أدناه":" (للمدير)"}.`}
 function drawPS(){psNote();document.querySelectorAll("#w_photos .ps").forEach(el=>{const i=+el.dataset.ps,x=PS[i]||{},src=x.blob?x.prev:x.url;
   el.classList.toggle("on",i===psAt);el.setAttribute("aria-label",(i?"الصورة "+i:"الصورة الرئيسية")+(src?"":" — فارغة"));
   el.innerHTML=src?`<img alt="" referrerpolicy="no-referrer" src="${esc(src)}"><button type="button" class="rm" data-psrm="${i}" aria-label="إزالة الصورة">×</button>${i?`<span class="no">${i}</span>`:""}`
