@@ -541,7 +541,6 @@ dialog{max-height:calc(100svh - 32px)}
   <label>نوع الاشتراك<select id="b_plan"><option value="regular">عادي — 30 ₪ شهرياً (الخريطة والروابط)</option><option value="full">كامل — 50 ₪ شهرياً (ومعه 10 صور إضافية)</option></select></label>
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label>مشترك حتى تاريخ<input id="b_paid" type="date"></label><button type="button" class="btn ghost" id="b_plus30" style="min-height:42px">اشتراك عادي +30 يوماً (30 ₪)</button><button type="button" class="btn gold" id="b_full30" style="min-height:42px">اشتراك كامل +30 يوماً (50 ₪)</button><button type="button" class="btn ghost" id="b_nopaid" style="min-height:42px">بدون اشتراك</button></div>
   <p id="b_price" role="status" hidden style="margin:0;padding:10px 12px;border-radius:10px;background:#e6f4ea;color:#14532d;font-weight:700"></p>
-  <label style="max-width:260px">المبلغ المحصّل الآن (₪)<input id="b_amount" type="number" min="0" step="0.5" inputmode="decimal" placeholder="0"></label>
   <small id="b_paidmsg"></small></div>
  <button class="btn sea wide" type="submit" id="b_save">حفظ المحل</button>
 </form></div></dialog>
@@ -549,6 +548,17 @@ dialog{max-height:calc(100svh - 32px)}
 <div style="display:flex;align-items:center;gap:10px"><h3 id="picsT" style="margin:0;font-size:20px">صور الإعلان</h3><button type="button" class="btn ghost" data-picsclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <p style="margin:0;color:var(--mute);font-size:14px">أضف حتى 4 صور واحدة واحدة، واحذف ما لا تريده. الصور العرضية يظهر منها أول صورتين.</p>
 <div class="slots" id="e_slots"></div><button type="button" class="btn sea" id="e_save">حفظ الصور</button></div></dialog>
+<dialog id="payDlg" aria-labelledby="payT" style="max-width:min(520px,calc(100vw - 32px))"><form id="payForm" style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="payT" style="margin:0;font-size:22px">تأكيد دفع</h3><button type="button" class="btn ghost" data-payclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<p id="y_shop" style="margin:0;font-weight:700"></p>
+<div class="adform"><label>نوع الاشتراك<select id="y_plan"><option value="full">كامل — 50 ₪ شهرياً</option><option value="regular">عادي — 30 ₪ شهرياً</option></select></label>
+<label>عدد الأشهر<input id="y_months" type="number" min="1" max="24" step="1" required inputmode="numeric"></label>
+<label>المبلغ المقبوض (₪)<input id="y_amount" type="number" min="1" step="0.5" required inputmode="decimal"></label>
+<label>تاريخ القبض<input id="y_day" type="date" required></label>
+<label class="wide">إثبات الدفع (رقم الإيصال أو الحوالة)<input id="y_note" maxlength="120" placeholder="مثلاً: نقداً، إيصال رقم 15"></label></div>
+<p id="y_msg" role="status" style="margin:0;padding:10px 12px;border-radius:10px;background:#e6f4ea;color:#14532d;font-weight:700"></p>
+<label style="display:flex;gap:8px;align-items:center;font-weight:700"><input id="y_ok" type="checkbox" required> استلمت هذا المبلغ فعلاً</label>
+<button class="btn sea" type="submit" id="y_save">تسجيل الدفعة رسمياً</button></form></dialog>
 <dialog id="logDlg" aria-labelledby="logT" style="max-width:min(1200px,calc(100vw - 24px));width:100%"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 id="logT" style="margin:0;font-size:22px">سجل المحلات المضافة</h3><button type="button" class="btn ghost" id="logCsv" style="margin-inline-start:auto;min-height:38px">تنزيل (Excel)</button><button type="button" class="btn ghost" data-logclose style="min-height:38px">إغلاق</button></div>
 <div class="logper" id="logPer" role="group" aria-label="الفترة"><button type="button" data-per="0">اليوم</button><button type="button" data-per="1">أمس</button><button type="button" data-per="7">آخر 7 أيام</button><button type="button" data-per="m">هذا الشهر</button><button type="button" data-per="all">كل الفترة</button>
@@ -1108,7 +1118,7 @@ function openCard(id){
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button><button type="button" class="btn ghost" data-link="${b.id}">نسخ رابط هذا المحل</button></div>
   ${b.sample?"":`<form class="follow" data-follow="${b.id}"><b>تابع عروض هذا المحل</b><small>اترك رقم واتساب ليصلك جديد عروض «${esc(b.name)}» فقط. لا نشارك رقمك مع أحد، ويمكنك طلب الحذف في أي وقت.</small><div class="fr"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" aria-label="رقم واتساب" required><button type="submit" class="btn sea">تابع العروض</button></div><label><input type="checkbox" required> أوافق على أن يراسلني الدليل أو المحل بعروضه على واتساب</label></form>`}
   ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك لتظهر صورة محلك وموقعه على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة${canLinks?` من موقع ${esc(b.plat||"أفراح غزة")}`:""} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   cardId=id;if(!$("card").open)$("card").showModal();
@@ -1337,15 +1347,17 @@ let bizFor=null,bizNew=null;
 const FREE_UNTIL="2027-02-15",freeNow=()=>today()<=FREE_UNTIL;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
 const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";
-  $("b_paidmsg").style.color=isDate(v)&&v>=today()?"var(--sea)":"#b3261e";$("b_price").hidden=!(isDate(v)&&v>=today()&&freeNow());$("b_price").textContent=`✓ الاشتراك ${n} مفعّل. السعر: ${full?50:30} ₪ شهرياً — مجاناً حتى ${dmy(FREE_UNTIL)}، والمطلوب الآن 0 ₪. اضغط «حفظ المحل».`;
+  $("b_paidmsg").style.color=isDate(v)&&v>=today()?"var(--sea)":"#b3261e";$("b_price").hidden=!(isDate(v)&&v>=today()&&freeNow());$("b_price").textContent=`✓ الاشتراك ${n} مجاني حتى ${dmy(FREE_UNTIL)}، ولا يُسجَّل أي مبلغ. بعد أن تقبض فعلاً: افتح بطاقة المحل واضغط «تأكيد دفع».`;
   $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان فقط. الصورة الرئيسية والخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الصورة الرئيسية والخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الصورة الرئيسية والخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
 /* Free period: choosing the kind from the list is enough, it does not need the button too. */
 $("b_plan").addEventListener("change",()=>{const v=$("b_paid").value;if(freeNow()&&!(isDate(v)&&v>=today()))return add30($("b_plan").value);syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
 $("b_paid").addEventListener("change",syncPaid);
-const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;if(freeNow()){$("b_paid").value=FREE_UNTIL;$("b_amount").value="0";payDays=0;syncPaid();psNote();return}payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
+const add30=pl=>{$("b_plan").value=pl;if(freeNow()){$("b_paid").value=FREE_UNTIL}syncPaid();psNote()};
 $("b_plus30").addEventListener("click",()=>add30("regular"));$("b_full30").addEventListener("click",()=>add30("full"));
+/* After the free period a subscription is extended only by a confirmed payment (openPay). */
+if(!freeNow())$("b_plus30").hidden=$("b_full30").hidden=true;
 if(freeNow()){$("b_plus30").textContent=`اشتراك عادي مجاني حتى ${dmy(FREE_UNTIL)}`;$("b_full30").textContent=`اشتراك كامل مجاني حتى ${dmy(FREE_UNTIL)}`}
-$("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";$("b_amount").value="";payDays=0;syncPaid()});
+$("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";syncPaid();psNote()});
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
 $("b_gov").addEventListener("change",syncAreas);
@@ -1356,7 +1368,7 @@ function openBiz(id){bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):nu
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
-  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";$("b_amount").value="";payDays=0;syncPaid();fillPS(b);
+  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";syncPaid();fillPS(b);if(!b&&canManage&&freeNow())add30("full");
   fillMkt();$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_mkt").disabled=!!b&&!canManage;
   $("b_locmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbqBox").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
@@ -1426,10 +1438,8 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
     if(error&&/paid_until|plan/.test(error.message||"")){toast("لم يُحفظ: شغّل أولاً أمر الاشتراكات في Supabase");return}
     if(error&&/sub/.test(error.message||"")){delete row.sub;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون القسم الفرعي — شغّل أمر قاعدة البيانات الجديد")}
     if(error)throw error;
-    const extraFail=await savePS(id);let payFail=false;
-    const amt=+$("b_amount").value||0;
-    if(canManage&&amt>0){const r=await sb.from("directory_payments").insert({business_id:id,business_name:row.name,plan:$("b_plan").value,amount:amt,days:payDays||30,paid_until:$("b_paid").value||null,marketer:(mkt||old?.marketer)||null});payFail=!!r.error;if(r.error)console.error(r.error)}
-    $("bizDlg").close();toast(payFail?"حُفظ المحل، لكن المبلغ المحصّل لم يُسجَّل: شغّل أمر التقارير في Supabase":extraFail?"حُفظ المحل، لكن الصور الإضافية لم تُحفظ: شغّل أمر Supabase الجديد أولاً":bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
+    const extraFail=await savePS(id);
+    $("bizDlg").close();toast(extraFail?"حُفظ المحل، لكن الصور الإضافية لم تُحفظ: شغّل أمر Supabase الجديد أولاً":bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
   catch(err){console.error(err);dbErr(err,"تعذّر الحفظ")}finally{$("b_save").disabled=false}});
 async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
   const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
@@ -1439,6 +1449,21 @@ document.addEventListener("click",e=>{const ad=e.target.closest("[data-bizad]");
   $("p_cat").value=b.cat;$("p_cat").dispatchEvent(new Event("change"));$("p_biz").value=b.id;choosePick(b.id);
   $("adsAdmin").querySelector("#adForm").scrollIntoView({block:"start"})},true);
 document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed)openBiz(ed.dataset.bizedit);else hideBiz(dl.dataset.bizdel)},true);
+/* ---------- Confirmed payment: recorded only after the money is in hand; it also extends the subscription ---------- */
+let payFor=null,payRef="";
+const payUntil=()=>{const b=DATA.find(x=>x.id===payFor),y=plus(today(),-1);return plus([b?.paidUntil||y,y,freeNow()?FREE_UNTIL:y].sort().pop(),(+$("y_months").value||0)*30)};
+const syncPay=re=>{if(re)$("y_amount").value=($("y_plan").value==="full"?50:30)*(+$("y_months").value||0)||"";const b=DATA.find(x=>x.id===payFor);
+  $("y_msg").textContent=`بعد التأكيد يصبح الاشتراك ${$("y_plan").value==="full"?"كاملاً":"عادياً"} حتى ${dmy(payUntil())}${b?.full&&$("y_plan").value!=="full"?"، وتختفي صوره الإضافية من الآن":""}.`};
+function openPay(id){const b=DATA.find(x=>x.id===id);if(!b||!canManage)return;payFor=id;payRef=crypto.randomUUID();$("payForm").reset();$("y_shop").textContent=b.name;$("y_plan").value=b.paid&&!b.full&&b.paidUntil?"regular":"full";$("y_months").value=1;$("y_day").value=$("y_day").max=today();syncPay(true);$("card").close();$("payDlg").showModal()}
+["y_plan","y_months"].forEach(i=>$(i).addEventListener("input",()=>syncPay(true)));
+$("payDlg").addEventListener("click",e=>{if(e.target.closest("[data-payclose]"))$("payDlg").close()});
+$("payForm").addEventListener("submit",async e=>{e.preventDefault();const id=payFor,amt=+$("y_amount").value,b=DATA.find(x=>x.id===id);if(!b||!(amt>0))return;
+  $("y_save").disabled=true;
+  try{const{data,error}=await sb.rpc("directory_confirm_payment",{p_business:id,p_plan:$("y_plan").value,p_amount:amt,p_months:+$("y_months").value,p_day:$("y_day").value,p_note:$("y_note").value,p_ref:payRef});
+    if(error){console.error(error);return toast(/PGRST202|schema cache|does not exist/i.test((error.code||"")+error.message)?"شغّل ملف 032 في Supabase أولاً":"لم تُسجَّل الدفعة ("+error.message+")")}
+    $("payDlg").close();toast(`سُجّلت الدفعة: ${money(amt)}، والاشتراك حتى ${dmy(data)}`);await loadEntries();openCard(id)}
+  catch(err){console.error(err);toast("لم يصل الرد. اضغط «تسجيل الدفعة» مرة أخرى، ولن تُسجَّل مرتين")}finally{$("y_save").disabled=false}});
+document.addEventListener("click",e=>{const y=e.target.closest("[data-bizpay]");if(y){e.stopImmediatePropagation();openPay(y.dataset.bizpay)}},true);
 function renderCats(){const ft=$("c_find").value.trim(),hits=ft?sectionHits(ft,{all:true,max:200}):null,only=hits&&new Set(hits.map(h=>h[0].id)),subsOf=c=>!hits||hits.some(h=>h[0].id===c.id&&!h[1])?c.subs||[]:(c.subs||[]).filter(x=>hits.some(h=>h[0].id===c.id&&h[1]===x));
   {const add=canManage&&norm(ft).length>=3&&!subExists(ft),was=$("c_newcat")?.value;$("c_new").hidden=!ft||(!add&&hits.length>0);
    $("c_new").innerHTML=!ft?"":`<b>${hits.length?"لم تجد ما تريد؟ ":"لا يوجد قسم بهذا الاسم. "}${add?`أضف «${esc(ft)}» كقسم فرعي داخل:`:""}</b>`+(add?`<select id="c_newcat" aria-label="القسم الرئيسي"><option value="">— اختر القسم الرئيسي —</option>${CATS.map(c=>`<option value="${esc(c.id)}"${was===c.id?" selected":""}>${esc(c.n)}</option>`).join("")}</select><button type="button" class="btn sea" id="c_newgo">إضافة</button>`:"")}
@@ -1546,7 +1571,7 @@ async function savePS(id){const urls=[];
   if(mainCh){if(main)OVR[id]=main;else delete OVR[id]}if(exCh&&!fail)EXTRA[id]=extra;
   PS0=PS.map(x=>x.url);return fail}
 /* ---------- Staff, marketers and collections report (managers only) ---------- */
-let payDays=0,RATES=null,REP=null;
+let RATES=null,REP=null;
 const R0={d_new:0,d_edit:0,d_main:0,d_extra:0,d_pct:0,m_new:0,m_edit:0,m_main:0,m_extra:0,m_pct:0};
 const money=n=>(Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+" ₪";
 const depsOf=s=>[s?.department,...(s?.extra_departments||[])].filter(Boolean);
@@ -1566,11 +1591,13 @@ async function runReport(){const from=$("r_from").value,to=$("r_to").value;if(!f
   const body=$("repBody");body.innerHTML="<p>جاري تحضير التقرير…</p>";
   try{if(!STAFF.length)await loadStaff();
     const end=plus(to,2),st=plus(from,-1);
-    const[log,adds,pays,rt]=await Promise.all([
+    const[log,adds,pays,rt,biz]=await Promise.all([
       allRows(()=>sb.from("directory_log").select("*").gte("at",st).lt("at",end).order("at")).then(l=>l.filter(x=>{const d=gz(x.at).d;return d>=from&&d<=to})),
       allRows(()=>sb.from("directory_log").select("staff,business_id").eq("action","add")),
       allRows(()=>sb.from("directory_payments").select("*").order("at")),
-      sb.from("directory_pay_rates").select("*").eq("id",1).maybeSingle()]);
+      sb.from("directory_pay_rates").select("*").eq("id",1).maybeSingle(),
+      allRows(()=>sb.from("directory_businesses").select("id,hidden").order("id"))]);
+    const live=new Set(biz.filter(b=>!b.hidden).map(b=>b.id));log.forEach(l=>l.gone=!live.has(l.business_id));
     if(rt.error)throw rt.error;RATES={...R0,...(rt.data?.rates||{})};const mpct=+(rt.data?.marketer_pct??33.33);
     REP={from,to,log,adds,pays,mpct};drawReport()}
   catch(e){console.error(e);body.innerHTML=/directory_(log|payments|pay_rates)|directory_staff|does not exist|schema cache/i.test(e.message||"")?"<p><b>التقارير تحتاج أمر Supabase الجديد.</b> شغّل ملف directory_staff_reports.sql ثم افتح التقارير مرة أخرى.</p>":"<p>تعذّر تحضير التقرير. حاول مرة أخرى.</p>"}}
@@ -1578,7 +1605,7 @@ function calcReport(){const{from,to,log,adds,pays,mpct}=REP,inP=x=>{const d=gz(x
   const addedBy={};adds.forEach(a=>{if(!addedBy[a.business_id])addedBy[a.business_id]=a.staff});
   const P=pays.filter(inP),first={};pays.forEach(p=>{if(!first[p.business_id])first[p.business_id]=p.id});
   const ent={},get=id=>ent[id]||(ent[id]={id,add:0,edit:0,main_photo:0,extra_photo:0,coll:0,items:[]});
-  log.forEach(l=>{const e=get(l.staff);e[l.action]+=l.qty;e.items.push(l)});
+  log.forEach(l=>{const e=get(l.staff);if(!l.gone)e[l.action]+=l.qty;e.items.push(l)});
   P.forEach(p=>{const s=addedBy[p.business_id];if(s)get(s).coll+=+p.amount});
   Object.values(ent).forEach(e=>{const dept=STAFF.find(s=>s.id===e.id)?.department,k=dept==="marketing"?"m_":"d_";e.dept=dept;
     e.pay=e.add*RATES[k+"new"]+e.edit*RATES[k+"edit"]+e.main_photo*RATES[k+"main"]+e.extra_photo*RATES[k+"extra"]+e.coll*RATES[k+"pct"]/100});
@@ -1595,12 +1622,12 @@ function drawReport(){const c=calcReport(),{P}=c,sum=P.reduce((t,p)=>t+ +p.amoun
   <section><h4>إدخالات الموظفين وأجرها</h4><div class="tw"><table><thead><tr><th>الموظف</th><th>القسم</th><th>محلات جديدة</th><th>تعديلات</th><th>صور رئيسية</th><th>صور إضافية</th><th>المحصّل من محلات أدخلها</th><th>أجر الإدخال</th></tr></thead><tbody>
   ${c.ent.map(e=>`<tr><td>${esc(stName(e.id))}</td><td>${esc(depNames(e.id))}</td><td class="n">${e.add}</td><td class="n">${e.edit}</td><td class="n">${e.main_photo}</td><td class="n">${e.extra_photo}</td><td class="n">${money(e.coll)}</td><td class="n"><b>${money(e.pay)}</b></td></tr>`).join("")||'<tr><td colspan="8">لا إدخالات في هذه الفترة.</td></tr>'}
   ${c.ent.length?`<tr class="tot"><td colspan="2">المجموع</td><td class="n">${tot("add")}</td><td class="n">${tot("edit")}</td><td class="n">${tot("main_photo")}</td><td class="n">${tot("extra_photo")}</td><td class="n">${money(tot("coll"))}</td><td class="n">${money(tot("pay"))}</td></tr>`:""}</tbody></table></div>
-  <p class="fine" style="margin:6px 0 0">يُحسب الأجر حسب القسم الأساسي للموظف (المكتوب أولاً): أسعار المسوق لمن قسمه الأساسي التسويق، وأسعار مدخل البيانات لغيرهم.</p></section>
+  <p class="fine" style="margin:6px 0 0">يُحسب الأجر حسب القسم الأساسي للموظف (المكتوب أولاً): أسعار المسوق لمن قسمه الأساسي التسويق، وأسعار مدخل البيانات لغيرهم. المحلات المحذوفة لا تدخل في العدد ولا في الأجر${c.ent.some(e=>e.items.some(l=>l.gone))?` (عمليات عليها في هذه الفترة: ${c.ent.reduce((t,e)=>t+e.items.filter(l=>l.gone).length,0)})`:""}.</p></section>
   <section><h4>المسوقون (نصيبهم ${c.mpct}% من أول اشتراك لكل محل، مرة واحدة)</h4><div class="tw"><table><thead><tr><th>المسوق</th><th>محلات منسوبة له</th><th>اشتراكات أولى في الفترة</th><th>مبلغها</th><th>نصيبه</th><th>كل التحصيل من محلاته</th></tr></thead><tbody>
   ${c.mk.map(m=>`<tr><td>${esc(stName(m.id))}</td><td class="n">${m.shops}</td><td class="n">${m.firstN}</td><td class="n">${money(m.firstSum)}</td><td class="n"><b>${money(m.share)}</b></td><td class="n">${money(m.allSum)}</td></tr>`).join("")||'<tr><td colspan="6">لا محلات منسوبة لمسوقين بعد.</td></tr>'}</tbody></table></div></section>
-  <section><h4>سجل التحصيل في الفترة</h4><div class="tw"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>الاشتراك</th><th>المبلغ</th><th>المسوق</th><th>سجّله</th><th></th></tr></thead><tbody>
-  ${P.slice().reverse().map(p=>`<tr><td class="n">${esc(dmy(gz(p.at).d))}</td><td>${esc(p.business_name||p.business_id)}${c.first[p.business_id]===p.id?' <small>(أول اشتراك)</small>':""}</td><td>${p.plan==="full"?"كامل":"عادي"}</td><td class="n">${money(+p.amount)}</td><td>${esc(stName(p.marketer))}</td><td>${esc(stName(p.collected_by))}</td><td><button type="button" class="btn ghost" data-paydel="${p.id}" style="min-height:32px;padding:0 10px">حذف</button></td></tr>`).join("")||'<tr><td colspan="7">لا تحصيل في هذه الفترة.</td></tr>'}</tbody></table></div></section>
-  <section><h4>تفاصيل إدخالات كل موظف</h4><div style="display:grid;gap:8px">${c.ent.map(e=>`<details><summary>${esc(stName(e.id))} — ${e.items.length} عملية</summary><div class="tw" style="margin-top:8px"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>العملية</th><th>العدد</th></tr></thead><tbody>${e.items.map(l=>`<tr><td class="n">${esc(dmy(gz(l.at).d))} ${esc(gz(l.at).t)}</td><td>${esc(l.business_name||l.business_id)}</td><td>${ACTN[l.action]}</td><td class="n">${l.qty}</td></tr>`).join("")}</tbody></table></div></details>`).join("")||"<p>لا إدخالات.</p>"}</div></section>
+  <section><h4>سجل التحصيل في الفترة</h4><div class="tw"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>الاشتراك</th><th>المبلغ</th><th>المسوق</th><th>أكّده</th><th>الإثبات</th><th></th></tr></thead><tbody>
+  ${P.slice().reverse().map(p=>`<tr><td class="n">${esc(dmy(gz(p.at).d))}</td><td>${esc(p.business_name||p.business_id)}${c.first[p.business_id]===p.id?' <small>(أول اشتراك)</small>':""}</td><td>${p.plan==="full"?"كامل":"عادي"}</td><td class="n">${money(+p.amount)}</td><td>${esc(stName(p.marketer))}</td><td>${esc(stName(p.collected_by))}</td><td>${esc(p.note||"—")}</td><td><button type="button" class="btn ghost" data-paydel="${p.id}" style="min-height:32px;padding:0 10px">حذف</button></td></tr>`).join("")||'<tr><td colspan="8">لا تحصيل في هذه الفترة.</td></tr>'}</tbody></table></div></section>
+  <section><h4>تفاصيل إدخالات كل موظف</h4><div style="display:grid;gap:8px">${c.ent.map(e=>`<details><summary>${esc(stName(e.id))} — ${e.items.length} عملية</summary><div class="tw" style="margin-top:8px"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>العملية</th><th>العدد</th></tr></thead><tbody>${e.items.map(l=>`<tr><td class="n">${esc(dmy(gz(l.at).d))} ${esc(gz(l.at).t)}</td><td>${esc(l.business_name||l.business_id)}${l.gone?' <span class="gone">محذوف — لا يُحسب</span>':""}</td><td>${ACTN[l.action]}</td><td class="n">${l.qty}</td></tr>`).join("")}</tbody></table></div></details>`).join("")||"<p>لا إدخالات.</p>"}</div></section>
   <section><h4>الأسعار والنسب</h4><div class="rates"><b>العملية</b><b>مدخل البيانات (₪)</b><b>المسوق (₪)</b>${rateRow("محل جديد","new")}${rateRow("تعديل بيانات","edit")}${rateRow("صورة رئيسية","main")}${rateRow("كل صورة إضافية","extra")}${rateRow("نسبة من تحصيل محلات أدخلها (%)","pct")}
   <span>نصيب المسوق من أول اشتراك (%)</span><input type="number" min="0" max="100" step="0.01" id="r_mpct" value="${c.mpct}" aria-label="نصيب المسوق من أول اشتراك"><span></span></div>
   <button type="button" class="btn sea" id="r_save" style="margin-top:10px;min-height:42px">حفظ الأسعار</button></section>`}
@@ -1610,8 +1637,8 @@ function repCsv(){if(!REP)return;const c=calcReport(),q=v=>`"${String(v??"").rep
   c.ent.forEach(e=>L.push([stName(e.id),depNames(e.id),e.add,e.edit,e.main_photo,e.extra_photo,e.coll,Math.round(e.pay*100)/100]));L.push([]);
   L.push(["المسوق","محلات منسوبة له","اشتراكات أولى","مبلغها","نصيبه","كل التحصيل من محلاته"]);
   c.mk.forEach(m=>L.push([stName(m.id),m.shops,m.firstN,m.firstSum,Math.round(m.share*100)/100,m.allSum]));L.push([]);
-  L.push(["التاريخ","المحل","الاشتراك","المبلغ","المسوق","سجّله","أول اشتراك"]);
-  c.P.forEach(p=>L.push([gz(p.at).d,p.business_name||p.business_id,p.plan==="full"?"كامل":"عادي",+p.amount,stName(p.marketer),stName(p.collected_by),c.first[p.business_id]===p.id?"نعم":""]));
+  L.push(["التاريخ","المحل","الاشتراك","المبلغ","المسوق","أكّده","الإثبات","أول اشتراك"]);
+  c.P.forEach(p=>L.push([gz(p.at).d,p.business_name||p.business_id,p.plan==="full"?"كامل":"عادي",+p.amount,stName(p.marketer),stName(p.collected_by),p.note||"",c.first[p.business_id]===p.id?"نعم":""]));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=`تقرير الدليل ${REP.from} - ${REP.to}.csv`;a.click()}
 /* ---------- Log of added shops: when, who entered it, which marketer (managers only) ---------- */
 let LOGR=null,LF={who:"",kind:"",q:""};
@@ -1662,7 +1689,7 @@ $("r_this").addEventListener("click",()=>{[$("r_from").value,$("r_to").value]=mo
 $("r_last").addEventListener("click",()=>{[$("r_from").value,$("r_to").value]=monthRange(-1);runReport()});
 $("repCsv").addEventListener("click",repCsv);$("repDlg").addEventListener("click",async e=>{
   if(e.target.closest("[data-repclose]"))return $("repDlg").close();
-  const del=e.target.closest("[data-paydel]");if(del){if(!confirm("حذف هذا المبلغ من سجل التحصيل؟"))return;const{error}=await sb.from("directory_payments").delete().eq("id",del.dataset.paydel);if(error)return toast("تعذّر الحذف");toast("حُذف المبلغ");return runReport()}
+  const del=e.target.closest("[data-paydel]");if(del){if(!confirm("حذف هذا المبلغ من سجل التحصيل؟ تاريخ اشتراك المحل لا يتغير، عدّله من بيانات المحل إن لزم."))return;const{error}=await sb.from("directory_payments").delete().eq("id",del.dataset.paydel);if(error)return toast("تعذّر الحذف");toast("حُذف المبلغ");return runReport()}
   if(e.target.closest("#r_save")){const rates={...R0};$("repBody").querySelectorAll("[data-rate]").forEach(i=>rates[i.dataset.rate]=Math.max(0,+i.value||0));
     const{error}=await sb.from("directory_pay_rates").update({rates,marketer_pct:Math.min(100,Math.max(0,+$("r_mpct").value||0)),updated_at:new Date().toISOString()}).eq("id",1);
     if(error)return toast("تعذّر حفظ الأسعار");toast("حُفظت الأسعار");runReport()}});
