@@ -85,6 +85,19 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .search{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;background:#fff;border-radius:16px;padding:8px;box-shadow:0 2px 0 var(--cover-ink)}
 .search input{border:0;outline:0;padding:10px 14px;font-size:17px;background:transparent;color:#141210}
 .search button{border:0;border-radius:10px;background:#0c2a45;color:#fff;padding:0 22px;font-weight:700;min-height:48px;cursor:pointer}
+.search{position:relative}
+.cover.sugon{overflow:visible;z-index:1002}
+.sug{position:absolute;top:calc(100% + 6px);inset-inline:0;background:#fff;color:#141210;border-radius:16px;box-shadow:0 14px 40px rgba(6,22,38,.45);overflow-y:auto;overscroll-behavior:contain;padding:6px;text-shadow:none;text-align:start}
+.search .sug button{display:block;width:100%;text-align:start;background:none;color:inherit;font-weight:400;border-radius:10px;padding:9px 14px;min-height:48px;border-inline-start:4px solid var(--c,#0c2a45)}
+.search .sug button+button{margin-top:2px}
+.search .sug button:hover,.search .sug button.on{background:#eef3f7}
+.sug b{font-weight:700;font-size:16px;display:block;line-height:1.4}
+.sug small{color:#5b564e;font-size:13px;display:block;line-height:1.5}
+.sug mark,.snote mark{background:#ffe9a8;color:inherit;border-radius:4px;padding:0 1px}
+.search .sug button.all{background:#0c2a45;color:#fff;font-weight:700;text-align:center;border:0;margin-top:6px}
+.search .sug button.all.on,.search .sug button.all:hover{background:#17456e}
+.sug p{margin:0;padding:10px 14px;font-size:14px;color:#5b564e}
+.snote{column-span:all;margin:12px 0 4px;padding:10px 14px;border-radius:12px;background:#fff4d6;color:#4a3500;font-size:15px}
 .govs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--cover-ink);background:rgba(8,32,52,.6);color:var(--cover-ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
 .chip[aria-pressed=true]{background:#fff;color:#0c2a45}
@@ -351,8 +364,9 @@ dialog{max-height:calc(100svh - 32px)}
     </div>
     <form class="search" id="searchForm" role="search">
       <label for="q" class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden">ابحث في الدليل</label>
-      <input id="q" type="search" placeholder="ابحث باسم المحل أو النشاط أو المنطقة… مثلاً: صيدلية الرمال" autocomplete="off">
+      <input id="q" type="search" placeholder="ابحث باسم المحل أو النشاط أو المنطقة… مثلاً: صيدلية الرمال" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="sug" aria-autocomplete="list">
       <button type="submit">بحث</button>
+      <div class="sug" id="sug" role="listbox" aria-label="نتائج سريعة" hidden></div>
     </form>
     <div class="govs" id="govs" aria-label="المحافظة"></div>
   </div>
@@ -890,15 +904,71 @@ const proj=(W,H,pad=24)=>{const la0=31.21,la1=31.60,lo0=34.21,lo1=34.58,kx=Math.
 const mapsUrl=b=>`https://www.google.com/maps?q=${b.lat},${b.lng}`;
 const fmtPhone=p=>p?/^1[78]00/.test(p)?p.slice(0,4)+"-"+p.slice(4,7)+"-"+p.slice(7):p.slice(0,3)+"-"+p.slice(3,6)+"-"+p.slice(6):"";
 const addrOf=b=>[b.street,b.area].filter(Boolean).join("، ");
-const norm=s=>s.replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").toLowerCase();
+/* ---------- Search ----------
+   Letters are unified (hamzas, ة/ه, ى/ي, marks, Arabic digits), «ال» and plural endings are optional, and every word may be only its first letters.
+   When nothing matches exactly: other governorates, then an English-keyboard slip, then small spelling mistakes, then the closest shops. */
+const norm=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640\u200B-\u200F\u202A-\u202E]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/[ئىی]/g,"ي").replace(/ة/g,"ه").replace(/[کگ]/g,"ك").replace(/ء/g,"")
+  .replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const bare=w=>{const r=w.replace(/^(وال|بال|لل|ال)/,"");return r.length>=2?r:w};
+const root=w=>{const r=w.replace(/(يات|ات|يه|ه|ين|ون|ي)$/,"");return r.length>=3?r:w};
+const SYN={};[["مطعم","مطاعم"],["مخبز","مخابز","فرن"],["دكتور","طبيب","عيادة","عيادات","أطباء"],["موبايل","جوال","جوالات"],["سوبرماركت","ماركت","بقالة"],["كوافير","صالون"],["محامي","محاماة","محامون"],["قهوة","كافيه","كافيهات","مقهى"],["لابتوب","كمبيوتر","حاسوب"],["ملابس","أزياء"],["صيدلية","صيدليات","دواء","أدوية"],["مدرسة","مدارس"],["نظارات","بصريات"],["ذهب","مجوهرات"],["دهان","دهانات"],["كهربائي","كهرباء"],["عقار","عقارات"],["مصور","تصوير"],["عطر","عطور"],["سمك","أسماك"],["لحمة","لحوم","ملحمة"],["دجاج","دواجن"],["حذاء","أحذية"],["فستان","فساتين"],["قاعة","قاعات","صالة","صالات"],["عصير","عصائر"],["حلو","حلويات"],["تلفزيون","تلفزيونات","شاشات"],["ثلاجة","ثلاجات"],["مكيف","مكيفات","تكييف"],["بنزين","وقود"],["شمسي","شمسية"]]
+  .forEach(g=>{const n=g.map(norm);n.forEach(w=>SYN[w]=n.filter(x=>x!==w))});
+const STOP=new Set(["في","من","على","عند","قرب","جنب","محل","محلات","متجر"].map(norm));
+const IDX=new WeakMap();
+function idxOf(b){let x=IDX.get(b);if(x)return x;const t=new Map(),put=(w,k)=>{if(w&&!(t.get(w)>=k))t.set(w,k)};
+  const add=(txt,k)=>{const raw=String(txt||""),ws=norm(raw).split(" ").filter(Boolean);
+    ws.forEach((w,i)=>{put(w,k);put(bare(w),k);if(w.length>=5&&w[0]==="و")put(bare(w.slice(1)),k);if(w.length>3&&/ا$/.test(w))put(bare(w).slice(0,-1)+"ي",k);if(ws[i+1])put(w+ws[i+1],k*.95)});
+    if(/ى/.test(raw))norm(raw.replace(/ى/g,"ا")).split(" ").forEach(w=>{put(w,k);put(bare(w),k)})};
+  add(b.name,100);add(b.sub,60);{const c=catBy[b.cat],other=new Set(b.sub?(c?.subs||[]).flatMap(n=>norm(n).split(" ")).map(w=>root(bare(w))):[]);
+    /* «صيدليات» in «صحة وصيدليات» must not bring the clinics: a word that has its own subsection counts only there. */
+    add(norm(c?.n).split(" ").filter(w=>!other.has(root(bare(w)))&&!other.has(root(bare(w.replace(/^و/,""))))).join(" "),50)}add(b.area,45);add(b.street,40);add(govBy[b.gov]?.n,30);
+  x={t:[...t],phone:String(b.phone||""),name:norm(b.name)};IDX.set(b,x);return x}
+/* Is `w` within `max` slips of the start of `t`? (missing, extra, wrong or swapped letters) */
+function near(w,t,max){t=t.slice(0,w.length+max);if(t.length<w.length-max)return false;let p2=null,p=Array.from({length:t.length+1},(_,j)=>j);
+  for(let i=1;i<=w.length;i++){const c=[i];for(let j=1;j<=t.length;j++){c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(w[i-1]===t[j-1]?0:1));if(i>1&&j>1&&w[i-1]===t[j-2]&&w[i-2]===t[j-1])c[j]=Math.min(c[j],p2[j-2]+1)}p2=p;p=c}
+  return Math.min(...p.slice(Math.max(0,w.length-max)))<=max}
+function wordScore(x,q,fuzzy){let best=0;for(const[t,k]of x.t){let m=0;
+    if(t===q.w||t===q.b)m=1;else if(t.startsWith(q.w)||t.startsWith(q.b))m=.85;
+    else if(q.full&&q.r.length>=3&&root(t)===q.r)m=.7;else if(q.syn&&q.syn.some(s=>t===s))m=.55;
+    else if(q.b.length>=3&&t.includes(q.b))m=.4;
+    else if(fuzzy&&q.b.length>=4&&near(q.b,t,q.b.length>=7?2:1))m=.3;
+    if(m*k>best)best=m*k}
+  if(!best&&/^\d{3,}$/.test(q.w)&&x.phone.includes(q.w))best=60;return best}
+const KEYS=Object.fromEntries([..."qwertyuiop[]asdfghjkl;'zxcvnm,./`"].map((k,i)=>[k,"ضصثقفغعهخحجدشسيبلاتنمكطئءؤرىةوزظذ"[i]]));KEYS.b="لا";
+function parseQ(text){let ws=norm(text).split(" ").filter(Boolean);const keep=ws.filter(w=>!STOP.has(w));if(keep.length)ws=keep;
+  return ws.map(w=>{const b=bare(w);return{w,b,r:root(b),full:b.length>=4,syn:SYN[w]||SYN[b]}})}
+function scan(pool,text,mode){const qs=parseQ(text);if(!qs.length)return[];
+  const dg=norm(text).replace(/ /g,"");if(/^\d{5,}$/.test(dg)){const ph=dg.replace(/^(00)?97[02]0?/,"0");return pool.filter(b=>b.phone&&b.phone.includes(ph))}
+  const whole=qs.map(q=>q.w).join(" "),out=[];let top=1;
+  for(const b of pool){const x=idxOf(b);let sum=0,hit=0;for(const q of qs){const v=wordScore(x,q,mode!=="exact");if(v){sum+=v;hit++}else if(mode!=="part")break}
+    if(mode==="part"?!hit:hit<qs.length)continue;
+    if(x.name===whole)sum+=80;else if(x.name.startsWith(whole))sum+=40;else if(qs.length>1&&x.name.includes(whole))sum+=30;
+    if(b.sample&&!b.afrah)sum-=5;top=Math.max(top,hit);out.push([b,sum,hit])}
+  return out.filter(o=>mode!=="part"||o[2]===top).sort((a,b)=>b[1]-a[1]).map(o=>o[0])}
+let lastFind=null;
+/* rows: best first. how: exact | near | part. away: found only outside the chosen governorate. */
+function findShops(text){const key=text+"|"+state.gov;if(lastFind&&lastFind.key===key&&lastFind.first===DATA[0]&&lastFind.n===DATA.length)return lastFind;
+  const here=state.gov==="all"?DATA:DATA.filter(b=>b.gov===state.gov),pools=here===DATA?[[DATA,false]]:[[here,false],[DATA,true]];
+  const low=text.toLowerCase(),tries=[[text,"exact"]];
+  if(/[a-z]/.test(low)&&!/[\u0600-\u06FF]/.test(low))tries.push([[...low].map(c=>KEYS[c]??c).join(""),"exact"]);
+  tries.push([text,"near"]);if(parseQ(text).length>1)tries.push([text,"part"]);
+  let r={rows:[],how:"exact",away:false,text};
+  out:for(const[t,how]of tries)for(const[p,away]of pools){const rows=scan(p,t,how);if(rows.length){r={rows,how,away,text:t};break out}}
+  return lastFind={...r,key,first:DATA[0],n:DATA.length}}
+const mark=(txt,text)=>{const qs=parseQ(text);return String(txt||"").split(/(\s+)/).map(p=>{const w=norm(p);return w&&qs.some(q=>w.startsWith(q.w)||bare(w).startsWith(q.b)||(q.b.length>=3&&w.includes(q.b)))?`<mark>${esc(p)}</mark>`:esc(p)}).join("")};
+const findNote=f=>!f.rows.length?"":[f.how==="part"?"لم نجد كل الكلمات معاً، وهذه أقرب النتائج.":f.how==="near"?"لم نجد الاسم بهذه الكتابة، وهذه أقرب الأسماء إليه.":"",f.away?`لا توجد نتائج في ${govBy[state.gov].n}، وهذه من باقي المحافظات.`:""].filter(Boolean).join(" ");
+/* loading: the shops kept in the database have not all arrived yet. */
+let loading=true,loadFail=false;
+const waitNote=()=>loading?"جارٍ تحميل باقي المحلات…":loadFail?"الاتصال ضعيف ولم تصل كل المحلات بعد. نعيد المحاولة تلقائياً.":"";
 try{const s=JSON.parse(localStorage.getItem("gzdir")||"{}");if(s.gov&&(s.gov==="all"||govBy[s.gov]))state.gov=s.gov}catch(e){}
 const $=id=>document.getElementById(id);
 const tierBadge=n=>{const t=tierOf(n);return t==="FREE"?"":`<span class="tier" style="--t:${TIERS[t].c}">${TIERS[t].l}</span>`};
 const ICON={web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg>',bo:'<img src="/beonline-b.jpg" alt="" width="22" height="22" style="border-radius:5px">',fb:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 8V6.5c0-.8.5-1 .9-1H17V2h-3c-3 0-4 2.2-4 4.2V8H8v3.5h2V22h4V11.5h2.7L17 8z"/></svg>',ig:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',tt:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 3c.4 2.3 1.9 3.8 4 4v3.2a7.3 7.3 0 0 1-4-1.3V15a6 6 0 1 1-6-6v3.3a2.7 2.7 0 1 0 2.7 2.7V3z"/></svg>',tg:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 3.5 2.8 10.8c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.6 3.4c.7.5 1.7.1 1.9-.8L23 4.8c.2-1-.7-1.7-1.5-1.3z"/></svg>',wa:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.1-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .6l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>'};
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
-function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;{const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}}if(!state.q)return true;const hay=norm([b.name,catBy[b.cat].n,b.sub||"",govBy[b.gov].n,b.area].join(" "));return norm(state.q).split(/\s+/).every(w=>hay.includes(w))}
+const isSquareQ=()=>/مربع\s*(\d+)/.test(state.q);
+function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}return true}
 function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
-  const pool=DATA.filter(match),rows=pool.filter(b=>(state.cat==="all"||b.cat===state.cat)&&(!state.sub||b.sub===state.sub)&&(!state.sq||squareOf(b)?.id===state.sq));
+  const found=state.q&&!isSquareQ()?findShops(state.q):null,pool=found?found.rows:DATA.filter(match),rows=pool.filter(b=>(state.cat==="all"||b.cat===state.cat)&&(!state.sub||b.sub===state.sub)&&(!state.sq||squareOf(b)?.id===state.sq));
   const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
   $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside" id="adSide"></div>`;
   rotator($("adSide"),ADS.filter(a=>a.slot==="side"),ROT_MS.side);
@@ -907,13 +977,13 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
   {const subs=cat?.subs||[],inCat=pool.filter(b=>b.cat===state.cat);
    $("subs").hidden=!subs.length;
    $("subs").innerHTML=subs.length?[["","الكل",inCat.length],...subs.map(x=>[x,x,inCat.filter(b=>b.sub===x).length])].map(([v,t,n])=>`<button type="button" class="subchip" style="--c:${cat.c}" data-sub="${esc(v)}" aria-pressed="${state.sub===v}">${esc(t)} <span class="num">${n}</span></button>`).join(""):""}
-  $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}${state.sq?" في "+sqName(SQ.find(q=>q.id===state.sq)):""}`+(state.sq?" ":"");
+  $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"&&!found?.away?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}${state.sq?" في "+sqName(SQ.find(q=>q.id===state.sq)):""}`+(state.sq?" ":"");
   if(state.sq)$("pageMeta").insertAdjacentHTML("beforeend",`<button type="button" class="subchip" style="--c:#141210" data-sqclear>إلغاء المربع ✕</button>`);
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
   if(state.view==="map"){const on=rows.filter(b=>b.paid&&hasLoc(b));$("maplist").innerHTML=on.length?on.map(entry).join(""):`<div class="empty">لا توجد محلات مشتركة هنا على الخريطة.</div>`;drawMap()}
-  $("list").innerHTML=rows.length?rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">لا توجد نتائج لهذا البحث.<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  $("list").innerHTML=rows.length?(found&&findNote(found)?`<p class="snote">${esc(findNote(found))}</p>`:"")+rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">${waitNote()?esc(waitNote()):"لا توجد نتائج لهذا البحث."}<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
   {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
    slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
   $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
@@ -1012,8 +1082,40 @@ document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!
 document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
 mapRO.observe($("map"));
 $("card").addEventListener("click",e=>{if(e.target===$("card"))$("card").close()});
-$("searchForm").addEventListener("submit",e=>{e.preventDefault();state.q=$("q").value.trim();track("search",{term:state.q});state.cat="all";state.sub="";render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})});
-$("q").addEventListener("input",()=>{state.q=$("q").value.trim();render()});
+/* Quick results under the search box, from the first letter. The page behind follows a moment later. */
+const sug=$("sug"),qBox=$("q"),cover=document.querySelector(".cover");let sugAt=-1,typeT=0;
+const allSections=()=>{state.cat="all";state.sub="";state.sq=""};
+const closeSug=()=>{sug.hidden=true;sug.innerHTML="";sugAt=-1;cover.classList.remove("sugon");qBox.setAttribute("aria-expanded","false");qBox.removeAttribute("aria-activedescendant")};
+function sectionHits(text){const qs=parseQ(text);if(!qs.length||norm(text).length<2)return[];
+  const ok=n=>{const ws=norm(n).split(" ").flatMap(w=>[w,bare(w),bare(w.replace(/^و/,""))]);return qs.every(q=>ws.some(w=>w.startsWith(q.b)||(q.full&&q.r.length>=3&&root(w)===q.r)||q.syn?.includes(w)))};
+  const out=[];for(const c of CATS){if(ok(c.n))out.push([c,""]);for(const x of c.subs||[])if(ok(x))out.push([c,x])}
+  return out.map(([c,x])=>[c,x,DATA.filter(b=>b.cat===c.id&&(!x||b.sub===x)&&(state.gov==="all"||b.gov===state.gov)).length]).filter(o=>o[2]).sort((a,b)=>!!b[1]-!!a[1]||b[2]-a[2]).slice(0,2)}
+function drawSug(){const text=qBox.value.trim();if(!text||/مربع\s*\d/.test(text))return closeSug();
+  const f=findShops(text),secs=sectionHits(f.text),note=findNote(f),wait=waitNote();
+  sug.innerHTML=(note?`<p>${esc(note)}</p>`:"")
+    +secs.map(([c,x,n])=>`<button type="button" role="option" tabindex="-1" style="--c:${c.c}" data-seccat="${esc(c.id)}" data-secsub="${esc(x)}"><b>قسم ${mark(x||c.n,f.text)} (${n})</b>${x?`<small>${esc(c.n)}</small>`:""}</button>`).join("")
+    +f.rows.slice(0,8).map(b=>`<button type="button" role="option" tabindex="-1" style="--c:${catBy[b.cat].c}" data-id="${esc(b.id)}"><b>${mark(b.name,f.text)}${b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</b><small>${mark(b.sub||catBy[b.cat].n,f.text)} · ${mark([addrOf(b),govBy[b.gov].n].filter(Boolean).join("، "),f.text)}${b.phone?` · <bdi dir="ltr">${fmtPhone(b.phone)}</bdi>`:""}</small></button>`).join("")
+    +(f.rows.length?`<button type="submit" class="all" role="option" tabindex="-1">عرض كل النتائج (${f.rows.length})</button>`:`<p>${wait?"":"لا توجد نتائج لـ«"+esc(text)+"». جرّب كلمة واحدة، مثل اسم المحل أو نوع النشاط."}</p>`)
+    +(wait?`<p>${esc(wait)}</p>`:"");
+  sug.querySelectorAll("button").forEach((x,i)=>x.id="sug-"+i);sugAt=-1;qBox.removeAttribute("aria-activedescendant");
+  sug.hidden=false;cover.classList.add("sugon");qBox.setAttribute("aria-expanded","true");
+  const vh=window.visualViewport?.height||innerHeight,form=$("searchForm");let r=form.getBoundingClientRect();
+  if(vh-r.bottom<330&&r.top>14){window.scrollBy({top:r.top-10,behavior:"instant"});r=form.getBoundingClientRect()}
+  sug.style.maxHeight=Math.max(200,vh-r.bottom-16)+"px"}
+window.visualViewport?.addEventListener("resize",()=>{if(!sug.hidden)drawSug()});
+const setQ=()=>{const v=qBox.value.trim();if(v===state.q)return false;state.q=v;allSections();return true};
+qBox.addEventListener("input",()=>{setQ();drawSug();clearTimeout(typeT);typeT=setTimeout(render,250)});
+qBox.addEventListener("click",()=>{if(sug.hidden)drawSug()});
+qBox.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sug.hidden){e.preventDefault();return closeSug()}if(sug.hidden)return;const o=[...sug.querySelectorAll("button")];
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&o.length){e.preventDefault();o[sugAt]?.classList.remove("on");sugAt=(sugAt+(e.key==="ArrowDown"?1:sugAt<0?0:-1)+o.length)%o.length;o[sugAt].classList.add("on");o[sugAt].scrollIntoView({block:"nearest"});qBox.setAttribute("aria-activedescendant",o[sugAt].id)}
+  else if(e.key==="Enter"&&o[sugAt]&&!o[sugAt].classList.contains("all")){e.preventDefault();o[sugAt].click()}});
+sug.addEventListener("click",e=>{const x=e.target.closest("button");if(!x||x.classList.contains("all"))return;
+  if(x.dataset.seccat){qBox.value="";state.q="";state.sq="";state.cat=x.dataset.seccat;state.sub=x.dataset.secsub;track("view_category",{category:state.cat});clearTimeout(typeT);render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})}
+  else track("search",{term:state.q,results:findShops(state.q).rows.length});
+  qBox.blur();setTimeout(closeSug)});
+document.addEventListener("click",e=>{if(!sug.hidden&&!e.target.closest("#searchForm"))closeSug()});
+$("searchForm").addEventListener("focusout",e=>{if(e.relatedTarget&&!$("searchForm").contains(e.relatedTarget))closeSug()});
+$("searchForm").addEventListener("submit",e=>{e.preventDefault();clearTimeout(typeT);state.q=qBox.value.trim();allSections();closeSug();qBox.blur();render();track("search",{term:state.q,results:lastRows.length});$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})});
 {const t=targetAd(),a=t&&ADS.find(x=>x.id===t);if(a?.cat)state.cat=a.cat;if(a?.gov)state.gov=a.gov}
 rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);
 render();
@@ -1032,14 +1134,22 @@ async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.us
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
   $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=!canManage;if(isAdmin)loadStaff();render()}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
+/* The public shop list is kept on the device, so the next visit can search all shops at once, even before the internet answers. */
+const COPY="gzdb1";
+function openCopy(){try{const d=JSON.parse(localStorage.getItem(COPY)||"null");if(!d||!d.b?.length)return;DBCATS=d.c;DBBIZ=d.b;AFRAH=d.a||[];applyDb();fillCats();render()}catch(e){}}
+async function saveCopy(){try{const{data}=await sb.auth.getSession();if(data?.session)return;localStorage.setItem(COPY,JSON.stringify({c:DBCATS,b:DBBIZ,a:AFRAH}))}catch(e){try{localStorage.removeItem(COPY)}catch(x){}}}
+function retryLoad(ms){setTimeout(async()=>{const ok=await loadEntries().catch(()=>false);if(!ok)return retryLoad(Math.min(ms*2,60000));loadFail=false;await loadAfrah();render();if(!sug.hidden)drawSug();saveCopy()},ms)}
 async function initSupa(){
-  if(!SUPA.key)return;
+  if(!SUPA.key){loading=false;return}
+  openCopy();
   await new Promise((r,j)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}).catch(()=>{});
-  if(!window.supabase)return;
+  if(!window.supabase){loading=false;if(!loadFail){loadFail=true;render()}if(!sug.hidden)drawSug();setTimeout(initSupa,10000);return}
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
-  let ph=await sb.from("directory_photos").select("business_id,url,extra");if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
-  (ph.data||[]).forEach(r=>{if(r.url)OVR[r.business_id]=r.url;if(Array.isArray(r.extra)&&r.extra.length)EXTRA[r.business_id]=r.extra.filter(u=>/^https:\/\//i.test(u))});
-  await loadAfrah();await loadEntries();openTarget();
+  const photos=async()=>{let ph=await sb.from("directory_photos").select("business_id,url,extra");if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
+  (ph.data||[]).forEach(r=>{if(r.url)OVR[r.business_id]=r.url;if(Array.isArray(r.extra)&&r.extra.length)EXTRA[r.business_id]=r.extra.filter(u=>/^https:\/\//i.test(u))})};
+  await Promise.all([photos().catch(()=>{}),loadAfrah(),loadEntries().then(ok=>{loadFail=!ok},()=>{loadFail=true})]);
+  loading=false;render();if(!sug.hidden)drawSug();openTarget();
+  if(loadFail)retryLoad(4000);else saveCopy();
   await checkAdmin();await loadAds();
 }
 /* A link ending in #b-<id> (from أفراح غزة, عيادات غزة and the other Be Online sites) opens that shop's card directly. */
@@ -1138,8 +1248,8 @@ async function loadAfrah(){if(!sb)return;
         lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:afImgs(r)[0]||"",imgs:afImgs(r).slice(0,12),sample:true,afrah:AFRAH_URL+r.id}});
     applyDb();fillCats();render()}catch(e){}}
 async function loadEntries(){if(!sb)return;
-  const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),sb.from("directory_businesses").select("*")]);
-  if(c.error&&b.error)return;DBCATS=c.data||[];DBBIZ=b.data||[];applyDb();fillCats();render();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats()}
+  const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),allRows(()=>sb.from("directory_businesses").select("*").order("id")).then(data=>({data}),error=>({error}))]);
+  if(!c.error)DBCATS=c.data||[];if(!b.error)DBBIZ=b.data||[];if(c.error&&b.error)return false;applyDb();fillCats();render();if(!sug.hidden)drawSug();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats();return !b.error}
 const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null;
