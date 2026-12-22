@@ -1129,7 +1129,7 @@ async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.us
     const res=await sb.rpc("my_staff_role");if(!res.error)r=(res.data||[])[0]||null;
     if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();if(p?.role==="ADMIN")r={level:1,all_sites:true,sites:[]}}
     const lv=r?.level??99,onSite=!!r&&(lv<=3||r.all_sites||(r.sites||[]).includes(SITE));
-    isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&r.department==="marketing");myDept=r?.department||"";
+    isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&depsOf(r).includes("marketing"));myDept=r?.department||"";
     if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الهيكل والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الهيكل والصلاحيات»")}}
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
   $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=!canManage;if(isAdmin)loadStaff();render()}
@@ -1439,10 +1439,12 @@ async function savePS(id){const urls=[];
 let payDays=0,RATES=null,REP=null;
 const R0={d_new:0,d_edit:0,d_main:0,d_extra:0,d_pct:0,m_new:0,m_edit:0,m_main:0,m_extra:0,m_pct:0};
 const money=n=>(Math.round(n*100)/100).toLocaleString("en-US",{maximumFractionDigits:2})+" ₪";
+const depsOf=s=>[s?.department,...(s?.extra_departments||[])].filter(Boolean);
+const depNames=id=>depsOf(STAFF.find(s=>s.id===id)).map(d=>DEPN[d]||d).join(" + ");
 const stName=id=>{const s=STAFF.find(x=>x.id===id);return s?`${s.full_name}${s.unique_code?" ("+s.unique_code+")":""}`:id?"موظف غير معروف":"—"};
 const DEPN={marketing:"التسويق",data_entry:"إدخال البيانات",programming:"البرمجة",design:"التصميم",social:"السوشيال ميديا",pages:"إدارة الصفحات",secretary:"السكرتارية"};
 async function loadStaff(){if(!sb)return;const r=await sb.rpc("directory_staff");STAFF=r.error?[]:(r.data||[]);fillMkt()}
-function fillMkt(){const el=$("b_mkt"),v=el.value;el.innerHTML='<option value="">— بدون مسوق —</option>'+STAFF.map(s=>`<option value="${esc(s.id)}">${esc(stName(s.id))}${s.department==="marketing"?" — تسويق":""}</option>`).join("");el.value=v}
+function fillMkt(){const el=$("b_mkt"),v=el.value;el.innerHTML='<option value="">— بدون مسوق —</option>'+STAFF.map(s=>`<option value="${esc(s.id)}">${esc(stName(s.id))}${depsOf(s).includes("marketing")?" — تسويق":""}</option>`).join("");el.value=v}
 async function allRows(q){let out=[];for(let f=0;;f+=1000){const{data,error}=await q().range(f,f+999);if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)return out}}
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const monthRange=k=>{const n=new Date(),a=new Date(n.getFullYear(),n.getMonth()+k,1),b=new Date(n.getFullYear(),n.getMonth()+k+1,0);return[ymd(a),ymd(b)]};
@@ -1478,9 +1480,9 @@ function drawReport(){const c=calcReport(),{P}=c,sum=P.reduce((t,p)=>t+ +p.amoun
   $("repBody").innerHTML=`
   <div class="cards"><div>المحصّل في الفترة<b>${money(sum)}</b></div><div>عمليات التحصيل<b>${P.length}</b></div><div>محلات جديدة<b>${tot("add")}</b></div><div>صور مضافة<b>${tot("main_photo")+tot("extra_photo")}</b></div></div>
   <section><h4>إدخالات الموظفين وأجرها</h4><div class="tw"><table><thead><tr><th>الموظف</th><th>القسم</th><th>محلات جديدة</th><th>تعديلات</th><th>صور رئيسية</th><th>صور إضافية</th><th>المحصّل من محلات أدخلها</th><th>أجر الإدخال</th></tr></thead><tbody>
-  ${c.ent.map(e=>`<tr><td>${esc(stName(e.id))}</td><td>${esc(DEPN[e.dept]||"")}</td><td class="n">${e.add}</td><td class="n">${e.edit}</td><td class="n">${e.main_photo}</td><td class="n">${e.extra_photo}</td><td class="n">${money(e.coll)}</td><td class="n"><b>${money(e.pay)}</b></td></tr>`).join("")||'<tr><td colspan="8">لا إدخالات في هذه الفترة.</td></tr>'}
+  ${c.ent.map(e=>`<tr><td>${esc(stName(e.id))}</td><td>${esc(depNames(e.id))}</td><td class="n">${e.add}</td><td class="n">${e.edit}</td><td class="n">${e.main_photo}</td><td class="n">${e.extra_photo}</td><td class="n">${money(e.coll)}</td><td class="n"><b>${money(e.pay)}</b></td></tr>`).join("")||'<tr><td colspan="8">لا إدخالات في هذه الفترة.</td></tr>'}
   ${c.ent.length?`<tr class="tot"><td colspan="2">المجموع</td><td class="n">${tot("add")}</td><td class="n">${tot("edit")}</td><td class="n">${tot("main_photo")}</td><td class="n">${tot("extra_photo")}</td><td class="n">${money(tot("coll"))}</td><td class="n">${money(tot("pay"))}</td></tr>`:""}</tbody></table></div>
-  <p class="fine" style="margin:6px 0 0">يُحسب الأجر حسب أسعار قسم الموظف: أسعار المسوق لموظفي التسويق، وأسعار مدخل البيانات لغيرهم.</p></section>
+  <p class="fine" style="margin:6px 0 0">يُحسب الأجر حسب القسم الأساسي للموظف (المكتوب أولاً): أسعار المسوق لمن قسمه الأساسي التسويق، وأسعار مدخل البيانات لغيرهم.</p></section>
   <section><h4>المسوقون (نصيبهم ${c.mpct}% من أول اشتراك لكل محل، مرة واحدة)</h4><div class="tw"><table><thead><tr><th>المسوق</th><th>محلات منسوبة له</th><th>اشتراكات أولى في الفترة</th><th>مبلغها</th><th>نصيبه</th><th>كل التحصيل من محلاته</th></tr></thead><tbody>
   ${c.mk.map(m=>`<tr><td>${esc(stName(m.id))}</td><td class="n">${m.shops}</td><td class="n">${m.firstN}</td><td class="n">${money(m.firstSum)}</td><td class="n"><b>${money(m.share)}</b></td><td class="n">${money(m.allSum)}</td></tr>`).join("")||'<tr><td colspan="6">لا محلات منسوبة لمسوقين بعد.</td></tr>'}</tbody></table></div></section>
   <section><h4>سجل التحصيل في الفترة</h4><div class="tw"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>الاشتراك</th><th>المبلغ</th><th>المسوق</th><th>سجّله</th><th></th></tr></thead><tbody>
@@ -1492,7 +1494,7 @@ function drawReport(){const c=calcReport(),{P}=c,sum=P.reduce((t,p)=>t+ +p.amoun
 function repCsv(){if(!REP)return;const c=calcReport(),q=v=>`"${String(v??"").replace(/"/g,'""')}"`,L=[];
   L.push([`تقرير دليل قطاع غزة التجاري من ${REP.from} إلى ${REP.to}`]);L.push([]);
   L.push(["الموظف","القسم","محلات جديدة","تعديلات","صور رئيسية","صور إضافية","المحصّل من محلات أدخلها","أجر الإدخال"]);
-  c.ent.forEach(e=>L.push([stName(e.id),DEPN[e.dept]||"",e.add,e.edit,e.main_photo,e.extra_photo,e.coll,Math.round(e.pay*100)/100]));L.push([]);
+  c.ent.forEach(e=>L.push([stName(e.id),depNames(e.id),e.add,e.edit,e.main_photo,e.extra_photo,e.coll,Math.round(e.pay*100)/100]));L.push([]);
   L.push(["المسوق","محلات منسوبة له","اشتراكات أولى","مبلغها","نصيبه","كل التحصيل من محلاته"]);
   c.mk.forEach(m=>L.push([stName(m.id),m.shops,m.firstN,m.firstSum,Math.round(m.share*100)/100,m.allSum]));L.push([]);
   L.push(["التاريخ","المحل","الاشتراك","المبلغ","المسوق","سجّله","أول اشتراك"]);
