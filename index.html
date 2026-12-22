@@ -110,6 +110,8 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .tab:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px var(--c)}
 .tab .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,var(--paper));font-size:25px;line-height:1;flex:none}
 .tab .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
+.subed{grid-column:1/-1;border-top:1px dashed var(--rule);padding-top:6px}.subed summary{cursor:pointer;font-weight:700;min-height:34px;display:flex;align-items:center;gap:6px}.subed summary::before{content:"＋"}.subed[open] summary::before{content:"−"}
+.subrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.subrow input{flex:1 1 150px;min-width:0;min-height:38px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)}.subrow small{color:var(--mute);white-space:nowrap}.subrow button{min-height:38px;padding:4px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card,var(--bg));color:var(--ink);font:inherit;cursor:pointer}.subrow .add{background:#0b7285;color:#fff;border-color:#0b7285}
 .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;flex-basis:100%}
 .subchip{border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;min-height:34px}
 .subchip .num{color:var(--mute);font-size:12px}
@@ -845,13 +847,14 @@ function afrahPlace(catName,name){for(const t of[name,catName])for(const[re,c,su
   for(const c of S_CATS){const sub=guessSub(catName,c.subs);if(sub)return{cat:c.id,sub}}return{cat:"wed",sub:""}}
 function applyDb(){
   const cats=S_CATS.map(c=>({...c}));
-  DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
+  DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort,...(Array.isArray(r.subs)?{subs:r.subs.map(String)}:{}),alias:r.sub_alias||{}};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b}));
   DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:(r.phone||"").replace(/\D/g,""),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
   AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
+  data.forEach(b=>{const al=catBy[b.cat]?.alias;if(al&&b.sub&&Object.hasOwn(al,b.sub))b.sub=al[b.sub]});
   data.forEach(b=>{b.paid=(b.paidUntil||"")>=today()||!!(b.demo&&b.sample);b.full=b.paid&&b.plan==="full"});
   DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&catBy[b.cat]&&govBy[b.gov]));
   if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
@@ -1295,20 +1298,23 @@ async function loadEntries(){if(!sb)return;
   if(!c.error)DBCATS=c.data||[];if(!b.error)DBBIZ=b.data||[];if(c.error&&b.error)return false;applyDb();fillCats();render();if(!sug.hidden)drawSug();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats();return !b.error}
 const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-let bizFor=null;
+let bizFor=null,bizNew=null;
+/* Preparation period: until this day every subscription is free and ends on this day. After it the buttons go back to 30 days and a price. */
+const FREE_UNTIL="2027-02-15",freeNow=()=>today()<=FREE_UNTIL;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
 const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";
   $("b_paidmsg").textContent=!isDate(v)?"مجاني: يظهر للزوار الاسم والهاتف والعنوان فقط. الصورة الرئيسية والخريطة والروابط والصور الإضافية تُحفظ ولا تظهر.":v<today()?"الاشتراك منتهٍ: الصورة الرئيسية والخريطة والروابط والصور الإضافية محفوظة ومخفية عن الزوار.":`مشترك ${n}: تظهر الصورة الرئيسية والخريطة والروابط${full?" والصور العشر":""} حتى ${dmy(v)}، ثم ترجع البطاقة مجانية وحدها.`};
 $("b_plan").addEventListener("change",()=>{syncPaid();psNote()});$("b_paid").addEventListener("change",psNote);
 $("b_paid").addEventListener("change",syncPaid);
-const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
+const add30=pl=>{const v=$("b_paid").value;$("b_plan").value=pl;if(freeNow()){$("b_paid").value=FREE_UNTIL;$("b_amount").value="";payDays=0;syncPaid();psNote();return}payDays+=30;$("b_amount").value=(+$("b_amount").value||0)+(pl==="full"?50:30);$("b_paid").value=isDate(v)&&v>=today()?plus(v,30):plus(today(),29);syncPaid();psNote()};
 $("b_plus30").addEventListener("click",()=>add30("regular"));$("b_full30").addEventListener("click",()=>add30("full"));
+if(freeNow()){$("b_plus30").textContent=`اشتراك عادي مجاني حتى ${dmy(FREE_UNTIL)}`;$("b_full30").textContent=`اشتراك كامل مجاني حتى ${dmy(FREE_UNTIL)}`}
 $("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";$("b_amount").value="";payDays=0;syncPaid()});
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
 $("b_gov").addEventListener("change",syncAreas);
 const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null};
-function openBiz(id){bizFor=id;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
+function openBiz(id){bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
   if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;fillSubs(b.sub||"");$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
@@ -1366,8 +1372,10 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   const loc=$("b_loc").value.trim(),ll=loc?parseLoc(loc):null;
   if(loc&&!ll)return toast("لم أفهم رابط الموقع. افتح المحل في خرائط جوجل وانسخ الرابط من شريط العنوان، أو اترك الخانة فارغة");
   if(ll&&(ll[0]<31.2||ll[0]>31.62||ll[1]<34.2||ll[1]>34.6))return toast("الموقع خارج قطاع غزة، تأكد من الرابط");
+  if(!bizFor){const nm=norm($("b_name").value),ph=$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,""),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
+    if(dup&&!confirm(`«${dup.name}» موجود في الدليل مسبقاً في قسم «${catBy[dup.cat].n}». هل تضيفه مرة ثانية؟`))return}
   $("b_save").disabled=true;
-  try{const id=bizFor||newId("n"),old=DATA.find(x=>x.id===id);
+  try{const id=bizFor||(bizNew=bizNew||newId("n")),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,sub:$("b_sub").value||null,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,
       phone:$("b_phone").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/\D/g,"")||null,hours:getHours(),
       lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,...(()=>{let w=$("b_web").value.trim();if(w&&!/^https?:\/\//i.test(w))w="https://"+w;return w||old?.web?{website:w||null}:{}})(),
@@ -1388,14 +1396,23 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   catch(err){console.error(err);dbErr(err,"تعذّر الحفظ")}finally{$("b_save").disabled=false}});
 async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
   const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
-  if(error)return toast("تعذّر الحذف");$("card").close();toast("تم حذف المحل");await loadEntries()}
+  if(error){console.error(error);return dbErr(error,"تعذّر الحذف")}$("card").close();toast("تم حذف المحل");await loadEntries()}
 document.addEventListener("click",e=>{const ad=e.target.closest("[data-bizad]");if(!ad||!isAdmin)return;e.stopImmediatePropagation();
   const b=DATA.find(x=>x.id===ad.dataset.bizad);if(!b)return;$("card").close();$("openAds").click();
   $("p_cat").value=b.cat;$("p_cat").dispatchEvent(new Event("change"));$("p_biz").value=b.id;choosePick(b.id);
   $("adsAdmin").querySelector("#adForm").scrollIntoView({block:"start"})},true);
 document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed)openBiz(ed.dataset.bizedit);else hideBiz(dl.dataset.bizdel)},true);
 function renderCats(){$("catList").innerHTML=CATS.map(c=>{const n=DATA.filter(b=>b.cat===c.id).length;
-  return `<div class="adrow catrow" data-cid="${c.id}"><input type="color" value="${esc(c.c)}" data-ccolor aria-label="لون القسم"><input value="${esc(c.n)}" data-cname maxlength="40" aria-label="اسم القسم" style="border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)"><small>${n} محل</small><div class="acts"><button type="button" data-csave>حفظ</button><button type="button" data-chide>حذف</button></div></div>`}).join("")}
+  return `<div class="adrow catrow" data-cid="${c.id}"><input type="color" value="${esc(c.c)}" data-ccolor aria-label="لون القسم"><input value="${esc(c.n)}" data-cname maxlength="40" aria-label="اسم القسم" style="border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)"><small>${n} محل</small><div class="acts"><button type="button" data-csave>حفظ</button><button type="button" data-chide>حذف</button></div>
+   <details class="subed"${subOpen===c.id?" open":""}><summary>الأقسام الفرعية (${(c.subs||[]).length})</summary>
+    ${(c.subs||[]).map(x=>`<div class="subrow" data-sub0="${esc(x)}"><input value="${esc(x)}" maxlength="40" aria-label="اسم القسم الفرعي"><small>${DATA.filter(b=>b.cat===c.id&&b.sub===x).length} محل</small><button type="button" data-ssave>حفظ الاسم</button><button type="button" data-sdel>حذف</button></div>`).join("")}
+    <div class="subrow"><input data-snew maxlength="40" placeholder="اسم قسم فرعي جديد" aria-label="اسم قسم فرعي جديد"><button type="button" class="add" data-sadd>إضافة</button></div></details></div>`}).join("")}
+let subOpen="";
+async function editSub(id,old,name){const c=catBy[id],r=catRow(id,{});
+  const{error}=await sb.rpc("directory_edit_sub",{p_cat:id,p_old:old,p_new:name,p_base:{name:r.name,color:r.color,sort:r.sort,subs:c.subs||[]}});
+  if(error){console.error(error);return toast(/PGRST202|schema cache|does not exist/i.test((error.code||"")+error.message)?"شغّل ملف 030 في Supabase أولاً":"تعذّر الحفظ ("+error.message+")")}
+  subOpen=id;if(old&&state.cat===id&&state.sub===old)state.sub=name||"";toast(!old?"تمت إضافة القسم الفرعي":name?"تم تغيير الاسم، ومحلاته بقيت فيه":"تم حذف القسم الفرعي");await loadEntries()}
+$("catList").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.closest(".subrow"))return;e.preventDefault();e.target.closest(".subrow").querySelector("button").click()});
 $("openCats").addEventListener("click",()=>{renderCats();$("catDlg").showModal()});
 document.querySelector("[data-catclose]").addEventListener("click",()=>$("catDlg").close());
 const catRow=(id,v)=>{const c=catBy[id],r=DBCATS.find(x=>x.id===id);return{id,name:c?c.n:r?.name,color:c?c.c:r?.color||"#495057",sort:r?.sort??(S_CATS.findIndex(x=>x.id===id)+1||100),hidden:false,updated_at:new Date().toISOString(),...v}};
@@ -1403,6 +1420,10 @@ $("catForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   const{error}=await sb.from("directory_categories").insert({id:newId("c"),name,color:$("c_color").value,sort:100+CATS.length});
   if(error)return dbErr(error,"تعذّرت إضافة القسم");$("catForm").reset();toast("تمت إضافة القسم");await loadEntries()});
 $("catList").addEventListener("click",async e=>{const b=e.target.closest("button"),row=e.target.closest("[data-cid]");if(!b||!row||!isAdmin)return;const id=row.dataset.cid;
+  const sr=b.closest(".subrow");if(sr){const old=sr.dataset.sub0||null,name=sr.querySelector("input").value.trim().replace(/\s+/g," ");
+    if(b.hasAttribute("data-sdel")){const n=DATA.filter(x=>x.cat===id&&x.sub===old).length;if(!confirm(`حذف القسم الفرعي «${old}»؟`+(n?` فيه ${n} محل: ستبقى في القسم الرئيسي «${catBy[id].n}» بدون قسم فرعي.`:"")))return}
+    else if(!name)return toast("اكتب اسم القسم الفرعي");else if(name===old)return toast("الاسم لم يتغير");
+    b.disabled=true;try{await editSub(id,old,b.hasAttribute("data-sdel")?null:name)}finally{b.disabled=false}return}
   if(b.hasAttribute("data-csave")){const name=row.querySelector("[data-cname]").value.trim();if(!name)return toast("اكتب اسم القسم");
     const{error}=await sb.from("directory_categories").upsert(catRow(id,{name,color:row.querySelector("[data-ccolor]").value}));if(error)return dbErr(error,"تعذّر الحفظ");toast("تم حفظ القسم")}
   else{if(DATA.some(x=>x.cat===id))return toast("في هذا القسم محلات. انقلها إلى قسم آخر أو احذفها أولاً");if(!confirm(`حذف قسم «${catBy[id].n}»؟`))return;
