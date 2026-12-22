@@ -101,17 +101,44 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .govs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .chip{border:2px solid var(--cover-ink);background:rgba(8,32,52,.6);color:var(--cover-ink);border-radius:999px;padding:6px 14px;font-weight:700;cursor:pointer;min-height:40px}
 .chip[aria-pressed=true]{background:#fff;color:#0c2a45}
-.book{display:grid;grid-template-columns:230px minmax(0,1fr);gap:0;max-width:1240px;margin-inline:auto}
-.tabs{display:flex;flex-direction:column;gap:4px;padding-top:24px;position:sticky;top:0;align-self:start;max-height:100svh;overflow:auto}
-.tab{display:flex;align-items:center;gap:10px;border:0;background:var(--paper);color:var(--ink);text-align:start;padding:10px 12px;border-radius:0 12px 12px 0;cursor:pointer;min-height:44px;border-inline-start:8px solid var(--c);font-weight:500}
+.book{display:grid;grid-template-columns:minmax(0,1fr);gap:0;max-width:1240px;margin-inline:auto}
+.book.hasside{grid-template-columns:230px minmax(0,1fr)}
+.sidecol{padding:24px 0 0;align-self:start;position:sticky;top:var(--bar)}
+/* Sections: all shown together as squares, right under the banner. */
+.tabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px;max-width:1240px;margin:0 auto;padding:18px max(5vw,16px) 22px}
+.tab{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;aspect-ratio:1;min-width:0;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);background:color-mix(in srgb,var(--c) 9%,var(--paper));color:var(--ink);text-align:center;padding:8px 5px;border-radius:16px;cursor:pointer;font-weight:700;font-size:14px;line-height:1.3;transition:transform .15s,box-shadow .15s}
+.tab:hover{transform:translateY(-2px);box-shadow:0 8px 18px -8px var(--c)}
+.tab .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:color-mix(in srgb,var(--c) 20%,var(--paper));font-size:25px;line-height:1;flex:none}
+.tab .nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;overflow-wrap:anywhere}
 .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;flex-basis:100%}
 .subchip{border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;min-height:34px}
 .subchip .num{color:var(--mute);font-size:12px}
 .subchip[aria-pressed="true"]{background:var(--c);color:#fff}.subchip[aria-pressed="true"] .num{color:#fff}
-.tab .n{margin-inline-start:auto;color:var(--mute);font-size:13px}
-.tab[aria-pressed=true]{background:var(--c);color:#fff;font-weight:700}
+.tab .n{position:absolute;top:6px;inset-inline-start:7px;color:var(--mute);font-size:12px;font-weight:500}
+.tab[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.tab[aria-pressed=true] .ic{background:#fff}
 .tab[aria-pressed=true] .n{color:#fff}
-.page{background:var(--paper);border-inline-start:1px solid var(--rule);padding:24px clamp(16px,3vw,36px) 40px;min-height:70vh}
+/* The banner stays: once it scrolls away, a slim copy of it holds the top of the screen, with a way back to the sections. */
+:root{--bar:112px}
+html{scroll-padding-top:calc(var(--bar) + 12px)!important}
+.adbar{position:fixed;inset:0 0 auto;z-index:900;height:var(--bar);padding:8px max(16px,calc((100vw - 1208px)/2));display:flex;gap:10px;background:var(--bg);box-shadow:0 6px 20px -8px rgba(0,0,0,.45);transform:translateY(-110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.adbar.on{transform:none;visibility:visible}
+.adbar .secs{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:84px;border:0;border-radius:14px;background:#0c2a45;color:#ffd45a;font-weight:700;font-size:15px;cursor:pointer}
+.adbar .secs svg{width:24px;height:24px}
+#adBarAd{flex:1;min-width:0}
+.adbar .bt{align-self:center;font:700 clamp(18px,2.4vw,26px)/1.3 "Readex Pro",sans-serif}
+.adbar [hidden]{display:none}
+#adBarAd .ad.R{height:100%;min-height:0;margin:0;padding:6px 10px;gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);align-items:center;border-radius:14px}
+#adBarAd .adimg,#adBarAd .adimgs{grid-column:1;grid-row:1;height:100%;width:100%}
+#adBarAd .adtxt{grid-column:2;grid-row:1;align-self:center}
+#adBarAd .go{grid-column:3;grid-row:1;align-self:center;display:block;padding:8px 14px;font-size:15px}
+#adBarAd b{font-size:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#adBarAd .s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
+#adBarAd .tag{top:4px;left:6px;font-size:11px}
+#adBarAd .fade{animation:none}
+@media(max-width:700px){:root{--bar:88px}.adbar{padding:6px 10px;gap:8px}.adbar .secs{width:62px;font-size:13px}#adBarAd .ad.R{padding:5px 8px;gap:8px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}#adBarAd .go,#adBarAd .s{display:none}#adBarAd b{font-size:14px}
+.tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:14px 12px 18px}.tab{font-size:12px;line-height:1.25;border-radius:13px;padding:6px 3px;gap:4px;aspect-ratio:auto;min-height:94px}.tab .ic{width:36px;height:36px;font-size:20px}.tab .n{top:4px;inset-inline-start:5px;font-size:11px}}
+.page{background:var(--paper);padding:24px clamp(16px,3vw,36px) 40px;min-height:70vh}
 .pagehead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;border-bottom:3px solid var(--ink);padding-bottom:10px;margin-bottom:6px}
 .pagehead h2{font-size:clamp(24px,3vw,32px);margin:0;line-height:1.1}
 .pagehead .meta{color:var(--mute)}
@@ -303,7 +330,7 @@ ol.slots{grid-template-columns:minmax(0,1fr)}
 .slots span{color:var(--mute);font-size:14px;grid-column:1}
 .slots em{font-style:normal;font:700 17px "Readex Pro",sans-serif;color:var(--sea);white-space:nowrap;grid-column:2;grid-row:1/3;align-self:center}
 .n1{background:#7048e8!important;color:#fff!important}.n2{background:#1864ab!important;color:#fff!important}.n3{background:#e8590c!important;color:#fff!important}.n4{background:#343a40!important;color:#fff!important}
-@media(max-width:900px){.adside{display:none}}
+@media(max-width:900px){.sidecol{display:none}}
 @media(max-width:1000px){.adplan{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:700px){.adtop .ad.R{height:250px;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr) auto}.adtop .ad.R .adimg,.adtop .ad.R .adimgs{grid-column:1/-1;grid-row:1}.adtop .ad.R .adtxt{grid-column:1;grid-row:2}.adtop .ad.R .go{grid-column:2;grid-row:2;align-self:center}.ad.R b{font-size:16px}.ad.R span.s{font-size:12px}.advertise .wrap{grid-template-columns:minmax(0,1fr)}.adslot .ad .go{display:block}.adtop .ad{min-height:200px;grid-template-columns:minmax(0,1fr);padding:14px}.adtop .adimg{width:100%;height:150px}.ad{grid-template-columns:auto minmax(0,1fr)}.ad .go{display:none}}
 footer{border-top:1px solid var(--rule)}
@@ -331,7 +358,9 @@ dialog{max-height:calc(100svh - 32px)}
 @media(max-width:700px){footer .wrap{padding-inline-end:56px}.jump{left:10px}.jump button{width:46px;height:46px}body:has(.adminbar:not([hidden])) .jump{bottom:120px}}
 .toast{position:fixed;bottom:80px;max-width:calc(100vw - 32px);text-align:center;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
-@media(max-width:900px){html{scroll-padding-top:84px}.book{grid-template-columns:minmax(0,1fr)}.tabs{flex-direction:row;overflow-x:auto;position:sticky;top:0;z-index:2;background:var(--bg);padding:10px max(5vw,16px);max-height:none;scroll-snap-type:x proximity}.tab{flex:none;border-radius:12px;border-inline-start:0;border-bottom:5px solid var(--c);scroll-snap-align:start}.page{border:0}}
+@media(max-width:900px){.book.hasside{grid-template-columns:minmax(0,1fr)}}
+.book.hasside .page{border-inline-start:1px solid var(--rule)}
+@media(max-width:900px){.book.hasside .page{border:0}}
 @media(max-width:800px){.mapwrap{grid-template-columns:minmax(0,1fr)}.map{min-height:440px}.maplist{max-height:none}}
 @media(max-width:700px){.cover .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}.year{text-align:start;font-size:clamp(72px,24vw,120px)}.stats{justify-content:flex-start}.list{columns:1}}
 @media(prefers-reduced-motion:reduce){.toast{transition:none}.ad.fade{animation:none}}
@@ -374,8 +403,11 @@ dialog{max-height:calc(100svh - 32px)}
 
 <div class="adtop" id="adTop"></div>
 
-<main class="book">
-  <nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+<nav class="tabs" id="tabs" aria-label="الأقسام"></nav>
+<div class="adbar" id="adBar"><button type="button" class="secs" id="barSecs"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>الأقسام</button><div id="adBarAd" hidden></div><b class="bt" id="barName">دليل قطاع غزة التجاري 2027</b></div>
+
+<main class="book" id="book">
+  <aside class="sidecol" id="sideCol" hidden><div class="adside" id="adSide"></div></aside>
   <section class="page" aria-live="polite">
     <div class="pagehead">
       <h2 id="pageTitle">كل الأقسام</h2>
@@ -869,11 +901,15 @@ function rotator(el,items,ms,offset=0,rand=true){
   r.show=async()=>{r.busy=true;let done=false;
     for(let k=0;k<items.length&&!done&&ROTS.has(r);k++){const n=(r.i+k)%items.length,a=items[n],ok=await Promise.all(a.imgs.map(imgOk)),imgs=a.imgs.filter((_,j)=>ok[j]);
       if(!imgs.length||!ROTS.has(r))continue;
-      r.i=n;el.innerHTML=adHtml({...a,imgs});el.hidden=false;el.firstElementChild.classList.add("fade");done=true}
+      r.i=n;el.innerHTML=adHtml({...a,imgs});el.hidden=false;el.firstElementChild.classList.add("fade");if(el.id==="adTop"){$("adBarAd").innerHTML=el.innerHTML;syncBar()}done=true}
     if(!done&&ROTS.has(r)){el.hidden=true;el.innerHTML=""}
     r.last=Date.now();r.busy=false};
   ROTS.add(r);r.show();return r;
 }
+/* The slim banner shows once the big one (or, with no banner ad, the sections) has scrolled off the top. */
+function syncBar(){const top=$("adTop"),ref=top.hidden||!top.firstElementChild?$("tabs"):top;$("adBarAd").hidden=ref!==top;$("barName").hidden=ref===top;$("adBar").classList.toggle("on",ref.getBoundingClientRect().bottom<0)}
+{let q=false;const go=()=>{if(!q){q=true;requestAnimationFrame(()=>{q=false;syncBar()})}};addEventListener("scroll",go,{passive:true});addEventListener("resize",go)}
+document.getElementById("barSecs").addEventListener("click",()=>document.getElementById("tabs").scrollIntoView({block:"start",behavior:"smooth"}));
 setInterval(()=>{if(document.hidden)return;const now=Date.now();for(const r of ROTS){if(!r.el.isConnected){ROTS.delete(r);continue}if(!r.busy&&(r.items.length>1||r.el.hidden)&&now-r.last>=(r.el.hidden?15000:r.ms)){r.i=(r.i+1)%r.items.length;r.show()}}},250);
 function listAdPool(){
   const gov=state.gov!=="all"?ADS.filter(a=>a.slot==="gov"&&a.gov===state.gov):[];
@@ -969,10 +1005,14 @@ const ICON={web:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function renderGovs(){$("govs").innerHTML=[{id:"all",n:"كل المحافظات"},...GOVS].map(g=>`<button type="button" class="chip" data-gov="${g.id}" aria-pressed="${state.gov===g.id}">${esc(g.n)}</button>`).join("")}
 const isSquareQ=()=>/مربع\s*(\d+)/.test(state.q);
 function match(b){if(state.gov!=="all"&&b.gov!==state.gov)return false;const m=state.q.match(/مربع\s*(\d+)/);if(m){const q=squareOf(b);return !!q&&q.n===+m[1]&&(state.gov==="all"||q.gov===state.gov)}return true}
+/* A picture for each section; sections added later get one from the words in their name. */
+const CAT_IC=[[/كل الأقسام/,"🗂️"],[/كوزمتك|تجميل|جمال/,"💄"],[/طاقة|شمسي|بطاري/,"🔋"],[/مطاعم|مأكول|طعام/,"🍽️"],[/بقال|سوبر|ماركت/,"🛒"],[/صحة|صيدل|طبي|عياد/,"💊"],[/بدل|فسات|سهر/,"🤵"],[/أفراح|مناسب/,"💍"],[/ملابس|أزياء/,"👕"],[/جوال|إلكترون/,"📱"],[/أجهزة/,"🧺"],[/منزلي.*حرف|حرف|صيان/,"🔧"],[/أدوات ومستلزمات|أثاث|منزل/,"🛋️"],[/بناء/,"🧱"],[/تاكسي/,"🚕"],[/سيار/,"🚗"],[/ديليفر|توصيل|نقل/,"🛵"],[/تعليم|تدريب|مدارس/,"🎓"],[/مكاتب|مهني/,"💼"],[/عقار/,"🏠"],[/مالي|صراف/,"💱"],[/اتصال|إنترنت/,"📡"],[/وقود|غاز|مياه/,"⛽"],[/كتب|قرطاس|طباع/,"📚"],[/زراع|حيوان/,"🌱"],[/ترفيه|رياض/,"⚽"],[/مساحات|قاعات/,"🏢"],[/طوارئ|عامة/,"🚑"],[/رقمي/,"💻"]];
+const catIcon=c=>(CAT_IC.find(([r])=>r.test(c.n))||[0,"🏷️"])[1];
 function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sampleNote");if(n)n.hidden=!lastRows.some(b=>b.sample)});
   const found=state.q&&!isSquareQ()?findShops(state.q):null,pool=found?found.rows:DATA.filter(match),rows=pool.filter(b=>(state.cat==="all"||b.cat===state.cat)&&(!state.sub||b.sub===state.sub)&&(!state.sq||squareOf(b)?.id===state.sq));
   const counts=Object.fromEntries(CATS.map(c=>[c.id,pool.filter(b=>b.cat===c.id).length]));
-  $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}">${esc(c.n)}<span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("")+`<div class="adside" id="adSide"></div>`;
+  $("tabs").innerHTML=[{id:"all",n:"كل الأقسام",c:"#141210"},...CATS].map(c=>`<button type="button" class="tab" style="--c:${c.c}" data-cat="${c.id}" aria-pressed="${state.cat===c.id}"><span class="ic" aria-hidden="true">${catIcon(c)}</span><span class="nm">${esc(c.n)}</span><span class="n num">${c.id==="all"?pool.length:counts[c.id]}</span></button>`).join("");
+  {const has=ADS.some(a=>a.slot==="side");$("sideCol").hidden=!has;$("book").classList.toggle("hasside",has)}
   rotator($("adSide"),ADS.filter(a=>a.slot==="side"),ROT_MS.side);
   const cat=catBy[state.cat];
   $("pageTitle").textContent=cat?(state.sub?cat.n+" — "+state.sub:cat.n):"كل الأقسام";
