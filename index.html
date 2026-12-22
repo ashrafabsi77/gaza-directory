@@ -113,6 +113,9 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.08;letter-spacing:-.01em;margi
 .subed{grid-column:1/-1;border-top:1px dashed var(--rule);padding-top:6px}.subed summary{cursor:pointer;font-weight:700;min-height:34px;display:flex;align-items:center;gap:6px}.subed summary::before{content:"＋"}.subed[open] summary::before{content:"−"}
 .subrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.subrow input{flex:1 1 150px;min-width:0;min-height:38px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)}.subrow small{color:var(--mute);white-space:nowrap}.subrow button{min-height:38px;padding:4px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--card,var(--bg));color:var(--ink);font:inherit;cursor:pointer}@media(max-width:600px){.subrow[data-sub0]{padding-bottom:8px}.subrow[data-sub0] input{flex-basis:100%}.subrow small{margin-inline-end:auto}}
 .subrow .add{background:#0b7285;color:#fff;border-color:#0b7285}
+.sectools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;flex-basis:100%}.sectools[hidden]{display:none}.sectools .btn{min-height:42px}
+.secpick{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.secpick button{border:1px solid var(--rule);border-inline-start:4px solid var(--c,#0b7285);background:var(--bg);color:var(--ink);border-radius:8px;padding:6px 12px;min-height:42px;font:inherit;cursor:pointer;text-align:start}.secpick small{display:block;color:var(--mute);font-weight:400}.secpick p{margin:0;flex-basis:100%;color:var(--mute)}
+.newsub{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px dashed #0b7285;border-radius:10px;padding:10px}.newsub[hidden]{display:none}.newsub b{flex-basis:100%}.newsub select{flex:1 1 180px;min-width:0;min-height:42px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)}
 .subs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;flex-basis:100%}
 .subchip{border:1.5px solid var(--c);background:transparent;color:var(--ink);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;min-height:34px}
 .subchip .num{color:var(--mute);font-size:12px}
@@ -416,6 +419,7 @@ dialog{max-height:calc(100svh - 32px)}
       <h2 id="pageTitle">كل الأقسام</h2>
       <span class="meta" id="pageMeta"></span>
       <div class="subs" id="subs" hidden></div>
+      <div class="sectools" id="secTools" hidden></div>
       <span class="sample" id="sampleNote">المحلات المكتوب عليها «مثال» أمثلة توضيحية، وصورها ليست صور المحلات</span>
       <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
     </div>
@@ -508,6 +512,7 @@ dialog{max-height:calc(100svh - 32px)}
   <textarea id="fbq_t" rows="3" placeholder="اسحب أو الصق هنا اسم الصفحة والرقم والرابط…"></textarea>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sea" id="fbq_go" style="min-height:38px">املأ الخانات</button><small id="fbq_msg" role="status" style="font-weight:700"></small></div></div>
  <label class="wide">اسم المحل أو النشاط<input id="b_name" required maxlength="80" placeholder="مثلاً: صيدلية الشفاء"></label>
+ <div class="wide"><label>ابحث عن القسم بالكتابة<input id="b_find" type="search" autocomplete="off" maxlength="40" placeholder="مثلاً: دراي كلين، سباكة، تاكسيات"></label><div class="secpick" id="b_findr" role="status"></div></div>
  <label>القسم<select id="b_cat" required></select></label>
  <label>القسم الفرعي<select id="b_sub"></select></label>
  <label>المحافظة<select id="b_gov" required></select></label>
@@ -547,6 +552,8 @@ dialog{max-height:calc(100svh - 32px)}
 <div id="repBody" class="rep" aria-live="polite"></div></div></dialog>
 <dialog id="catDlg" aria-labelledby="catT" style="max-width:min(640px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="catT" style="margin:0;font-size:22px">الأقسام</h3><button type="button" class="btn ghost" data-catclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<label style="display:grid;gap:4px;font-weight:700">ابحث عن قسم أو قسم فرعي<input id="c_find" type="search" autocomplete="off" maxlength="40" placeholder="مثلاً: دراي كلين" style="min-height:46px;border:2px solid #0b7285;border-radius:10px;padding:8px 12px;font:inherit;font-weight:400;background:var(--bg);color:var(--ink)"></label>
+<div class="newsub" id="c_new" hidden></div>
 <form id="catForm" class="adform"><label class="wide">اسم القسم الجديد<input id="c_name" required maxlength="40" placeholder="مثلاً: محطات تحلية المياه"></label><label>اللون<input id="c_color" type="color" value="#0b7285"></label><button class="btn sea" type="submit">إضافة القسم</button></form>
 <div id="catList" style="display:grid;gap:8px"></div></div></dialog>
 <dialog id="getDlg" aria-labelledby="getT"><div class="gd">
@@ -953,7 +960,7 @@ const norm=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[\u064B-\u0
   .replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0).replace(/[^\p{L}\p{N}]+/gu," ").trim();
 const bare=w=>{const r=w.replace(/^(وال|بال|لل|ال)/,"");return r.length>=2?r:w};
 const root=w=>{const r=w.replace(/(يات|ات|يه|ه|ين|ون|ي)$/,"");return r.length>=3?r:w};
-const SYN={};[["مطعم","مطاعم"],["مخبز","مخابز","فرن"],["دكتور","طبيب","عيادة","عيادات","أطباء"],["موبايل","جوال","جوالات"],["سوبرماركت","ماركت","بقالة"],["كوافير","صالون"],["محامي","محاماة","محامون"],["قهوة","كافيه","كافيهات","مقهى"],["لابتوب","كمبيوتر","حاسوب"],["ملابس","أزياء"],["صيدلية","صيدليات","دواء","أدوية"],["مدرسة","مدارس"],["نظارات","بصريات"],["ذهب","مجوهرات"],["دهان","دهانات"],["كهربائي","كهرباء"],["عقار","عقارات"],["مصور","تصوير"],["عطر","عطور"],["سمك","أسماك"],["لحمة","لحوم","ملحمة"],["دجاج","دواجن"],["حذاء","أحذية"],["فستان","فساتين"],["قاعة","قاعات","صالة","صالات"],["عصير","عصائر"],["حلو","حلويات"],["تلفزيون","تلفزيونات","شاشات"],["ثلاجة","ثلاجات"],["مكيف","مكيفات","تكييف"],["بنزين","وقود"],["شمسي","شمسية"]]
+const SYN={};[["مطعم","مطاعم"],["مخبز","مخابز","فرن"],["دكتور","طبيب","عيادة","عيادات","أطباء"],["موبايل","جوال","جوالات"],["سوبرماركت","ماركت","بقالة"],["كوافير","صالون"],["محامي","محاماة","محامون"],["قهوة","كافيه","كافيهات","مقهى"],["لابتوب","كمبيوتر","حاسوب"],["ملابس","أزياء"],["صيدلية","صيدليات","دواء","أدوية"],["مدرسة","مدارس"],["نظارات","بصريات"],["ذهب","مجوهرات"],["دهان","دهانات"],["كهربائي","كهرباء"],["عقار","عقارات"],["مصور","تصوير"],["عطر","عطور"],["سمك","أسماك"],["لحمة","لحوم","ملحمة"],["دجاج","دواجن"],["حذاء","أحذية"],["فستان","فساتين"],["قاعة","قاعات","صالة","صالات"],["عصير","عصائر"],["حلو","حلويات"],["تلفزيون","تلفزيونات","شاشات"],["ثلاجة","ثلاجات"],["مكيف","مكيفات","تكييف"],["بنزين","وقود"],["شمسي","شمسية"],["دراي","dry"],["كلين","clean"],["مغسلة","مصبغة","غسيل","كلين","كوي"],["ديلفري","ديليفري","دليفري","دلفري","delivery"],["تاكسي","تاكسيات","taxi"],["كوزمتكس","كوزماتكس","مكياج","cosmetics"]]
   .forEach(g=>{const n=g.map(norm);n.forEach(w=>SYN[w]=n.filter(x=>x!==w))});
 const STOP=new Set(["في","من","على","عند","قرب","جنب","محل","محلات","متجر"].map(norm));
 const IDX=new WeakMap();
@@ -1025,11 +1032,12 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
    $("subs").innerHTML=subs.length?[["","الكل",inCat.length],...subs.map(x=>[x,x,inCat.filter(b=>b.sub===x).length])].map(([v,t,n])=>`<button type="button" class="subchip" style="--c:${cat.c}" data-sub="${esc(v)}" aria-pressed="${state.sub===v}">${esc(t)} <span class="num">${n}</span></button>`).join(""):""}
   $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"&&!found?.away?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}${state.sq?" في "+sqName(SQ.find(q=>q.id===state.sq)):""}`+(state.sq?" ":"");
   if(state.sq)$("pageMeta").insertAdjacentHTML("beforeend",`<button type="button" class="subchip" style="--c:#141210" data-sqclear>إلغاء المربع ✕</button>`);
+  {const on=isAdmin&&!!cat,nm=state.sub||cat?.n;$("secTools").hidden=!on;$("secTools").innerHTML=on?`<button type="button" class="btn sea" data-secadd>＋ إضافة محل في «${esc(nm)}»</button>${canManage?`<button type="button" class="btn ghost" data-secedit>تعديل القسم وأقسامه الفرعية</button>`:""}`:""}
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
   if(state.view==="map"){const on=rows.filter(b=>b.paid&&hasLoc(b));$("maplist").innerHTML=on.length?on.map(entry).join(""):`<div class="empty">لا توجد محلات مشتركة هنا على الخريطة.</div>`;drawMap()}
-  $("list").innerHTML=rows.length?(found&&findNote(found)?`<p class="snote">${esc(findNote(found))}</p>`:"")+rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">${waitNote()?esc(waitNote()):"لا توجد نتائج لهذا البحث."}<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  $("list").innerHTML=rows.length?(found&&findNote(found)?`<p class="snote">${esc(findNote(found))}</p>`:"")+rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">${waitNote()?esc(waitNote()):state.q||state.sq?"لا توجد نتائج لهذا البحث.":"لا محلات في هذا القسم بعد."}<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
   {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
    slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
   $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
@@ -1132,16 +1140,23 @@ $("card").addEventListener("click",e=>{if(e.target===$("card"))$("card").close()
 const sug=$("sug"),qBox=$("q"),cover=document.querySelector(".cover");let sugAt=-1,typeT=0;
 const allSections=()=>{state.cat="all";state.sub="";state.sq=""};
 const closeSug=()=>{sug.hidden=true;sug.innerHTML="";sugAt=-1;cover.classList.remove("sugon");qBox.setAttribute("aria-expanded","false");qBox.removeAttribute("aria-activedescendant")};
-function sectionHits(text){const qs=parseQ(text);if(!qs.length||norm(text).length<2)return[];
-  const ok=n=>{const ws=norm(n).split(" ").flatMap(w=>[w,bare(w),bare(w.replace(/^و/,""))]);return qs.every(q=>ws.some(w=>w.startsWith(q.b)||(q.full&&q.r.length>=3&&root(w)===q.r)||q.syn?.includes(w)))};
-  const out=[];for(const c of CATS){if(ok(c.n))out.push([c,""]);for(const x of c.subs||[])if(ok(x))out.push([c,x])}
-  return out.map(([c,x])=>[c,x,DATA.filter(b=>b.cat===c.id&&(!x||b.sub===x)&&(state.gov==="all"||b.gov===state.gov)).length]).filter(o=>o[2]).sort((a,b)=>!!b[1]-!!a[1]||b[2]-a[2]).slice(0,2)}
+/* Sections and subsections whose name fits the text: [section, subsection or "", number of shops]. all: also those with no shops yet (for the team). */
+function sectionHits(text,{all=false,max=2}={}){const qs=parseQ(text);if(!qs.length||norm(text).length<2)return[];
+  const wsOf=n=>norm(n).split(" ").flatMap(w=>[w,bare(w),bare(w.replace(/^و/,""))]);
+  const ok=(n,slip)=>{const ws=wsOf(n);return qs.every(q=>ws.some(w=>w.startsWith(q.b)||(q.full&&q.r.length>=3&&root(w)===q.r)||q.syn?.includes(w)||(slip&&q.b.length>=4&&near(q.b,w,q.b.length>=7?2:1))))};
+  const count=(c,x)=>DATA.filter(b=>b.cat===c.id&&(!x||b.sub===x)&&(all||state.gov==="all"||b.gov===state.gov)).length;
+  const find=slip=>{const out=[];for(const c of CATS){if(ok(c.n,slip))out.push([c,""]);for(const x of c.subs||[])if(ok(x,slip))out.push([c,x])}return out.map(([c,x])=>[c,x,count(c,x)]).filter(o=>all||o[2])};
+  let out=find(false);if(!out.length)out=find(true);
+  const w=norm(text),near1=o=>{const n=norm(o[1]||o[0].n);return n===w?2:n.startsWith(w)?1:0};
+  return out.sort((a,b)=>near1(b)-near1(a)||!!b[1]-!!a[1]||b[2]-a[2]).slice(0,max)}
+const subExists=t=>CATS.some(c=>norm(c.n)===norm(t)||(c.subs||[]).some(x=>(norm(x)+" ").startsWith(norm(t)+" ")));
 function drawSug(){const text=qBox.value.trim();if(!text||/مربع\s*\d/.test(text))return closeSug();
-  const f=findShops(text),secs=sectionHits(f.text),note=findNote(f),wait=waitNote();
+  const f=findShops(text),secs=sectionHits(f.text,isAdmin?{all:true,max:6}:{}),note=findNote(f),wait=waitNote();
   sug.innerHTML=(note?`<p>${esc(note)}</p>`:"")
-    +secs.map(([c,x,n])=>`<button type="button" role="option" tabindex="-1" style="--c:${c.c}" data-seccat="${esc(c.id)}" data-secsub="${esc(x)}"><b>قسم ${mark(x||c.n,f.text)} (${n})</b>${x?`<small>${esc(c.n)}</small>`:""}</button>`).join("")
+    +secs.map(([c,x,n])=>`<button type="button" role="option" tabindex="-1" style="--c:${c.c}" data-seccat="${esc(c.id)}" data-secsub="${esc(x)}"><b>قسم ${mark(x||c.n,f.text)} (${n})</b>${x?`<small>قسم فرعي داخل «${esc(c.n)}»${n?"":" · لا محلات فيه بعد"}</small>`:""}</button>`).join("")
     +f.rows.slice(0,8).map(b=>`<button type="button" role="option" tabindex="-1" style="--c:${catBy[b.cat].c}" data-id="${esc(b.id)}"><b>${mark(b.name,f.text)}${b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</b><small>${mark(b.sub||catBy[b.cat].n,f.text)} · ${mark([addrOf(b),govBy[b.gov].n].filter(Boolean).join("، "),f.text)}${b.phone?` · <bdi dir="ltr">${fmtPhone(b.phone)}</bdi>`:""}</small></button>`).join("")
     +(f.rows.length?`<button type="submit" class="all" role="option" tabindex="-1">عرض كل النتائج (${f.rows.length})</button>`:`<p>${wait?"":"لا توجد نتائج لـ«"+esc(text)+"». جرّب كلمة واحدة، مثل اسم المحل أو نوع النشاط."}</p>`)
+    +(canManage&&!secs.length&&norm(text).length>=3?`<button type="button" role="option" tabindex="-1" style="--c:#0b7285" data-newsub="${esc(text)}"><b>＋ إضافة قسم فرعي باسم «${esc(text)}»</b><small>يفتح شاشة الأقسام لتختار مكانه</small></button>`:"")
     +(wait?`<p>${esc(wait)}</p>`:"");
   sug.querySelectorAll("button").forEach((x,i)=>x.id="sug-"+i);sugAt=-1;qBox.removeAttribute("aria-activedescendant");
   sug.hidden=false;cover.classList.add("sugon");qBox.setAttribute("aria-expanded","true");
@@ -1156,6 +1171,7 @@ qBox.addEventListener("keydown",e=>{if(e.key==="Escape"&&!sug.hidden){e.preventD
   if((e.key==="ArrowDown"||e.key==="ArrowUp")&&o.length){e.preventDefault();o[sugAt]?.classList.remove("on");sugAt=(sugAt+(e.key==="ArrowDown"?1:sugAt<0?0:-1)+o.length)%o.length;o[sugAt].classList.add("on");o[sugAt].scrollIntoView({block:"nearest"});qBox.setAttribute("aria-activedescendant",o[sugAt].id)}
   else if(e.key==="Enter"&&o[sugAt]&&!o[sugAt].classList.contains("all")){e.preventDefault();o[sugAt].click()}});
 sug.addEventListener("click",e=>{const x=e.target.closest("button");if(!x||x.classList.contains("all"))return;
+  if(x.dataset.newsub){const t=x.dataset.newsub;qBox.blur();closeSug();return openCatsAt(t)}
   if(x.dataset.seccat){qBox.value="";state.q="";state.sq="";state.cat=x.dataset.seccat;state.sub=x.dataset.secsub;track("view_category",{category:state.cat});clearTimeout(typeT);render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})}
   else track("search",{term:state.q,results:findShops(state.q).rows.length});
   qBox.blur();setTimeout(closeSug)});
@@ -1236,7 +1252,15 @@ $("penFile").addEventListener("change",async()=>{const f=$("penFile").files[0];i
 const SLOTN={top:"البانر الرئيسي",side:"الإعلان الجانبي",cat:"داخل القسم",gov:"المحافظة"};
 const fillSubs=(v="")=>{const c=catBy[$("b_cat").value],l=c?.subs||[];$("b_sub").innerHTML=`<option value="">— بدون —</option>`+l.map(x=>`<option${x===v?" selected":""}>${esc(x)}</option>`).join("")};
 $("b_cat").addEventListener("change",()=>fillSubs());
-const fillCats=()=>{const o=CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");$("f_cat").innerHTML=o;$("b_cat").innerHTML=o};fillCats();
+const fillCats=()=>{const o=CATS.map(c=>`<option value="${c.id}">${esc(c.n)}</option>`).join("");$("f_cat").innerHTML=o;const k=$("b_cat").value,ks=$("b_sub").value;$("b_cat").innerHTML=o;if(k&&catBy[k]){$("b_cat").value=k;fillSubs(ks)}};fillCats();
+const drawFind=()=>{const t=$("b_find").value.trim(),h=t?sectionHits(t,{all:true,max:8}):[];
+  $("b_findr").innerHTML=!t?"":h.map(([c,x])=>`<button type="button" style="--c:${c.c}" data-fc="${esc(c.id)}" data-fs="${esc(x)}">${esc(x||c.n)}<small>${x?"داخل "+esc(c.n):"قسم رئيسي"}</small></button>`).join("")+(h.length||norm(t).length<2?"":"<p>لا يوجد قسم بهذا الاسم.</p>")
+    +(canManage&&!h.length&&norm(t).length>=3?`<button type="button" data-fnew>＋ أضف «${esc(t)}»<small>داخل «${esc(catBy[$("b_cat").value]?.n||"")}»</small></button>`:"")};
+$("b_find").addEventListener("input",drawFind);$("b_cat").addEventListener("change",drawFind);
+$("b_find").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("b_findr").querySelector("[data-fc]")?.click()}});
+$("b_findr").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.fc){$("b_cat").value=b.dataset.fc;fillSubs(b.dataset.fs);$("b_find").value="";$("b_findr").innerHTML=`<p>✓ تم اختيار: ${esc(catBy[b.dataset.fc].n)}${b.dataset.fs?" ← "+esc(b.dataset.fs):""}</p>`;return}
+  const t=$("b_find").value.trim().replace(/\s+/g," "),c=$("b_cat").value;b.disabled=true;if(await editSub(c,null,t)){$("b_cat").value=c;fillSubs(t);$("b_find").value="";$("b_findr").innerHTML=`<p>✓ أُضيف «${esc(t)}» داخل «${esc(catBy[c].n)}» واختير لهذا المحل</p>`}else b.disabled=false});
 $("f_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncSlot=()=>{$("w_cat").hidden=$("f_slot").value!=="cat";$("w_gov").hidden=$("f_slot").value!=="gov"};
 $("f_slot").addEventListener("change",syncSlot);
@@ -1315,7 +1339,7 @@ $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`)
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
 $("b_gov").addEventListener("change",syncAreas);
 const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null};
-function openBiz(id){bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();fillCats();
+function openBiz(id){bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();$("b_findr").innerHTML="";fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
   if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;fillSubs(b.sub||"");$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
@@ -1403,24 +1427,33 @@ document.addEventListener("click",e=>{const ad=e.target.closest("[data-bizad]");
   $("p_cat").value=b.cat;$("p_cat").dispatchEvent(new Event("change"));$("p_biz").value=b.id;choosePick(b.id);
   $("adsAdmin").querySelector("#adForm").scrollIntoView({block:"start"})},true);
 document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed)openBiz(ed.dataset.bizedit);else hideBiz(dl.dataset.bizdel)},true);
-function renderCats(){$("catList").innerHTML=CATS.map(c=>{const n=DATA.filter(b=>b.cat===c.id).length;
+function renderCats(){const ft=$("c_find").value.trim(),hits=ft?sectionHits(ft,{all:true,max:200}):null,only=hits&&new Set(hits.map(h=>h[0].id)),subsOf=c=>!hits||hits.some(h=>h[0].id===c.id&&!h[1])?c.subs||[]:(c.subs||[]).filter(x=>hits.some(h=>h[0].id===c.id&&h[1]===x));
+  {const add=canManage&&norm(ft).length>=3&&!subExists(ft),was=$("c_newcat")?.value;$("c_new").hidden=!ft||(!add&&hits.length>0);
+   $("c_new").innerHTML=!ft?"":`<b>${hits.length?"لم تجد ما تريد؟ ":"لا يوجد قسم بهذا الاسم. "}${add?`أضف «${esc(ft)}» كقسم فرعي داخل:`:""}</b>`+(add?`<select id="c_newcat" aria-label="القسم الرئيسي"><option value="">— اختر القسم الرئيسي —</option>${CATS.map(c=>`<option value="${esc(c.id)}"${was===c.id?" selected":""}>${esc(c.n)}</option>`).join("")}</select><button type="button" class="btn sea" id="c_newgo">إضافة</button>`:"")}
+  $("catList").innerHTML=CATS.filter(c=>!only||only.has(c.id)).map(c=>{const n=DATA.filter(b=>b.cat===c.id).length;
   return `<div class="adrow catrow" data-cid="${c.id}"><input type="color" value="${esc(c.c)}" data-ccolor aria-label="لون القسم"><input value="${esc(c.n)}" data-cname maxlength="40" aria-label="اسم القسم" style="border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink)"><small>${n} محل</small><div class="acts"><button type="button" data-csave>حفظ</button><button type="button" data-chide>حذف</button></div>
-   <details class="subed"${subOpen===c.id?" open":""}><summary>الأقسام الفرعية (${(c.subs||[]).length})</summary>
-    ${(c.subs||[]).map(x=>`<div class="subrow" data-sub0="${esc(x)}"><input value="${esc(x)}" maxlength="40" aria-label="اسم القسم الفرعي"><small>${DATA.filter(b=>b.cat===c.id&&b.sub===x).length} محل</small><button type="button" data-ssave>حفظ الاسم</button><button type="button" data-sdel>حذف</button></div>`).join("")}
+   <details class="subed"${hits||subOpen===c.id?" open":""}><summary>الأقسام الفرعية (${(c.subs||[]).length})</summary>
+    ${subsOf(c).map(x=>`<div class="subrow" data-sub0="${esc(x)}"><input value="${esc(x)}" maxlength="40" aria-label="اسم القسم الفرعي"><small>${DATA.filter(b=>b.cat===c.id&&b.sub===x).length} محل</small><button type="button" data-ssave>حفظ الاسم</button><button type="button" data-sdel>حذف</button><button type="button" data-sgo>فتح</button></div>`).join("")}
     <div class="subrow"><input data-snew maxlength="40" placeholder="اسم قسم فرعي جديد" aria-label="اسم قسم فرعي جديد"><button type="button" class="add" data-sadd>إضافة</button></div></details></div>`}).join("")}
 let subOpen="";
 async function editSub(id,old,name){const c=catBy[id],r=catRow(id,{});
   const{error}=await sb.rpc("directory_edit_sub",{p_cat:id,p_old:old,p_new:name,p_base:{name:r.name,color:r.color,sort:r.sort,subs:c.subs||[]}});
-  if(error){console.error(error);return toast(/PGRST202|schema cache|does not exist/i.test((error.code||"")+error.message)?"شغّل ملف 030 في Supabase أولاً":"تعذّر الحفظ ("+error.message+")")}
-  subOpen=id;if(old&&state.cat===id&&state.sub===old)state.sub=name||"";toast(!old?"تمت إضافة القسم الفرعي":name?"تم تغيير الاسم، ومحلاته بقيت فيه":"تم حذف القسم الفرعي");await loadEntries()}
+  if(error){console.error(error);toast(/PGRST202|schema cache|does not exist/i.test((error.code||"")+error.message)?"شغّل ملف 030 في Supabase أولاً":"تعذّر الحفظ ("+error.message+")");return false}
+  subOpen=id;if(old&&state.cat===id&&state.sub===old)state.sub=name||"";toast(!old?"تمت إضافة القسم الفرعي":name?"تم تغيير الاسم، ومحلاته بقيت فيه":"تم حذف القسم الفرعي");await loadEntries();return true}
 $("catList").addEventListener("keydown",e=>{if(e.key!=="Enter"||!e.target.closest(".subrow"))return;e.preventDefault();e.target.closest(".subrow").querySelector("button").click()});
-$("openCats").addEventListener("click",()=>{renderCats();$("catDlg").showModal()});
+const openCatsAt=(t="",id="")=>{$("c_find").value=t;$("c_new").innerHTML="";subOpen=id;renderCats();if(!$("catDlg").open)$("catDlg").showModal();if(id)$("catList").querySelector(`[data-cid="${id}"]`)?.scrollIntoView({block:"start"})};
+const goSec=(cat,sub)=>{qBox.value="";state.q="";state.sq="";state.gov="all";state.cat=cat;state.sub=sub||"";render();$("pageTitle").scrollIntoView({block:"start",behavior:"smooth"})};
+$("openCats").addEventListener("click",()=>openCatsAt());
+$("c_find").addEventListener("input",renderCats);
+$("c_new").addEventListener("click",async e=>{if(e.target.id!=="c_newgo")return;const c=$("c_newcat").value,t=$("c_find").value.trim().replace(/\s+/g," ");if(!c)return toast("اختر القسم الرئيسي أولاً");e.target.disabled=true;if(!await editSub(c,null,t))e.target.disabled=false});
+$("secTools").addEventListener("click",e=>{if(e.target.closest("[data-secadd]"))openBiz(null);else if(e.target.closest("[data-secedit]"))openCatsAt("",state.cat)});
 document.querySelector("[data-catclose]").addEventListener("click",()=>$("catDlg").close());
 const catRow=(id,v)=>{const c=catBy[id],r=DBCATS.find(x=>x.id===id);return{id,name:c?c.n:r?.name,color:c?c.c:r?.color||"#495057",sort:r?.sort??(S_CATS.findIndex(x=>x.id===id)+1||100),hidden:false,updated_at:new Date().toISOString(),...v}};
 $("catForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)return;const name=$("c_name").value.trim();if(!name)return;
   const{error}=await sb.from("directory_categories").insert({id:newId("c"),name,color:$("c_color").value,sort:100+CATS.length});
   if(error)return dbErr(error,"تعذّرت إضافة القسم");$("catForm").reset();toast("تمت إضافة القسم");await loadEntries()});
 $("catList").addEventListener("click",async e=>{const b=e.target.closest("button"),row=e.target.closest("[data-cid]");if(!b||!row||!isAdmin)return;const id=row.dataset.cid;
+  if(b.hasAttribute("data-sgo")){goSec(id,b.closest(".subrow").dataset.sub0);return $("catDlg").close()}
   const sr=b.closest(".subrow");if(sr){const old=sr.dataset.sub0||null,name=sr.querySelector("input").value.trim().replace(/\s+/g," ");
     if(b.hasAttribute("data-sdel")){const n=DATA.filter(x=>x.cat===id&&x.sub===old).length;if(!confirm(`حذف القسم الفرعي «${old}»؟`+(n?` فيه ${n} محل: ستبقى في القسم الرئيسي «${catBy[id].n}» بدون قسم فرعي.`:"")))return}
     else if(!name)return toast("اكتب اسم القسم الفرعي");else if(name===old)return toast("الاسم لم يتغير");
