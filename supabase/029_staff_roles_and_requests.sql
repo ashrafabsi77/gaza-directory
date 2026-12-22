@@ -1,4 +1,4 @@
--- 029: عدة صفات للموظف الواحد (مثلاً: مسوّق + إدخال بيانات + مصمم)
+-- 029: طلبات الموظفين الجدد + عدة صفات للموظف الواحد (مثلاً: مسوّق + إدخال بيانات + مصمم)
 -- «القسم الأساسي» يبقى كما هو، وبه يُحسب أجر الإدخال في تقارير الدليل، و«الصفات الإضافية» تضيف صلاحيات أقسامها.
 -- آمن للتشغيل أكثر من مرة، ولا يغيّر أي صلاحية محفوظة.
 begin;
@@ -94,6 +94,35 @@ language sql stable security definer set search_path = public as $$
    order by public.staff_level(p.id), p.full_name;
 $$;
 grant execute on function public.directory_staff() to authenticated;
+
+-- ---------- رابط الدليل والمنصات ----------
+-- صلاحية جديدة: زر مكان التاجر في الدليل والمنصات يظهر للمدير ولمن تُمنح له فقط.
+create or replace function public.permission_keys()
+returns text[] language sql immutable as $$
+  select array[
+    'ADS', 'OFFERS', 'BANNERS',
+    'VENDORS_ADD', 'VENDORS_EDIT', 'PEN', 'VENDORS_PUBLISH', 'VENDORS_DELETE',
+    'CATEGORIES', 'BRAND', 'LINKS'
+  ]::text[];
+$$;
+
+-- ---------- طلبات الموظفين الجدد ----------
+-- الموظف يسجّل من صفحة الدخول: حسابه يُنشأ موقوفاً، وطلبه يظهر للمدير العام في «موظف جديد» حتى يوافق أو يرفض.
+-- الكتابة من خادم الموقع فقط، والقراءة للمدير.
+create table if not exists public.staff_requests (
+  profile_id  uuid primary key references public.profiles (id) on delete cascade,
+  job         text not null,
+  status      text not null default 'pending' check (status in ('pending', 'approved')),
+  created_at  timestamptz not null default now(),
+  decided_at  timestamptz,
+  decided_by  uuid references public.profiles (id) on delete set null
+);
+alter table public.staff_requests enable row level security;
+drop policy if exists "staff requests: admin read" on public.staff_requests;
+create policy "staff requests: admin read" on public.staff_requests for select using (public.is_admin());
+revoke insert, update, delete on public.staff_requests from anon, authenticated;
+grant select on public.staff_requests to authenticated;
+grant all on public.staff_requests to service_role;
 
 commit;
 notify pgrst, 'reload schema';
