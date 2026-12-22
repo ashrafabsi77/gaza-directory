@@ -179,6 +179,9 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .rep .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.rep .cards div{border:1px solid var(--rule);border-radius:12px;padding:10px 12px}.rep .cards b{display:block;font-size:22px}
 @media(max-width:700px){.rep .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rep .rates{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;max-width:620px}.rep .rates input{width:100%;padding:6px 8px;border:1px solid var(--rule);border-radius:8px;font:inherit}
+.logper{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.logper button{border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 16px;min-height:42px;font:inherit;cursor:pointer}.logper button[aria-pressed=true]{background:#0b7285;color:#fff;border-color:#0b7285}.logper label{display:grid;gap:2px;font-size:13px}.logper input,.logf input,.logf select{min-height:42px;border:1px solid var(--rule);border-radius:8px;padding:6px 10px;font:inherit;background:var(--bg);color:var(--ink);min-width:0}
+.logf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.rep tr[data-who]{cursor:pointer}.rep tr[data-who]:hover td,.rep tr[data-who].on td{background:#e6f3f5}.rep td .lk{background:none;border:0;padding:0;font:inherit;font-weight:700;color:#0b6478;text-decoration:underline;cursor:pointer;text-align:start}.rep td .det{border:0;padding:0;margin-top:4px}.rep td .det summary{font-weight:400;font-size:13px;color:var(--mute)}.rep td .det ul{margin:4px 0 0;padding-inline-start:18px;font-size:13px}.rep .gone{color:#b3261e;font-size:12px;font-weight:700}
+@media(max-width:700px){.logf{grid-template-columns:minmax(0,1fr)}}
 .rep details{border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.rep summary{cursor:pointer;font-weight:700}
 .planbox{display:grid;gap:8px;border:2px solid #c9971c;border-radius:12px;padding:12px}.planbox small{color:var(--mute)}.planbox[hidden]{display:none}
 .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:28px 0 16px}.plans>div{border:2px solid currentColor;border-radius:16px;padding:16px 18px}.plans h3{margin:0 0 8px;font-size:22px}.plans ul{margin:0}
@@ -481,7 +484,7 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="card" aria-labelledby="cardName"></dialog>
 <dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="adForm" class="adform">
@@ -546,6 +549,11 @@ dialog{max-height:calc(100svh - 32px)}
 <div style="display:flex;align-items:center;gap:10px"><h3 id="picsT" style="margin:0;font-size:20px">صور الإعلان</h3><button type="button" class="btn ghost" data-picsclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <p style="margin:0;color:var(--mute);font-size:14px">أضف حتى 4 صور واحدة واحدة، واحذف ما لا تريده. الصور العرضية يظهر منها أول صورتين.</p>
 <div class="slots" id="e_slots"></div><button type="button" class="btn sea" id="e_save">حفظ الصور</button></div></dialog>
+<dialog id="logDlg" aria-labelledby="logT" style="max-width:min(1200px,calc(100vw - 24px));width:100%"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 id="logT" style="margin:0;font-size:22px">سجل المحلات المضافة</h3><button type="button" class="btn ghost" id="logCsv" style="margin-inline-start:auto;min-height:38px">تنزيل (Excel)</button><button type="button" class="btn ghost" data-logclose style="min-height:38px">إغلاق</button></div>
+<div class="logper" id="logPer" role="group" aria-label="الفترة"><button type="button" data-per="0">اليوم</button><button type="button" data-per="1">أمس</button><button type="button" data-per="7">آخر 7 أيام</button><button type="button" data-per="m">هذا الشهر</button><button type="button" data-per="all">كل الفترة</button>
+<label>من<input id="l_from" type="date"></label><label>إلى<input id="l_to" type="date"></label></div>
+<div id="logBody" class="rep" aria-live="polite"></div></div></dialog>
 <dialog id="repDlg" aria-labelledby="repT" style="max-width:min(1100px,calc(100vw - 24px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 id="repT" style="margin:0;font-size:22px">التقارير والحسابات</h3><button type="button" class="btn ghost" id="repCsv" style="margin-inline-start:auto;min-height:38px">تنزيل التقرير (Excel)</button><button type="button" class="btn ghost" data-repclose style="min-height:38px">إغلاق</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="display:grid;gap:4px">من<input id="r_from" type="date"></label><label style="display:grid;gap:4px">إلى<input id="r_to" type="date"></label>
@@ -1196,7 +1204,7 @@ async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.us
     if(isAdmin){canLinks=lv===1;if(!canLinks){const pr=await sb.rpc("my_permissions");canLinks=!pr.error&&(pr.data||[]).includes("LINKS")}}
     if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الموظفون والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الموظفون والصلاحيات»")}}
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
-  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=!canManage;if(isAdmin)loadStaff();render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
+  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=$("openLog").hidden=!canManage;if(isAdmin)loadStaff();render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 /* The public shop list is kept on the device, so the next visit can search all shops at once, even before the internet answers. */
 const COPY="gzdb1";
@@ -1548,22 +1556,25 @@ const DEPN={marketing:"التسويق",data_entry:"إدخال البيانات",
 async function loadStaff(){if(!sb)return;const r=await sb.rpc("directory_staff");STAFF=r.error?[]:(r.data||[]);fillMkt()}
 function fillMkt(){const el=$("b_mkt"),v=el.value;el.innerHTML='<option value="">— بدون مسوق —</option>'+STAFF.map(s=>`<option value="${esc(s.id)}">${esc(stName(s.id))}${depsOf(s).includes("marketing")?" — تسويق":""}</option>`).join("");el.value=v}
 async function allRows(q){let out=[];for(let f=0;;f+=1000){const{data,error}=await q().range(f,f+999);if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)return out}}
+/* The database keeps world time (UTC). People read Gaza time: the day and the clock of each entry. */
+const GZF=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Gaza",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const gz=at=>{const o=Object.fromEntries(GZF.formatToParts(new Date(at)).map(x=>[x.type,x.value])),h=+o.hour;return{d:`${o.year}-${o.month}-${o.day}`,t:`${h%12||12}:${o.minute} ${h<12?"ص":"م"}`}};
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const monthRange=k=>{const n=new Date(),a=new Date(n.getFullYear(),n.getMonth()+k,1),b=new Date(n.getFullYear(),n.getMonth()+k+1,0);return[ymd(a),ymd(b)]};
 async function openReports(){if(!canManage)return;const[a,b]=monthRange(0);if(!$("r_from").value){$("r_from").value=a;$("r_to").value=b}$("repDlg").showModal();await runReport()}
 async function runReport(){const from=$("r_from").value,to=$("r_to").value;if(!from||!to||to<from)return toast("اختر فترة صحيحة");
   const body=$("repBody");body.innerHTML="<p>جاري تحضير التقرير…</p>";
   try{if(!STAFF.length)await loadStaff();
-    const end=plus(to,1);
+    const end=plus(to,2),st=plus(from,-1);
     const[log,adds,pays,rt]=await Promise.all([
-      allRows(()=>sb.from("directory_log").select("*").gte("at",from).lt("at",end).order("at")),
+      allRows(()=>sb.from("directory_log").select("*").gte("at",st).lt("at",end).order("at")).then(l=>l.filter(x=>{const d=gz(x.at).d;return d>=from&&d<=to})),
       allRows(()=>sb.from("directory_log").select("staff,business_id").eq("action","add")),
       allRows(()=>sb.from("directory_payments").select("*").order("at")),
       sb.from("directory_pay_rates").select("*").eq("id",1).maybeSingle()]);
     if(rt.error)throw rt.error;RATES={...R0,...(rt.data?.rates||{})};const mpct=+(rt.data?.marketer_pct??33.33);
     REP={from,to,log,adds,pays,mpct};drawReport()}
   catch(e){console.error(e);body.innerHTML=/directory_(log|payments|pay_rates)|directory_staff|does not exist|schema cache/i.test(e.message||"")?"<p><b>التقارير تحتاج أمر Supabase الجديد.</b> شغّل ملف directory_staff_reports.sql ثم افتح التقارير مرة أخرى.</p>":"<p>تعذّر تحضير التقرير. حاول مرة أخرى.</p>"}}
-function calcReport(){const{from,to,log,adds,pays,mpct}=REP,inP=x=>{const d=x.at.slice(0,10);return d>=from&&d<=to};
+function calcReport(){const{from,to,log,adds,pays,mpct}=REP,inP=x=>{const d=gz(x.at).d;return d>=from&&d<=to};
   const addedBy={};adds.forEach(a=>{if(!addedBy[a.business_id])addedBy[a.business_id]=a.staff});
   const P=pays.filter(inP),first={};pays.forEach(p=>{if(!first[p.business_id])first[p.business_id]=p.id});
   const ent={},get=id=>ent[id]||(ent[id]={id,add:0,edit:0,main_photo:0,extra_photo:0,coll:0,items:[]});
@@ -1588,8 +1599,8 @@ function drawReport(){const c=calcReport(),{P}=c,sum=P.reduce((t,p)=>t+ +p.amoun
   <section><h4>المسوقون (نصيبهم ${c.mpct}% من أول اشتراك لكل محل، مرة واحدة)</h4><div class="tw"><table><thead><tr><th>المسوق</th><th>محلات منسوبة له</th><th>اشتراكات أولى في الفترة</th><th>مبلغها</th><th>نصيبه</th><th>كل التحصيل من محلاته</th></tr></thead><tbody>
   ${c.mk.map(m=>`<tr><td>${esc(stName(m.id))}</td><td class="n">${m.shops}</td><td class="n">${m.firstN}</td><td class="n">${money(m.firstSum)}</td><td class="n"><b>${money(m.share)}</b></td><td class="n">${money(m.allSum)}</td></tr>`).join("")||'<tr><td colspan="6">لا محلات منسوبة لمسوقين بعد.</td></tr>'}</tbody></table></div></section>
   <section><h4>سجل التحصيل في الفترة</h4><div class="tw"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>الاشتراك</th><th>المبلغ</th><th>المسوق</th><th>سجّله</th><th></th></tr></thead><tbody>
-  ${P.slice().reverse().map(p=>`<tr><td class="n">${esc(dmy(p.at.slice(0,10)))}</td><td>${esc(p.business_name||p.business_id)}${c.first[p.business_id]===p.id?' <small>(أول اشتراك)</small>':""}</td><td>${p.plan==="full"?"كامل":"عادي"}</td><td class="n">${money(+p.amount)}</td><td>${esc(stName(p.marketer))}</td><td>${esc(stName(p.collected_by))}</td><td><button type="button" class="btn ghost" data-paydel="${p.id}" style="min-height:32px;padding:0 10px">حذف</button></td></tr>`).join("")||'<tr><td colspan="7">لا تحصيل في هذه الفترة.</td></tr>'}</tbody></table></div></section>
-  <section><h4>تفاصيل إدخالات كل موظف</h4><div style="display:grid;gap:8px">${c.ent.map(e=>`<details><summary>${esc(stName(e.id))} — ${e.items.length} عملية</summary><div class="tw" style="margin-top:8px"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>العملية</th><th>العدد</th></tr></thead><tbody>${e.items.map(l=>`<tr><td class="n">${esc(dmy(l.at.slice(0,10)))} ${esc(l.at.slice(11,16))}</td><td>${esc(l.business_name||l.business_id)}</td><td>${ACTN[l.action]}</td><td class="n">${l.qty}</td></tr>`).join("")}</tbody></table></div></details>`).join("")||"<p>لا إدخالات.</p>"}</div></section>
+  ${P.slice().reverse().map(p=>`<tr><td class="n">${esc(dmy(gz(p.at).d))}</td><td>${esc(p.business_name||p.business_id)}${c.first[p.business_id]===p.id?' <small>(أول اشتراك)</small>':""}</td><td>${p.plan==="full"?"كامل":"عادي"}</td><td class="n">${money(+p.amount)}</td><td>${esc(stName(p.marketer))}</td><td>${esc(stName(p.collected_by))}</td><td><button type="button" class="btn ghost" data-paydel="${p.id}" style="min-height:32px;padding:0 10px">حذف</button></td></tr>`).join("")||'<tr><td colspan="7">لا تحصيل في هذه الفترة.</td></tr>'}</tbody></table></div></section>
+  <section><h4>تفاصيل إدخالات كل موظف</h4><div style="display:grid;gap:8px">${c.ent.map(e=>`<details><summary>${esc(stName(e.id))} — ${e.items.length} عملية</summary><div class="tw" style="margin-top:8px"><table><thead><tr><th>التاريخ</th><th>المحل</th><th>العملية</th><th>العدد</th></tr></thead><tbody>${e.items.map(l=>`<tr><td class="n">${esc(dmy(gz(l.at).d))} ${esc(gz(l.at).t)}</td><td>${esc(l.business_name||l.business_id)}</td><td>${ACTN[l.action]}</td><td class="n">${l.qty}</td></tr>`).join("")}</tbody></table></div></details>`).join("")||"<p>لا إدخالات.</p>"}</div></section>
   <section><h4>الأسعار والنسب</h4><div class="rates"><b>العملية</b><b>مدخل البيانات (₪)</b><b>المسوق (₪)</b>${rateRow("محل جديد","new")}${rateRow("تعديل بيانات","edit")}${rateRow("صورة رئيسية","main")}${rateRow("كل صورة إضافية","extra")}${rateRow("نسبة من تحصيل محلات أدخلها (%)","pct")}
   <span>نصيب المسوق من أول اشتراك (%)</span><input type="number" min="0" max="100" step="0.01" id="r_mpct" value="${c.mpct}" aria-label="نصيب المسوق من أول اشتراك"><span></span></div>
   <button type="button" class="btn sea" id="r_save" style="margin-top:10px;min-height:42px">حفظ الأسعار</button></section>`}
@@ -1600,8 +1611,52 @@ function repCsv(){if(!REP)return;const c=calcReport(),q=v=>`"${String(v??"").rep
   L.push(["المسوق","محلات منسوبة له","اشتراكات أولى","مبلغها","نصيبه","كل التحصيل من محلاته"]);
   c.mk.forEach(m=>L.push([stName(m.id),m.shops,m.firstN,m.firstSum,Math.round(m.share*100)/100,m.allSum]));L.push([]);
   L.push(["التاريخ","المحل","الاشتراك","المبلغ","المسوق","سجّله","أول اشتراك"]);
-  c.P.forEach(p=>L.push([p.at.slice(0,10),p.business_name||p.business_id,p.plan==="full"?"كامل":"عادي",+p.amount,stName(p.marketer),stName(p.collected_by),c.first[p.business_id]===p.id?"نعم":""]));
+  c.P.forEach(p=>L.push([gz(p.at).d,p.business_name||p.business_id,p.plan==="full"?"كامل":"عادي",+p.amount,stName(p.marketer),stName(p.collected_by),c.first[p.business_id]===p.id?"نعم":""]));
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=`تقرير الدليل ${REP.from} - ${REP.to}.csv`;a.click()}
+/* ---------- Log of added shops: when, who entered it, which marketer (managers only) ---------- */
+let LOGR=null,LF={who:"",kind:"",q:""};
+const GONE="?";/* entered before the log began: the person is not recorded */
+/* A shop's own code holds the moment it was made, so shops older than the log still have their time. */
+const idTime=id=>{const m=/^n([a-z0-9]{8})[a-z0-9]{1,4}$/.exec(id);if(!m)return null;const t=parseInt(m[1],36);return t>Date.UTC(2026,8,1)&&t<Date.now()+864e5?new Date(t).toISOString():null};
+async function openLog(){if(!canManage)return;LF={who:"",kind:"",q:""};$("logDlg").showModal();$("logBody").innerHTML="<p>جارٍ تحضير السجل…</p>";
+  try{const[log,biz]=await Promise.all([allRows(()=>sb.from("directory_log").select("*").order("id")),allRows(()=>sb.from("directory_businesses").select("*").order("id")),STAFF.length?0:loadStaff()]);
+    const B=new Map(biz.map(b=>[b.id,b])),ops={},rows=[],seen=new Set();log.forEach(l=>(ops[l.business_id]=ops[l.business_id]||[]).push(l));
+    const row=(id,at,by,name)=>{seen.add(id);const b=B.get(id);rows.push({id,at,...gz(at),by:by||GONE,name:b?.name||name||id,mk:b?.marketer||"",cat:b?.cat,sub:b?.sub||"",gov:b?.gov,phone:b?.phone||"",gone:!b||b.hidden,paid:b&&(b.paid_until||"")>=today()?b.plan:"",until:b?.paid_until||"",pics:(OVR[id]?1:0)+(EXTRA[id]||[]).length,ops:ops[id]||[]})};
+    log.forEach(l=>{if(l.action==="add"&&!seen.has(l.business_id))row(l.business_id,l.at,l.staff,l.business_name)});
+    biz.forEach(b=>{if(!seen.has(b.id)){const t=idTime(b.id);if(t)row(b.id,t,null,b.name)}});
+    LOGR=rows.sort((a,b)=>b.at<a.at?-1:1);setPer("m")}
+  catch(e){console.error(e);$("logBody").innerHTML="<p>تعذّر تحضير السجل. تأكد من الإنترنت ثم افتحه مرة أخرى.</p>"}}
+function setPer(k){const t=gz(new Date().toISOString()).d,[a,b]=k==="0"?[t,t]:k==="1"?[plus(t,-1),plus(t,-1)]:k==="7"?[plus(t,-6),t]:k==="m"?[t.slice(0,8)+"01",t]:[LOGR.length?LOGR[LOGR.length-1].d:t,t];
+  $("l_from").value=a;$("l_to").value=b;$("logPer").querySelectorAll("[data-per]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.per===k));drawLog()}
+const whoN=id=>id===GONE?"غير مسجّل (قبل بدء السجل)":stName(id);
+function logCalc(){const a=$("l_from").value,b=$("l_to").value,per=LOGR.filter(x=>x.d>=a&&x.d<=b),P={};
+  const g=id=>P[id]||(P[id]={id,ent:0,mk:0,both:0,gone:0,pics:0,paid:0,last:""});
+  per.forEach(x=>{const e=g(x.by);if(x.gone){e.gone++;return}e.ent++;if(x.pics)e.pics++;if(x.at>e.last)e.last=x.at;
+    if(x.mk){const m=g(x.mk);m.mk++;if(x.paid)m.paid++;if(x.mk===x.by)m.both++;if(x.at>m.last)m.last=x.at}});
+  const q=norm(LF.q),rows=per.filter(x=>(!LF.who||(LF.kind==="mk"?x.mk===LF.who:LF.kind==="ent"?x.by===LF.who:x.by===LF.who||x.mk===LF.who))&&(LF.kind!=="nomk"||(!x.mk&&!x.gone))&&(!q||norm(x.name).includes(q)||x.phone.includes(q)));
+  return{per,live:per.filter(x=>!x.gone),people:Object.values(P).sort((a,b)=>(a.id===GONE)-(b.id===GONE)||(b.ent+b.mk)-(a.ent+a.mk)),rows}}
+const catN=x=>(catBy[x.cat]?.n||"—")+(x.sub?" ← "+x.sub:"");
+function drawLog(){if(!LOGR)return;const c=logCalc();
+  $("logBody").innerHTML=`<div class="cards"><div>محلات أُضيفت<b>${c.live.length}</b></div><div>لها مسوق<b>${c.live.filter(x=>x.mk).length}</b></div><div>بدون مسوق<b>${c.live.filter(x=>!x.mk).length}</b></div><div>أُضيفت ثم حُذفت<b>${c.per.length-c.live.length}</b></div></div>
+  <section><h4>كم ملفاً لكل شخص</h4><div class="tw"><table><thead><tr><th>الشخص</th><th>القسم</th><th>ملفات إدخال</th><th>ملفات تسويق</th><th>منها أدخلها وسوّقها بنفسه</th><th>إدخالات بصور</th><th>تسويقه باشتراك سارٍ</th><th>إدخالات حُذفت</th><th>آخر محل</th></tr></thead><tbody>
+  ${c.people.map(p=>`<tr data-who="${esc(p.id)}" tabindex="0"${LF.who===p.id?' class="on"':""}><td><b>${esc(whoN(p.id))}</b></td><td>${esc(p.id===GONE?"—":depNames(p.id)||"—")}</td><td class="n"><b>${p.ent}</b></td><td class="n"><b>${p.mk}</b></td><td class="n">${p.both}</td><td class="n">${p.pics}</td><td class="n">${p.paid}</td><td class="n">${p.gone}</td><td class="n">${p.last?esc(dmy(gz(p.last).d)+" "+gz(p.last).t):"—"}</td></tr>`).join("")||'<tr><td colspan="9">لا إضافات في هذه الفترة.</td></tr>'}</tbody></table></div><p class="fine" style="margin:6px 0 0">اضغط على اسم الشخص لترى محلاته بالتفصيل. المحل الذي أدخله شخص وسوّقه آخر يُحسب لكل واحد في خانته.</p></section>
+  <section><h4 id="logList">المحلات بالتفصيل (<span id="logN"></span>)</h4><div class="logf"><select id="l_who" aria-label="الشخص"><option value="">كل الأشخاص</option>${c.people.map(p=>`<option value="${esc(p.id)}"${LF.who===p.id?" selected":""}>${esc(whoN(p.id))}</option>`).join("")}${LF.who&&!c.people.some(p=>p.id===LF.who)?`<option value="${esc(LF.who)}" selected>${esc(whoN(LF.who))}</option>`:""}</select>
+  <select id="l_kind" aria-label="نوع الملف">${[["","إدخال وتسويق"],["ent","ملفات الإدخال فقط"],["mk","ملفات التسويق فقط"],["nomk","محلات بدون مسوق"]].map(([v,t])=>`<option value="${v}"${LF.kind===v?" selected":""}>${t}</option>`).join("")}</select><input id="l_q" type="search" placeholder="اسم المحل أو رقمه" aria-label="بحث في السجل" value="${esc(LF.q)}"></div><div class="tw" id="logTab"></div></section>`;drawLogRows(c.rows)}
+function drawLogRows(rows){$("logN").textContent=rows.length;
+  $("logTab").innerHTML=`<table><thead><tr><th>التاريخ والوقت</th><th>المحل</th><th>القسم</th><th>المحافظة</th><th>أدخله</th><th>المسوق</th><th>الصور</th><th>الاشتراك</th></tr></thead><tbody>${rows.map(x=>`<tr><td class="n">${esc(dmy(x.d))}<br>${esc(x.t)}</td><td>${x.gone?`${esc(x.name)} <span class="gone">محذوف</span>`:`<button type="button" class="lk" data-logopen="${esc(x.id)}">${esc(x.name)}</button>`}${x.phone?`<br><bdi dir="ltr">${esc(fmtPhone(x.phone))}</bdi>`:""}${x.ops.length?`<details class="det"><summary>كل ما جرى عليه (${x.ops.length})</summary><ul>${x.ops.map(l=>`<li>${esc(dmy(gz(l.at).d))} ${esc(gz(l.at).t)} — ${ACTN[l.action]}${l.qty>1?" ("+l.qty+")":""} — ${esc(stName(l.staff))}</li>`).join("")}</ul></details>`:""}</td><td>${esc(catN(x))}</td><td>${esc(govBy[x.gov]?.n||"—")}</td><td>${esc(whoN(x.by))}</td><td>${x.mk?esc(stName(x.mk)):'<span class="gone">بدون مسوق</span>'}</td><td class="n">${x.pics}</td><td>${x.paid?(x.paid==="full"?"كامل":"عادي")+" حتى "+esc(dmy(x.until)):"مجاني"}</td></tr>`).join("")||'<tr><td colspan="8">لا محلات بهذا الاختيار.</td></tr>'}</tbody></table>`}
+function logCsv(){if(!LOGR)return;const c=logCalc(),q=v=>{let t=String(v??"");if(/^[=+@-]/.test(t))t="'"+t;return`"${t.replace(/"/g,'""')}"`},L=[[`سجل المحلات المضافة من ${$("l_from").value} إلى ${$("l_to").value}`],[],["الشخص","القسم","ملفات إدخال","ملفات تسويق","أدخلها وسوّقها بنفسه","إدخالات حُذفت"]];
+  c.people.forEach(p=>L.push([whoN(p.id),p.id===GONE?"":depNames(p.id),p.ent,p.mk,p.both,p.gone]));L.push([],["التاريخ","الوقت","المحل","الهاتف","القسم","المحافظة","أدخله","المسوق","الصور","الاشتراك","الحالة"]);
+  c.rows.forEach(x=>L.push([x.d,x.t,x.name,x.phone?fmtPhone(x.phone):"",catN(x),govBy[x.gov]?.n||"",whoN(x.by),x.mk?stName(x.mk):"",x.pics,x.paid?(x.paid==="full"?"كامل":"عادي"):"مجاني",x.gone?"محذوف":""]));
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+L.map(r=>r.map(q).join(",")).join("\r\n")],{type:"text/csv;charset=utf-8"}));a.download=`سجل المحلات ${$("l_from").value} - ${$("l_to").value}.csv`;a.click()}
+$("openLog").addEventListener("click",openLog);$("logCsv").addEventListener("click",logCsv);
+["l_from","l_to"].forEach(i=>$(i).addEventListener("change",()=>{if(!$("l_from").value||!$("l_to").value)return;$("logPer").querySelectorAll("[data-per]").forEach(x=>x.setAttribute("aria-pressed","false"));drawLog()}));
+$("logDlg").addEventListener("click",e=>{const t=e.target;if(t.closest("[data-logclose]"))return $("logDlg").close();
+  const p=t.closest("[data-per]");if(p&&LOGR)return setPer(p.dataset.per);
+  const o=t.closest("[data-logopen]");if(o){e.stopPropagation();return openCard(o.dataset.logopen)}
+  const w=t.closest("tr[data-who]");if(w){LF.who=LF.who===w.dataset.who?"":w.dataset.who;LF.kind="";drawLog();$("logList").scrollIntoView({block:"start",behavior:"smooth"})}});
+$("logDlg").addEventListener("keydown",e=>{const w=e.target.closest("tr[data-who]");if(w&&e.key==="Enter")w.click()});
+$("logDlg").addEventListener("change",e=>{if(e.target.id==="l_who"){LF.who=e.target.value;drawLog()}if(e.target.id==="l_kind"){LF.kind=e.target.value;if(LF.kind==="nomk")LF.who="";drawLog()}});
+$("logDlg").addEventListener("input",e=>{if(e.target.id==="l_q"){LF.q=e.target.value;drawLogRows(logCalc().rows)}});
 $("openReports").addEventListener("click",openReports);$("r_go").addEventListener("click",runReport);
 $("r_this").addEventListener("click",()=>{[$("r_from").value,$("r_to").value]=monthRange(0);runReport()});
 $("r_last").addEventListener("click",()=>{[$("r_from").value,$("r_to").value]=monthRange(-1);runReport()});
