@@ -200,6 +200,8 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .pickbox select,.hrs select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}
 .pthumb{width:56px;height:42px;border-radius:8px;overflow:hidden;flex:none;display:block}.pthumb img,.pthumb svg{width:100%;height:100%;object-fit:contain;display:block;background:#f3efe8}
 .hrs{display:grid;gap:4px}#f_rep,#f_lay,.adrow .rep{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.adrow .rep{padding:4px 6px;font-size:13px;min-height:36px}.dmy{display:flex;gap:6px;align-items:center}.dmy select{border:1px solid var(--rule);border-radius:10px;padding:9px 8px;font:inherit;font-size:15px;background:var(--bg);color:var(--ink)}.dmy b{color:var(--mute)}.hh{display:grid;gap:2px;font-size:13px;color:var(--mute)}
+.offer{display:grid;gap:8px;border:2px solid #c9971c;border-radius:12px;padding:12px;background:#fff8e6;color:#2a1d00}.offer .tg{justify-self:start;background:#b3261e;color:#fff;font-weight:700;border-radius:999px;padding:2px 14px;font-size:14px}.offer img{width:100%;max-height:420px;object-fit:contain;border-radius:8px;background:#fff}.offer p{margin:0;white-space:pre-line;font-weight:700}.offer small{color:#5c4a1c}.otag{display:inline-block;vertical-align:middle;background:#b3261e;color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:1px 10px}
+.fowr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:1px solid var(--rule);border-radius:10px;padding:8px 12px}.fowr .btn{min-height:38px}.fowr>span:first-child{flex:1;min-width:150px}.fowr small{color:var(--mute);display:block}
 .follow{display:grid;gap:8px;border:1px solid var(--rule);border-radius:12px;padding:12px;background:var(--bg)}.follow b{font-size:15px}.follow small{color:var(--mute);font-size:13px}.follow .fr{display:flex;gap:8px;flex-wrap:wrap}.follow input[type=tel]{flex:1;min-width:150px;border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;min-height:44px;background:#fff;color:var(--ink)}.follow label{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mute)}.follow input[type=checkbox]{width:20px;height:20px;flex:none}
 .adform textarea{border:2px dashed var(--rule);border-radius:10px;padding:10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:84px;resize:vertical;font-family:inherit}.adform textarea.over{border-color:var(--sea,#0b7285);background:rgba(11,114,133,.08)}.adform textarea:focus-visible{outline:3px solid var(--sea,#0b7285)}
 .adform input,.adform select{border:1px solid var(--rule);border-radius:10px;padding:9px 10px;font-size:16px;background:var(--bg);color:var(--ink);min-height:44px}
@@ -465,7 +467,7 @@ dialog{max-height:calc(100svh - 32px)}
       <div class="plans">
         <div><h3>مجاناً</h3><ul><li>اسم المحل</li><li>رقم الجوال</li><li>العنوان</li><li>ظهور في البحث</li><li>بدون صور</li></ul></div>
         <div><h3>اشتراك عادي<br><small>30 ₪ شهرياً</small></h3><ul><li>كل ما في المجاني، ومعه:</li><li>الصورة الرئيسية للمحل</li><li>موقعه على الخريطة وساعات العمل</li><li>روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li></ul></div>
-        <div><h3>اشتراك كامل<br><small>50 ₪ شهرياً</small></h3><ul><li>كل ما في الاشتراك العادي، ومعه:</li><li>معرض من 10 صور إضافية لمحلك ومنتجاتك</li><li>خانة «تابع عروض هذا المحل» ليتابعك زبائنك</li></ul></div>
+        <div><h3>اشتراك كامل<br><small>50 ₪ شهرياً</small></h3><ul><li>كل ما في الاشتراك العادي، ومعه:</li><li>معرض من 10 صور إضافية لمحلك ومنتجاتك</li><li>عروضك تظهر في بطاقتك، ونرسلها على واتساب للزبائن الذين يتابعون محلك</li></ul></div>
       </div>
       <p class="fine">الاشتراك العادي 30 ₪ شهرياً (1 ₪ في اليوم)، والكامل 50 ₪ شهرياً، بدون عقود طويلة.</p>
       <a class="btn wa" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%202027">احجز لمتجرك عبر واتساب</a>
@@ -484,7 +486,7 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="card" aria-labelledby="cardName"></dialog>
 <dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openFol" hidden>المتابعون</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="adForm" class="adform">
@@ -567,6 +569,16 @@ dialog{max-height:calc(100svh - 32px)}
 <div class="logper" id="logPer" role="group" aria-label="الفترة"><button type="button" data-per="0">اليوم</button><button type="button" data-per="1">أمس</button><button type="button" data-per="7">آخر 7 أيام</button><button type="button" data-per="m">هذا الشهر</button><button type="button" data-per="all">كل الفترة</button>
 <label>من<input id="l_from" type="date"></label><label>إلى<input id="l_to" type="date"></label></div>
 <div id="logBody" class="rep" aria-live="polite"></div></div></dialog>
+<dialog id="offDlg" aria-labelledby="offT" style="max-width:min(520px,calc(100vw - 32px));width:100%"><form id="offForm" class="adform" style="padding:20px;grid-template-columns:minmax(0,1fr)">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="offT" style="margin:0;font-size:22px">عرض جديد</h3><button type="button" class="btn ghost" data-offclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<b id="o_biz"></b>
+<label>تفاصيل العرض<textarea id="o_body" rows="3" minlength="3" maxlength="400" required placeholder="مثلاً: خصم 20% على الكنافة يومي الخميس والجمعة"></textarea></label>
+<label>العرض سارٍ حتى تاريخ<input id="o_end" type="date" required></label>
+<div class="pbox"><div class="ph"><b>صورة العرض (إن وُجدت)</b></div><div class="ps" id="o_pic" tabindex="0"></div></div>
+<button type="submit" class="btn sea" id="o_save">نشر العرض</button></form></dialog>
+<dialog id="folDlg" aria-labelledby="folT" style="max-width:min(760px,calc(100vw - 24px));width:100%"><div style="padding:20px;display:grid;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><h3 id="folT" style="margin:0;font-size:22px">المتابعون</h3><button type="button" class="btn ghost" data-folclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
+<div id="folBody" style="display:grid;gap:10px" aria-live="polite"></div></div></dialog>
 <dialog id="repDlg" aria-labelledby="repT" style="max-width:min(1100px,calc(100vw - 24px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><h3 id="repT" style="margin:0;font-size:22px">التقارير والحسابات</h3><button type="button" class="btn ghost" id="repCsv" style="margin-inline-start:auto;min-height:38px">تنزيل التقرير (Excel)</button><button type="button" class="btn ghost" data-repclose style="min-height:38px">إغلاق</button></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><label style="display:grid;gap:4px">من<input id="r_from" type="date"></label><label style="display:grid;gap:4px">إلى<input id="r_to" type="date"></label>
@@ -954,13 +966,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo", "N_0JWU58npo"], "market": ["2Vl1JZFmtOw", "qKvcBU3-q_E", "EJNR0CJMaU8", "8ZUcq8z2SMM", "H6JDMQ0ym8k"], "fashion": ["MHN96iFvKIU", "JA6puEzNt5g", "aJe1a2ZpubA", "9WEShb3-l7U", "LxgOZ6n5-4g"], "mobile": ["ZvhZBzwmLic", "OuKBpYTWLu4", "Hqk5hcD0QF4", "MKSh191933w", "AzYcjEE3mw0"], "health": ["tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI"], "build": ["t5YUoHW6zRo", "Ybxh0KVEI-k", "BLw1hVxlKlQ", "wYKgV2SZMc8", "OIfFRthAASc"], "home": ["1E8DirSjzR4", "FCS0s2hr-AE", "BfMkZhs2El8", "c0JoR_-2x3E", "nixb-gHNgkU"], "beauty": ["BBGyxhtPpC0", "k6RsU8om2UE", "OOKPHqAICKA", "cSb1Bm5ZAxk", "EW_rqoSdDes"], "cars": ["XP8o9_Arwqg", "iFQpqbLMOFU", "rU_bvNfr8pQ", "XP8o9_Arwqg", "iFQpqbLMOFU"], "crafts": ["WWLuyDP3t1U", "iEW3iKU9geI", "gJWlckmTeYc", "XfpcUoV49MY", "ILBrHd6PFJA"], "edu": ["z3SEWxnEu3Q", "RBxh2DjoQWY", "ggeZ9oyI-PE", "Cfpsdc11YVc", "6pIde2VxHqQ"], "office": ["5Tebpx2JEr4", "G7Ta6kIv6qU", "2cWK8EW4fRw", "I8sWaXL5ezo", "33vCWwFP_R4"]};
 /* Golden pen: the general manager (ADMIN account of أفراح غزة) replaces a shop's photo. Photos are kept in Supabase. */
 const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
-const OVR={},EXTRA={};let sb=null,isAdmin=false,adminId=null;
+const OVR={},EXTRA={};let OFFERS=[],offReady=false;let sb=null,isAdmin=false,adminId=null;
 /* The shop's place on the company platforms: shown only to the general manager and whoever he gives «رابط الدليل والمنصات». */
 let canLinks=false,cardId=null;
 const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
 /* The main photo shows to visitors only for subscribers (regular or full), and on «مثال» example cards. Free listings: name, phone and address only. */
 /* «مثال 3»: real shops collected from Facebook, waiting for a check with their owners; their own photos show. */
 const demoOnly=b=>b.sample&&!b.afrah&&!b.grp;
+/* Running offers of a shop. Only a full subscription shows them. */
+const offersOf=b=>!b.full||b.sample?[]:OFFERS.filter(o=>o.business_id===b.id&&!o.stopped&&o.starts_on<=today()&&o.ends_on>=today()).slice(0,3);
 const showPic=b=>!!(OVR[b.id]||b.img)&&!demoOnly(b)&&(b.paid||!!b.sample);
 const pic=(b,w,alt="")=>{const u=photoUrl(b,w);return u?`<img loading="lazy" referrerpolicy="no-referrer" alt="${esc(alt)}" src="${esc(u)}" data-fb="${b.id}">`:front(b)};
 /* «مثال 2»: shops moved over by the link with the Be Online platforms, waiting for their owners' approval (shown on both sides). */
@@ -1115,7 +1129,7 @@ function drawMap(){
   if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
 const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
-function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${showPic(b)?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${showPic(b)?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${showPic(b)?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${showPic(b)?`<span class="thumb">${pic(b,240)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${offersOf(b).length?' <span class="otag">عرض</span>':""}${!showPic(b)&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
   const wa=/^05\d{8}$/.test(b.phone||"")?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
@@ -1127,7 +1141,7 @@ function openCard(id){
   const gal=b.full?[showPic(b)?photoUrl(b,800):null,...(EXTRA[b.id]||(b.imgs||[]).slice(1))].filter(Boolean).slice(0,11):[];
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
   $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${showPic(b)?`<div class="shot">${pic(b,800,"صورة "+b.name)}${badge(b,"صورة مثال")}${pen(b)}</div>`:gal.length?`<div class="shot"><img alt="${esc("صورة "+b.name)}" referrerpolicy="no-referrer" src="${esc(gal[0])}"></div>`:""}${gal.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${gal.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!showPic(b)&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3></div>
-  <div class="card-body"><dl style="margin:0;display:grid;gap:8px">
+  <div class="card-body">${offersOf(b).map(o=>`<div class="offer"><span class="tg">عرض</span>${o.image_url?`<img alt="${esc("صورة عرض "+b.name)}" referrerpolicy="no-referrer" src="${esc(o.image_url)}">`:""}<p>${esc(o.body)}</p><small>العرض سارٍ حتى ${esc(dmy(o.ends_on))}</small>${isAdmin?`<button type="button" class="btn ghost" data-offstop="${esc(o.id)}">إنهاء العرض الآن</button>`:""}</div>`).join("")}<dl style="margin:0;display:grid;gap:8px">
   ${b.phone?`<div class="row"><dt>الهاتف</dt><dd><span class="phone">${fmtPhone(b.phone)}</span></dd></div>`:""}
   <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>${b.paid&&squareOf(b)?`<div class="row"><dt>المربع</dt><dd>${esc(sqName(squareOf(b)))} <small style="color:var(--mute)">(تقريبي)</small></dd></div>`:""}
   ${b.paid&&b.hours?`<div class="row"><dt>ساعات العمل</dt><dd>${esc(b.hours)}</dd></div>`:""}</dl>
@@ -1137,7 +1151,7 @@ function openCard(id){
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button><button type="button" class="btn ghost" data-link="${b.id}">نسخ رابط هذا المحل</button></div>
   ${b.sample||!b.full?"":`<form class="follow" data-follow="${b.id}"><b>تابع عروض هذا المحل</b><small>اترك رقم واتساب ليصلك جديد عروض «${esc(b.name)}» فقط. لا نشارك رقمك مع أحد، ويمكنك طلب الحذف في أي وقت.</small><div class="fr"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" aria-label="رقم واتساب" required><button type="submit" class="btn sea">تابع العروض</button></div><label><input type="checkbox" required> أوافق على أن يراسلني الدليل أو المحل بعروضه على واتساب</label></form>`}
   ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${demoOnly(b)?"":`<button type="button" class="btn sea" data-bizbranch="${b.id}">＋ إضافة فرع لهذا المحل</button>`}${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${b.db&&b.sample&&b.grp&&!b.afrah?`<button type="button" class="btn sea" data-bizok="${b.id}">البيانات صحيحة: إلغاء «${mlab(b)}»</button>`:""}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${demoOnly(b)?"":`<button type="button" class="btn sea" data-bizbranch="${b.id}">＋ إضافة فرع لهذا المحل</button>`}${b.db&&b.full&&!b.sample?`<button type="button" class="btn sea" data-offnew="${b.id}">＋ عرض جديد</button>`:""}${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${b.db&&b.sample&&b.grp&&!b.afrah?`<button type="button" class="btn sea" data-bizok="${b.id}">البيانات صحيحة: إلغاء «${mlab(b)}»</button>`:""}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك، وخانة ليتابع زبائنك عروضك، بالاشتراك الكامل.":"اشترك لتظهر صورة محلك وموقعه على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة${canLinks?` من موقع ${esc(b.plat||"أفراح غزة")}`:""} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample&&b.grp?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">البيانات ${b.fb?"منقولة من صفحة المحل على فيسبوك، وهي ":""}قيد المراجعة مع صاحب المحل.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   cardId=id;if(!$("card").open)$("card").showModal();if(b.paid&&hasLoc(b))cardMap(b);
@@ -1239,7 +1253,8 @@ async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.us
     if(isAdmin){canLinks=lv===1;if(!canLinks){const pr=await sb.rpc("my_permissions");canLinks=!pr.error&&(pr.data||[]).includes("LINKS")}}
     if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الموظفون والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الموظفون والصلاحيات»")}}
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
-  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=$("openLog").hidden=!canManage;if(isAdmin)loadStaff();render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
+  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=$("openLog").hidden=$("openFol").hidden=!canManage;if(isAdmin)loadStaff();render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
+async function loadOffers(){if(!sb)return;const{data,error}=await sb.from("directory_offers").select("*").order("created_at",{ascending:false}).limit(1000);offReady=!error;if(!error)OFFERS=(data||[]).filter(o=>!o.image_url||/^https:\/\//i.test(o.image_url))}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 /* The public shop list is kept on the device, so the next visit can search all shops at once, even before the internet answers. */
 const COPY="gzdb1";
@@ -1254,7 +1269,7 @@ async function initSupa(){
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
   const photos=async()=>{let ph=await sb.from("directory_photos").select("business_id,url,extra");if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
   (ph.data||[]).forEach(r=>{if(r.url)OVR[r.business_id]=r.url;if(Array.isArray(r.extra)&&r.extra.length)EXTRA[r.business_id]=r.extra.filter(u=>/^https:\/\//i.test(u))})};
-  await Promise.all([photos().catch(()=>{}),loadAfrah(),loadEntries().then(ok=>{loadFail=!ok},()=>{loadFail=true})]);
+  await Promise.all([photos().catch(()=>{}),loadOffers().catch(()=>{}),loadAfrah(),loadEntries().then(ok=>{loadFail=!ok},()=>{loadFail=true})]);
   loading=false;render();if(!sug.hidden)drawSug();openTarget();
   if(loadFail)retryLoad(4000);else saveCopy();
   await checkAdmin();await loadAds();
@@ -1599,12 +1614,13 @@ function fillPS(b){const real=b&&!demoOnly(b);PS.length=0;PS[0]={url:real?(OVR[b
   PS0=PS.map(x=>x.url);psAt=PS[0].url?Math.max(1,PS.findIndex((x,i)=>i&&!x.url)):0;if(psAt<0)psAt=1;drawPS();syncFb()}
 const setPS=(i,blob)=>{PS[i]={blob,prev:URL.createObjectURL(blob),url:null};psAt=PS.findIndex((x,k)=>k>i&&!x.url&&!x.blob);if(psAt<0)psAt=i;drawPS()};
 const NOFETCH="فيسبوك لم يسمح بسحب هذه الصورة مباشرة: اضغط عليها بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V)";
-async function takePS(i,dt){const f=[...(dt.files||[])].find(f=>/^image\//.test(f.type));if(f)return setPS(i,f);
+async function takePS(i,dt){const b=await picFrom(dt);if(b)setPS(i,b)}
+async function picFrom(dt){const f=[...(dt.files||[])].find(f=>/^image\//.test(f.type));if(f)return f;
   const h=dt.getData("text/html")||"",m=h.match(/<img[^>]+src=["']([^"']+)/i);
   let u=m?m[1].replace(/&amp;/g,"&"):(dt.getData("text/uri-list")||dt.getData("text/plain")||"").split(/\s+/).find(x=>/^https?:\/\//i.test(x));
-  if(!u)return toast("لم أجد صورة فيما سحبته أو نسخته");
+  if(!u){toast("لم أجد صورة فيما سحبته أو نسخته");return null}
   toast("جاري جلب الصورة…");
-  try{const r=await fetch(u,{mode:"cors",referrerPolicy:"no-referrer"});const blob=await r.blob();if(!r.ok||!/^image\//.test(blob.type))throw 0;setPS(i,blob);toast("تمت إضافة الصورة")}catch{toast(NOFETCH)}}
+  try{const r=await fetch(u,{mode:"cors",referrerPolicy:"no-referrer"});const blob=await r.blob();if(!r.ok||!/^image\//.test(blob.type))throw 0;toast("تمت إضافة الصورة");return blob}catch{toast(NOFETCH);return null}}
 const psBox=$("w_photos");
 psBox.addEventListener("click",async e=>{const rm=e.target.closest("[data-psrm]");if(rm){PS[+rm.dataset.psrm]={url:null};drawPS();return}
   const dev=e.target.closest("[data-psdev]"),el=e.target.closest(".ps");if(!el)return;psAt=+el.dataset.ps;drawPS();
@@ -1628,6 +1644,59 @@ async function savePS(id){const urls=[];
   if(r.error)throw r.error;
   if(mainCh){if(main)OVR[id]=main;else delete OVR[id]}if(exCh&&!fail)EXTRA[id]=extra;
   PS0=PS.map(x=>x.url);return fail}
+/* ---------- Offers: a shop's offer with its last day, shown on its card ---------- */
+let offFor=null,offPic=null;
+const OFFSQL="شغّل ملف 035 في قاعدة البيانات أولاً";
+const drawOffPic=()=>{$("o_pic").innerHTML=offPic?`<img alt="" src="${offPic.src}"><button type="button" class="rm" data-orm aria-label="إزالة الصورة">×</button>`:`<span><b>صورة العرض</b><br><small>اسحب هنا أو الصق</small><br><button type="button" class="dev" data-odev>من الجهاز</button></span>`};
+const setOffPic=f=>{if(f){offPic={blob:f,src:URL.createObjectURL(f)};drawOffPic()}};
+function openOffer(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!offReady)return toast(OFFSQL);
+  offFor=id;offPic=null;$("offForm").reset();$("o_biz").textContent=b.name;$("o_end").min=today();$("o_end").value=plus(today(),6);drawOffPic();if($("card").open)$("card").close();$("offDlg").showModal()}
+$("o_pic").addEventListener("click",async e=>{if(e.target.closest("[data-orm]")){offPic=null;drawOffPic()}else if(e.target.closest("[data-odev]"))setOffPic(await pickOne());else $("o_pic").focus()});
+$("offDlg").addEventListener("dragover",e=>e.preventDefault());$("offDlg").addEventListener("drop",async e=>{if(e.target.closest("textarea"))return;e.preventDefault();setOffPic(await picFrom(e.dataTransfer))});
+document.addEventListener("paste",async e=>{if(!$("offDlg").open||e.target.closest?.("input,textarea")&&![...(e.clipboardData?.files||[])].length)return;e.preventDefault();setOffPic(await picFrom(e.clipboardData))});
+document.querySelector("[data-offclose]").addEventListener("click",()=>$("offDlg").close());
+$("offForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin||!offFor)return;const body=$("o_body").value.trim(),end=$("o_end").value;
+  if(body.length<3)return toast("اكتب تفاصيل العرض");if(!isDate(end)||end<today())return toast("تاريخ انتهاء العرض قبل اليوم");
+  const id=offFor;$("o_save").disabled=true;
+  try{let url=null;if(offPic){toast("جاري رفع الصورة…");const path=`${adminId}/directory/offer-${id}-${Date.now()}.jpg`,up=await sb.storage.from("banners").upload(path,await compress(offPic.blob),{contentType:"image/jpeg"});if(up.error)throw up.error;url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl}
+    const{error}=await sb.from("directory_offers").insert({business_id:id,body,image_url:url,starts_on:today(),ends_on:end});if(error)throw error;
+    $("offDlg").close();await loadOffers();render();
+    if(canManage){toast("نُشر العرض. أرسله الآن للمتابعين");openFol(id)}else{toast("نُشر العرض، والمدير يرسله للمتابعين");openCard(id)}}
+  catch(err){console.error(err);dbErr(err,"تعذّر نشر العرض")}finally{$("o_save").disabled=false}});
+document.addEventListener("click",async e=>{const n=e.target.closest("[data-offnew]"),s=e.target.closest("[data-offstop]");if(n)return openOffer(n.dataset.offnew);if(!s||!isAdmin)return;
+  if(!confirm("إنهاء هذا العرض الآن؟ لن يظهر للزوار بعدها."))return;const o=OFFERS.find(x=>x.id===s.dataset.offstop);s.disabled=true;
+  const{error}=await sb.from("directory_offers").update({stopped:true}).eq("id",s.dataset.offstop);if(error){s.disabled=false;return dbErr(error,"تعذّر إنهاء العرض")}
+  await loadOffers();render();toast("انتهى العرض");if(o&&$("card").open)openCard(o.business_id)});
+/* ---------- Followers (managers): who follows each shop, and sending an offer by WhatsApp one by one ---------- */
+let FOL=[],SENT=new Set(),folBiz=null,folOff="",folMsg="";
+const offMsg=(b,o)=>`مرحباً، عرض جديد من «${b.name}»:\n${o.body}\nالعرض سارٍ حتى ${dmy(o.ends_on)}\nالتفاصيل: ${location.origin+location.pathname}#b-${encodeURIComponent(b.id)}\n\nوصلتك هذه الرسالة لأنك تتابع عروض المحل في دليل قطاع غزة التجاري 2027. لإيقافها أرسل: إيقاف`;
+async function openFol(id=null){if(!canManage)return;if(!offReady)return toast(OFFSQL);folBiz=id;folOff="";$("folBody").innerHTML="<p>جارٍ تحضير القائمة…</p>";if(!$("folDlg").open)$("folDlg").showModal();
+  try{const[f,s]=await Promise.all([allRows(()=>sb.from("directory_followers").select("*").order("id")),allRows(()=>sb.from("directory_offer_sends").select("offer_id,follower_id").order("offer_id").order("follower_id")),loadOffers()]);
+    FOL=f;SENT=new Set(s.map(x=>x.offer_id+"|"+x.follower_id));drawFol()}
+  catch(e){console.error(e);$("folBody").innerHTML="<p>تعذّر تحضير القائمة. تأكد من الإنترنت ثم افتحها مرة أخرى.</p>"}}
+const folOf=id=>FOL.filter(x=>x.business_id===id);
+function drawFol(){const box=$("folBody");$("folT").textContent="المتابعون";
+  if(!folBiz){const ids=[...new Set([...FOL.map(x=>x.business_id),...DATA.filter(b=>offersOf(b).length).map(b=>b.id)])].map(id=>({id,b:DATA.find(x=>x.id===id),n:folOf(id).length})).sort((a,b)=>b.n-a.n);
+    box.innerHTML=`<p style="margin:0">عدد المتابعات: <b>${FOL.length}</b>. اضغط على المحل لترى متابعيه وترسل لهم عرضه.</p>`+(ids.map(({id,b,n})=>{const o=b&&offersOf(b)[0],left=o?folOf(id).filter(x=>!SENT.has(o.id+"|"+x.id)).length:0;
+      return`<div class="fowr"><span><b>${esc(b?.name||"محل غير معروض")}</b><small>${n} متابع${!b?"":o?` · عرض سارٍ · ${left?`بقي ${left} لم تُرسل لهم الرسالة`:n?"أُرسل للجميع":"لا متابعين بعد"}`:b.full?" · لا عرض الآن":" · اشتراكه ليس كاملاً"}</small></span><button type="button" class="btn sea" data-folopen="${esc(id)}">فتح</button></div>`}).join("")||"<p>لا متابعين بعد. يظهر هنا كل زبون يكتب رقمه في خانة «تابع عروض هذا المحل».</p>");return}
+  const b=DATA.find(x=>x.id===folBiz),list=folOf(folBiz),offs=b?offersOf(b):[];let o=offs.find(x=>x.id===folOff);if(!o&&offs[0]){o=offs[0];folOff=o.id;folMsg=offMsg(b,o)}
+  $("folT").textContent="متابعو "+(b?.name||"محل غير معروض");
+  box.innerHTML=`<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" data-folback>→ كل المحلات</button>${b&&b.db&&b.full&&!b.sample?`<button type="button" class="btn sea" data-offnew="${esc(b.id)}">＋ عرض جديد</button>`:""}</div>`
+    +(offs.length>1?`<label>العرض<select id="fol_off">${offs.map(x=>`<option value="${esc(x.id)}"${x===o?" selected":""}>${esc(x.body.slice(0,60))}</option>`).join("")}</select></label>`:"")
+    +(o?`<label style="display:grid;gap:4px"><b>الرسالة (يمكنك تعديلها)</b><textarea id="fol_msg" rows="8" style="font:inherit;border:1px solid var(--rule);border-radius:10px;padding:10px;background:var(--bg);color:var(--ink)">${esc(folMsg)}</textarea></label><p style="margin:0">فُتحت الرسالة لـ <b>${list.filter(x=>SENT.has(o.id+"|"+x.id)).length}</b> من <b>${list.length}</b>. اضغط «واتساب» ثم اضغط إرسال داخل واتساب.</p>`
+      :`<p style="margin:0">${b?.full?"لا يوجد عرض سارٍ لهذا المحل. أضف عرضاً لترسله.":"العروض للاشتراك الكامل فقط."}</p>`)
+    +(list.map(x=>{const s=o&&SENT.has(o.id+"|"+x.id);return`<div class="fowr"><span><bdi dir="ltr"><b>${esc(fmtPhone(x.phone))}</b></bdi><small>يتابع منذ ${esc(dmy(gz(x.created_at).d))}${s?" · ✓ فُتحت له الرسالة":""}</small></span>${o?`<button type="button" class="btn ${s?"ghost":"wa"}" data-folsend="${x.id}">${s?"فتح مرة أخرى":"واتساب"}</button>`:""}<button type="button" class="btn ghost" data-foldel="${x.id}">إيقاف وحذف الرقم</button></div>`}).join("")||"<p>لا متابعين لهذا المحل بعد.</p>")}
+$("openFol").addEventListener("click",()=>openFol());document.querySelector("[data-folclose]").addEventListener("click",()=>$("folDlg").close());
+$("folBody").addEventListener("input",e=>{if(e.target.id==="fol_msg")folMsg=e.target.value});
+$("folBody").addEventListener("change",e=>{if(e.target.id!=="fol_off")return;folOff=e.target.value;const b=DATA.find(x=>x.id===folBiz);folMsg=offMsg(b,OFFERS.find(x=>x.id===folOff));drawFol()});
+$("folBody").addEventListener("click",async e=>{const t=e.target.closest("button");if(!t)return;
+  if(t.hasAttribute("data-offnew")){$("folDlg").close();return}
+  if(t.dataset.folopen){folBiz=t.dataset.folopen;folOff="";return drawFol()}if(t.hasAttribute("data-folback")){folBiz=null;return drawFol()}
+  if(t.dataset.folsend){const f=FOL.find(x=>x.id===+t.dataset.folsend);if(!f||!folOff)return;if(!folMsg.trim())return toast("الرسالة فارغة");const off=folOff;
+    window.open("https://wa.me/970"+f.phone.slice(1)+"?text="+encodeURIComponent(folMsg),"_blank","noopener");
+    const{error}=await sb.from("directory_offer_sends").upsert({offer_id:off,follower_id:f.id,sent_at:new Date().toISOString()});if(error)return dbErr(error,"فُتح واتساب، لكن لم تُسجَّل الرسالة");SENT.add(off+"|"+f.id);return drawFol()}
+  if(t.dataset.foldel){const f=FOL.find(x=>x.id===+t.dataset.foldel);if(!f||!confirm(`حذف الرقم ${fmtPhone(f.phone)} من متابعي هذا المحل؟ لا يمكن التراجع.`))return;
+    const{error}=await sb.from("directory_followers").delete().eq("id",f.id);if(error)return dbErr(error,"تعذّر الحذف");FOL=FOL.filter(x=>x!==f);toast("حُذف الرقم");drawFol()}});
 /* ---------- Staff, marketers and collections report (managers only) ---------- */
 let RATES=null,REP=null;
 const R0={d_new:0,d_edit:0,d_main:0,d_extra:0,d_pct:0,m_new:0,m_edit:0,m_main:0,m_extra:0,m_pct:0};
