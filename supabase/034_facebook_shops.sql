@@ -163,22 +163,27 @@ insert into _fb values
   ('nau18243bf283','صيدلية سيلا فارم','health','صيدليات','gaza',null,null,'0598414664',null),
   ('nauf70757d6b4','حلويات الملكي','food','حلويات وكيك','gaza',null,null,'0599353527',null),
   ('nau1041cecebe','مهدي خدماتي','office',null,'gaza',null,null,'0566125588',null),
-  ('nau2b2b1e94c6','أبو ياسر شبير للمواد الغذائية','market','مواد تموينية بالجملة','gaza',null,null,null,null),
+  ('nau2b2b1e94c6','أبو ياسر شبير للمواد الغذائية','market','مواد تموينية بالجملة','gaza',null,null,'0597902244',null),
   ('nau1edad2b9ba','مهدي للمفروشات والستائر','home','مفروشات وستائر','gaza',null,null,'0592736123',null),
   ('naub437e1accb','صالون الوسام','beauty',null,'gaza',null,null,'0597248967',null),
-  ('naude95fcfda2','منجرة أبو شنب','crafts','نجارة','gaza',null,'منطقة دار بكر، مقابل بستيتا',null,null),
-  ('nau8e958df984','صيدلية البسمة','health','صيدليات','gaza',null,null,null,null),
+  ('naude95fcfda2','منجرة علي أبو شنب','crafts','نجارة','gaza',null,'منطقة دار بكر، مقابل بستيتا','0592303303',null),
+  ('nau8e958df984','صيدلية البسمة','health','صيدليات','gaza',null,null,'0567222702',null),
   ('nau3c782a9e90','مغسلة بدر','crafts','دراي كلين وغسيل ملابس','gaza',null,null,'0598702758',null),
   ('naud57d6b7968','مكسرات عكيلة','market',null,'gaza',null,null,'0599332090',null),
   ('nau999395141d','حرز الله للصرافة','money','صرافة','gaza',null,null,'0598440445',null),
   ('nauf07faf322d','لاندلز دراي كلين','crafts','دراي كلين وغسيل ملابس','gaza',null,'شارع الشفاء','0599726957',null),
-  ('nau206774a95c','شركة بيت الديكور','home','أدوات ديكور','gaza',null,'شارع الشفاء',null,null),
+  ('nau206774a95c','شركة بيت الديكور','home','أدوات ديكور','gaza',null,'شارع الشفاء','0592490007',null),
   ('nau33bf096238','قاعة روفان','wed','قاعات أفراح','gaza',null,null,'0598693030',null),
   ('nauc58bd1bd8d','مركز أبو العينين للديكور','home','أدوات ديكور','gaza',null,null,'0599403012',null),
-  ('nau7c7476f207','صالون دلولة','beauty',null,'gaza',null,null,null,null),
+  ('nau7c7476f207','صالون دلولة','beauty',null,'gaza',null,null,'0593432235',null),
   ('nau42041fb21b','شركة ناهض العسل للستائر والمفروشات','home','مفروشات وستائر','gaza',null,null,'0592700645',null),
   ('nauf4a1249258','الفستان الأبيض','wed','فساتين زفاف','gaza',null,null,'0595211687',null),
   ('nau7eb134c6bd','الدهشان للكعك والبيتي فور','food','حلويات وكيك','gaza',null,null,'0567478901',null);
+
+-- لمن شغّل النسخة الأولى: يكمل أرقام محلات الصوت الناقصة فقط، ولا يغيّر رقماً موجوداً
+update public.directory_businesses b set phone = f.phone
+from _fb f where b.id = f.id and f.id like 'nau%' and f.phone is not null and coalesce(b.phone, '') = '';
+update public.directory_businesses set name = 'منجرة علي أبو شنب' where id = 'naude95fcfda2' and name = 'منجرة أبو شنب';
 
 create temp table _new on commit drop as
 select f.* from _fb f
