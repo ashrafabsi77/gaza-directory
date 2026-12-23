@@ -510,6 +510,7 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="bizDlg" aria-labelledby="bizT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="bizT" style="margin:0;font-size:22px">إضافة محل</h3><button type="button" class="btn ghost" data-bizclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="bizForm" class="adform">
+ <div class="wide pbox" id="b_brnote" hidden><div class="ph"><b>فرع جديد لمحل «<span id="b_brname"></span>»</b></div><small>نُسخ الاسم والقسم والساعات والروابط والصور. اكتب <b>منطقة الفرع وشارعه</b>، وغيّر الرقم إن كان للفرع رقم آخر، ثم احفظ. المحل الأول لا يتغير.</small></div>
  <div class="wide pbox" id="fbqBox"><div class="ph"><b>لصق سريع من فيسبوك</b></div>
   <small>افتح صفحة المحل على فيسبوك، وحدّد بالفأرة اسم الصفحة وما تحته (الوصف والرقم)، ثم <b>اسحبه إلى المربع</b> أو انسخه (Ctrl+C) والصقه هنا (Ctrl+V). يمكنك أيضاً سحب رابط الصفحة من شريط العنوان. تُملأ الخانات وحدها، وراجعها قبل الحفظ.</small>
   <textarea id="fbq_t" rows="3" autocomplete="off" placeholder="اسحب أو الصق هنا اسم الصفحة والرقم والرابط…"></textarea>
@@ -1136,7 +1137,7 @@ function openCard(id){
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button><button type="button" class="btn ghost" data-link="${b.id}">نسخ رابط هذا المحل</button></div>
   ${b.sample?"":`<form class="follow" data-follow="${b.id}"><b>تابع عروض هذا المحل</b><small>اترك رقم واتساب ليصلك جديد عروض «${esc(b.name)}» فقط. لا نشارك رقمك مع أحد، ويمكنك طلب الحذف في أي وقت.</small><div class="fr"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" aria-label="رقم واتساب" required><button type="submit" class="btn sea">تابع العروض</button></div><label><input type="checkbox" required> أوافق على أن يراسلني الدليل أو المحل بعروضه على واتساب</label></form>`}
   ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${b.db&&b.sample&&b.grp&&!b.afrah?`<button type="button" class="btn sea" data-bizok="${b.id}">البيانات صحيحة: إلغاء «${mlab(b)}»</button>`:""}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${demoOnly(b)?"":`<button type="button" class="btn sea" data-bizbranch="${b.id}">＋ إضافة فرع لهذا المحل</button>`}${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${b.db&&b.sample&&b.grp&&!b.afrah?`<button type="button" class="btn sea" data-bizok="${b.id}">البيانات صحيحة: إلغاء «${mlab(b)}»</button>`:""}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك لتظهر صورة محلك وموقعه على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة${canLinks?` من موقع ${esc(b.plat||"أفراح غزة")}`:""} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample&&b.grp?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">البيانات ${b.fb?"منقولة من صفحة المحل على فيسبوك، وهي ":""}قيد المراجعة مع صاحب المحل.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   cardId=id;if(!$("card").open)$("card").showModal();if(b.paid&&hasLoc(b))cardMap(b);
@@ -1368,7 +1369,7 @@ async function loadEntries(){if(!sb)return;
   if(!c.error)DBCATS=c.data||[];if(!b.error)DBBIZ=b.data||[];if(c.error&&b.error)return false;applyDb();fillCats();render();if(!sug.hidden)drawSug();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats();return !b.error}
 const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-let bizFor=null,bizNew=null;
+let bizFor=null,bizNew=null,bizSrc=null;
 /* Preparation period: until this day every subscription is free and ends on this day. After it the buttons go back to 30 days and a price. */
 const FREE_UNTIL="2027-02-15",freeNow=()=>today()<=FREE_UNTIL;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
@@ -1399,7 +1400,7 @@ function openPick(){if(!window.L)return toast("تعذّر تحميل الخري�
   $("b_map").scrollIntoView({block:"center"})}
 $("b_pick").addEventListener("click",openPick);
 $("b_loc").addEventListener("input",()=>{const ll=parseLoc($("b_loc").value);if(ll&&pmap&&!$("b_map").hidden){setPin(ll,false);pmap.setView(ll,17)}});
-function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();$("b_findr").innerHTML="";fillCats();
+function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;bizSrc=null;$("b_brnote").hidden=true;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();$("b_findr").innerHTML="";fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
   if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;fillSubs(b.sub||"");$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
@@ -1409,6 +1410,18 @@ function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;const b=id?DAT
   fillMkt();$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_mkt").disabled=!!b&&!canManage;
   $("b_locmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbqBox").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
+/* A new branch: a separate shop that starts as a copy (name, section, hours, links, photos). Only its place is filled in. */
+const brBase=n=>String(n||"").replace(/\s*[—–-]\s*فرع\s.*$/,"").trim();
+const brName=()=>(brBase(bizSrc.name)+" — فرع "+($("b_area").value.trim()||govBy[$("b_gov").value]?.n||"")).slice(0,80);
+let brAuto="";
+const syncBr=()=>{if(bizSrc&&$("b_name").value===brAuto){$("b_name").value=brAuto=brName();syncFb()}};
+function openBranch(id){const s=DATA.find(x=>x.id===id);if(!s||!isAdmin||demoOnly(s))return;openBiz(null);bizSrc=s;
+  $("bizT").textContent="إضافة فرع جديد";$("b_brname").textContent=brBase(s.name);$("b_brnote").hidden=false;$("fbqBox").hidden=true;
+  $("b_cat").value=s.cat;fillSubs(s.sub||"");$("b_gov").value=s.gov;syncAreas();$("b_phone").value=s.phone||"";setHours(s.hours||"9:00 ص – 10:00 م");
+  $("b_fb").value=s.fb||"";$("b_ig").value=s.ig||"";$("b_tt").value=s.tt||"";$("b_tg").value=s.tg||"";$("b_web").value=s.web||"";$("b_sample").checked=!!s.sample;
+  $("b_name").value=brAuto=brName();fillPS(s);PS0=PS.map(()=>null);$("b_area").focus()}
+$("b_area").addEventListener("input",syncBr);$("b_gov").addEventListener("change",syncBr);
+document.addEventListener("click",e=>{const t=e.target.closest("[data-bizbranch]");if(t){e.stopImmediatePropagation();openBranch(t.dataset.bizbranch)}},true);
 /* ---------- Quick paste from Facebook: paste or drag a page's name, phone and links once and the fields fill themselves ---------- */
 const fqAr=t=>String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const fqClean=t=>fqAr(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/^\s*\(\d+\+?\)\s*/,"").replace(/\s*[|\-–—]\s*(Facebook|فيسبوك|فايسبوك)\s*$/i,"").replace(/\s+/g," ").trim();
@@ -1457,6 +1470,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   const loc=$("b_loc").value.trim(),ll=loc?parseLoc(loc):null;
   if(loc&&!ll)return toast("لم أفهم رابط الموقع. افتح المحل في خرائط جوجل وانسخ الرابط من شريط العنوان، أو اترك الخانة فارغة");
   if(ll&&(ll[0]<31.2||ll[0]>31.62||ll[1]<34.2||ll[1]>34.6))return toast("الموقع خارج قطاع غزة، تأكد من الرابط");
+  if(bizSrc&&!$("b_area").value.trim()&&!$("b_street").value.trim()){$("b_area").focus();return toast("اكتب منطقة الفرع أو شارعه أولاً")}
   if(!bizFor){const nm=norm($("b_name").value),ph=cleanPhone($("b_phone").value),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
     if(dup&&!confirm(`«${dup.name}» موجود في الدليل مسبقاً في قسم «${catBy[dup.cat].n}». هل تضيفه مرة ثانية؟`))return}
   if(canManage&&freeNow()&&PS[0]&&(PS[0].url||PS[0].blob)&&!(isDate($("b_paid").value)&&$("b_paid").value>=today())&&!$("b_sample").checked&&confirm(`المحل بدون اشتراك، فلن تظهر صورته للزوار. هل تفعّل له الاشتراك الكامل المجاني حتى ${dmy(FREE_UNTIL)}؟`))add30("full");
@@ -1466,6 +1480,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
       phone:cleanPhone($("b_phone").value)||null,hours:getHours(),
       lat:ll?ll[0]:(old&&hasLoc(old)?old.lat:null),lng:ll?ll[1]:(old&&hasLoc(old)?old.lng:null),facebook:$("b_fb").value.trim()||null,instagram:$("b_ig").value.trim()||null,tiktok:$("b_tt").value.trim()||null,telegram:$("b_tg").value.trim()||null,...(()=>{let w=$("b_web").value.trim();if(w&&!/^https?:\/\//i.test(w))w="https://"+w;return w||old?.web?{website:w||null}:{}})(),
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
+    if(bizSrc?.grp&&row.sample)row.example_group=bizSrc.grp;
     /* Only managers change a subscription; an employee's save leaves it as it was. */
     const mkt=$("b_mkt").value||"";if((!old||canManage)&&mkt!==(old?.marketer||""))row.marketer=mkt||null;
     if(canManage){if(($("b_paid").value||"")!==(old?.paidUntil||""))row.paid_until=$("b_paid").value||null;if($("b_plan").value!==(old?.plan||"regular"))row.plan=$("b_plan").value}
@@ -1476,7 +1491,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
     if(error&&/sub/.test(error.message||"")){delete row.sub;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون القسم الفرعي — شغّل أمر قاعدة البيانات الجديد")}
     if(error)throw error;
     const extraFail=await savePS(id);
-    $("bizDlg").close();toast(extraFail?"حُفظ المحل، لكن الصور الإضافية لم تُحفظ: شغّل أمر Supabase الجديد أولاً":bizFor?"تم حفظ التعديل":"تمت إضافة المحل");await loadEntries();openCard(id)}
+    $("bizDlg").close();toast(extraFail?"حُفظ المحل، لكن الصور الإضافية لم تُحفظ: شغّل أمر Supabase الجديد أولاً":bizFor?"تم حفظ التعديل":bizSrc?"تمت إضافة الفرع":"تمت إضافة المحل");await loadEntries();openCard(id)}
   catch(err){console.error(err);dbErr(err,"تعذّر الحفظ")}finally{$("b_save").disabled=false}});
 async function hideBiz(id){const b=DATA.find(x=>x.id===id);if(!b||!isAdmin)return;if(!confirm(`حذف «${b.name}» من الدليل؟`))return;
   const{error}=await sb.from("directory_businesses").upsert({id,name:b.name,cat:b.cat,gov:b.gov,area:b.area||null,street:b.street||null,phone:b.phone||null,hours:b.hours||null,lat:b.lat,lng:b.lng,sample:!!b.sample,hidden:true,updated_at:new Date().toISOString()});
