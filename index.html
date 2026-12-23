@@ -141,7 +141,6 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 #adBarAd b{font-size:20px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 #adBarAd .s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:1;overflow:hidden}
 #adBarAd .tag{top:4px;left:6px;font-size:11px}
-#adBarAd .fade{animation:none}
 @media(max-width:700px){:root{--bar:88px}.adbar{padding:6px 10px;gap:8px}.adbar .secs{width:62px;font-size:13px}#adBarAd .ad.R{padding:5px 8px;gap:8px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}#adBarAd .go,#adBarAd .s{display:none}#adBarAd b{font-size:14px}
 .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;padding:14px 12px 18px}.tab{font-size:12px;line-height:1.25;border-radius:13px;padding:6px 3px;gap:4px;aspect-ratio:auto;min-height:94px}.tab .ic{width:36px;height:36px;font-size:20px}.tab .n{top:4px;inset-inline-start:5px;font-size:11px}}
 .page{background:var(--paper);padding:24px clamp(16px,3vw,36px) 40px;min-height:70vh}
@@ -157,7 +156,7 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .thumb svg,.shot svg{display:block;width:100%;height:100%}
 .thumb,.shot{position:relative}
 .thumb img{display:block;width:100%;height:100%;object-fit:contain;background:#f3efe8}
-.shot img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#f3efe8}
+.shot img{display:block;width:100%;height:auto;max-height:75vh;margin-inline:auto;object-fit:contain;background:#f3efe8}
 .mitha{position:absolute;bottom:6px;right:6px;background:rgba(0,0,0,.72);color:#fff;font-size:12px;font-weight:700;padding:1px 8px;border-radius:999px;line-height:1.6}
 .mitha.in{position:static;display:inline-block;vertical-align:middle}
 .entry.free{grid-template-columns:minmax(0,1fr);padding-inline-start:14px;position:relative}
@@ -171,6 +170,7 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .ps .rm{position:absolute;top:4px;left:4px;z-index:1;width:28px;height:28px;border-radius:50%;border:0;background:rgba(0,0,0,.7);color:#fff;font-weight:700;cursor:pointer}
 .ps .dev{all:unset;cursor:pointer;margin-top:6px;font-size:12px;text-decoration:underline;color:var(--ink,#141210)}
 .ps .no{position:absolute;bottom:4px;right:6px;z-index:1;font-size:12px;background:rgba(0,0,0,.6);color:#fff;border-radius:6px;padding:0 6px}
+.ps .weak{position:absolute;inset:auto 0 0 0;z-index:2;background:#b3261e;color:#fff;font-size:12px;font-weight:700;line-height:1.4;padding:3px 6px}
 .psg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:640px){.psg{grid-template-columns:repeat(3,minmax(0,1fr))}.psg .ps small,.psg .ps br+small+br{display:none}}
 .upsell .actions{display:flex;gap:8px;flex-wrap:wrap}
 .rep{display:grid;gap:18px}.rep h4{margin:0 0 8px;font-size:18px}.rep .tw{overflow-x:auto;border:1px solid var(--rule);border-radius:12px}
@@ -236,7 +236,7 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .showcase .strip button{flex:none;width:200px;height:140px;border:0;padding:0;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;background:#f3efe8}
 .showcase .strip img{width:100%;height:100%;object-fit:cover;display:block}
 .showcase .strip span{position:absolute;inset:auto 0 0 0;padding:16px 8px 6px;color:#fff;font-size:13px;font-weight:700;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.7))}
-.shot{min-height:160px;background:var(--c)}
+.shot{min-height:160px;background:#f3efe8}
 .shot svg{height:220px}
 .entry h3{font-size:18px;margin:0;line-height:1.3}
 .entry .l2{color:var(--mute);font-size:14px}
@@ -271,8 +271,6 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .tiers b{display:block}
 .tiers span{font:500 13px "Readex Pro",sans-serif;direction:ltr;display:block;text-align:end;opacity:.85}
 .ad{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;border-radius:16px;padding:16px 18px;color:#fff;text-decoration:none;background:linear-gradient(120deg,var(--a1),color-mix(in srgb,var(--a1) 55%,#000));min-height:96px;break-inside:avoid;margin:14px 0}
-.ad.fade{animation:adin .5s ease}
-@keyframes adin{from{opacity:.65}to{opacity:1}}
 .adimg{width:84px;height:64px;border-radius:10px;overflow:hidden;background:rgba(255,255,255,.2);display:block}
 .adimg img,.adimg svg{width:100%;height:100%;object-fit:cover;display:block}
 .adtop .adimg{width:120px;height:88px}
@@ -372,7 +370,7 @@ dialog{max-height:calc(100svh - 32px)}
 @media(max-width:900px){.book.hasside .page{border:0}}
 @media(max-width:800px){.mapwrap{grid-template-columns:minmax(0,1fr)}.map{min-height:440px}.maplist{max-height:none}}
 @media(max-width:700px){.cover .wrap,.join .wrap{grid-template-columns:minmax(0,1fr)}.year{text-align:start;font-size:clamp(72px,24vw,120px)}.stats{justify-content:flex-start}.list{columns:1}}
-@media(prefers-reduced-motion:reduce){.toast{transition:none}.ad.fade{animation:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
 .cover .wrap>.titlebox{grid-column:1/-1;justify-self:start;width:fit-content;max-width:100%;background:rgba(8,30,54,.55);border:1px solid rgba(255,212,90,.55);border-radius:16px;padding:12px 18px}
 .titlebox h1{white-space:nowrap;font-size:clamp(25px,4.2vw,50px);margin:8px 0 4px}
 .titlebox .yr{display:grid;direction:ltr;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px}
@@ -532,6 +530,7 @@ dialog{max-height:calc(100svh - 32px)}
  <label>تلغرام<input id="b_tg" dir="ltr" autocomplete="off" placeholder="رابط القناة أو اسمها"></label>
  <label class="wide">موقع المحل الخاص (إن وُجد)<input id="b_web" dir="ltr" autocomplete="off" inputmode="url" placeholder="www.example.com"></label>
  <div class="wide pbox" id="w_photos"><div class="ph"><b>صور المحل</b><a class="btn ghost" id="b_fblink" target="_blank" rel="noopener" style="min-height:36px">ابحث عنه في فيسبوك</a></div>
+  <small><b>لصورة واضحة:</b> اضغط على الصورة في فيسبوك أولاً لتفتح كبيرة، ثم اسحبها أو انسخها. الصورة الصغيرة من القائمة تظهر ضعيفة.</small>
   <small>افتح صفحته على فيسبوك واسحب الصورة إلى المربع. إن لم تقبلها: اضغط على الصورة بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V).</small>
   <div class="ps main" data-ps="0" tabindex="0"></div>
   <div class="psg"><div class="ps" data-ps="1" tabindex="0"></div><div class="ps" data-ps="2" tabindex="0"></div><div class="ps" data-ps="3" tabindex="0"></div><div class="ps" data-ps="4" tabindex="0"></div><div class="ps" data-ps="5" tabindex="0"></div><div class="ps" data-ps="6" tabindex="0"></div><div class="ps" data-ps="7" tabindex="0"></div><div class="ps" data-ps="8" tabindex="0"></div><div class="ps" data-ps="9" tabindex="0"></div><div class="ps" data-ps="10" tabindex="0"></div></div>
@@ -931,7 +930,7 @@ function rotator(el,items,ms,offset=0,rand=true){
   r.show=async()=>{r.busy=true;let done=false;
     for(let k=0;k<items.length&&!done&&ROTS.has(r);k++){const n=(r.i+k)%items.length,a=items[n],ok=await Promise.all(a.imgs.map(imgOk)),imgs=a.imgs.filter((_,j)=>ok[j]);
       if(!imgs.length||!ROTS.has(r))continue;
-      r.i=n;el.innerHTML=adHtml({...a,imgs});el.hidden=false;el.firstElementChild.classList.add("fade");if(el.id==="adTop"){$("adBarAd").innerHTML=el.innerHTML;syncBar()}done=true}
+      r.i=n;el.innerHTML=adHtml({...a,imgs});el.hidden=false;if(el.id==="adTop"){$("adBarAd").innerHTML=el.innerHTML;syncBar()}done=true}
     if(!done&&ROTS.has(r)){el.hidden=true;el.innerHTML=""}
     r.last=Date.now();r.busy=false};
   ROTS.add(r);r.show();return r;
@@ -1150,6 +1149,11 @@ function drawShowcase(){let box=$("showcase");if(!box){box=document.createElemen
   const rows=DATA.filter(b=>showPic(b)&&b.afrah&&b.imgs&&b.imgs.length&&(state.cat==="all"||b.cat===state.cat)).slice(0,14);
   if(!rows.length||state.q){box.hidden=true;return}box.hidden=false;
   box.innerHTML=`<h2>من صور الأفراح في أفراح غزة</h2><div class="strip">${rows.map(b=>`<button type="button" data-id="${b.id}" aria-label="${esc(b.name)}"><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(b.imgs[0])}"><span>${esc(b.name)}</span></button>`).join("")}</div>`}
+/* A small photo is never stretched far past its own size (it would look weak); staff see which photos are small. */
+const SMALLPX=600;
+document.addEventListener("load",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.naturalWidth)return;
+  if(im.closest("#card .shot"))im.style.maxWidth=Math.max(200,Math.round(im.naturalWidth*1.25))+"px";
+  else{const p=im.closest("#w_photos .ps");if(p&&Math.max(im.naturalWidth,im.naturalHeight)<SMALLPX&&!p.querySelector(".weak"))p.insertAdjacentHTML("beforeend",`<span class="weak">صورة صغيرة ${im.naturalWidth}×${im.naturalHeight}: ستظهر ضعيفة</span>`)}},true);
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.fb)return;
   const th=im.closest(".entry .thumb"),sh=im.closest("#card .shot");
   if(th){const en=th.closest(".entry"),m=th.querySelector(".mitha");th.remove();en.classList.add("free");if(m){const h=en.querySelector("h3");if(h&&!h.querySelector(".mitha"))h.insertAdjacentHTML("beforeend",` <span class="mitha in">${esc(m.textContent.split(" · ")[0]||"مثال")}</span>`)}return}
@@ -1205,7 +1209,7 @@ rotator($("adTop"),ADS.filter(a=>a.slot==="top"),ROT_MS.top);
 render();
 /* ---------- Golden pen ---------- */
 let penFor=null;
-const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.88)};im.onerror=rej;im.src=URL.createObjectURL(f)});
+const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.92)};im.onerror=rej;im.src=URL.createObjectURL(f)});
 /* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الموظفون والصلاحيات). */
 const SITE="gaza-directory";let canManage=false,canAds=false,myDept="",STAFF=[];
 async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;canLinks=false;adminId=null;
