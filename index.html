@@ -496,8 +496,8 @@ dialog{max-height:calc(100svh - 32px)}
   <div id="p_sel" hidden style="display:flex;align-items:center;gap:10px"><span id="p_thumb" class="pthumb"></span><span id="p_info" style="flex:1;font-size:14px"></span><button type="button" class="btn ghost" id="p_clear" style="min-height:34px">إلغاء الاختيار</button></div></div>
  <label class="wide">اسم المعلن أو العنوان<input id="f_title" required maxlength="60" placeholder="مثلاً: مطعم الميناء"></label>
  <label class="wide">سطر العرض<input id="f_sub" maxlength="90" placeholder="مثلاً: وجبة العائلة بـ 45 ₪ وتوصيل مجاني"></label>
- <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
- <label>أو رابط صفحته<input id="f_link" dir="ltr" type="url" placeholder="https://facebook.com/..."></label>
+ <label>رقم واتساب المعلن<input id="f_phone" dir="ltr" autocomplete="off" inputmode="tel" placeholder="0591234567"></label>
+ <label>أو رابط صفحته<input id="f_link" dir="ltr" autocomplete="off" type="url" placeholder="https://facebook.com/..."></label>
  <div class="wide hrs"><span style="font-size:14px;color:var(--mute)">صور الإعلان — حتى 4 صور، أضفها واحدة واحدة من أي مكان <small id="f_imgnote"></small></span><div class="slots" id="f_slots"></div></div>
  <label>شكل الإعلان<select id="f_lay"><option value="auto">تلقائي حسب الصور</option><option value="wide">عرضي: صورة عريضة كاليافطة</option><option value="tall">طولي: صور طولية بجانب بعض</option></select></label>
  <label>لون الإعلان<input id="f_color" type="color" value="#7048e8"></label>
@@ -512,7 +512,7 @@ dialog{max-height:calc(100svh - 32px)}
 <form id="bizForm" class="adform">
  <div class="wide pbox" id="fbqBox"><div class="ph"><b>لصق سريع من فيسبوك</b></div>
   <small>افتح صفحة المحل على فيسبوك، وحدّد بالفأرة اسم الصفحة وما تحته (الوصف والرقم)، ثم <b>اسحبه إلى المربع</b> أو انسخه (Ctrl+C) والصقه هنا (Ctrl+V). يمكنك أيضاً سحب رابط الصفحة من شريط العنوان. تُملأ الخانات وحدها، وراجعها قبل الحفظ.</small>
-  <textarea id="fbq_t" rows="3" placeholder="اسحب أو الصق هنا اسم الصفحة والرقم والرابط…"></textarea>
+  <textarea id="fbq_t" rows="3" autocomplete="off" placeholder="اسحب أو الصق هنا اسم الصفحة والرقم والرابط…"></textarea>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><button type="button" class="btn sea" id="fbq_go" style="min-height:38px">املأ الخانات</button><small id="fbq_msg" role="status" style="font-weight:700"></small></div></div>
  <label class="wide">اسم المحل أو النشاط<input id="b_name" required maxlength="80" placeholder="مثلاً: صيدلية الشفاء"></label>
  <div class="wide"><label>ابحث عن القسم بالكتابة<input id="b_find" type="search" autocomplete="off" maxlength="40" placeholder="مثلاً: دراي كلين، سباكة، تاكسيات"></label><div class="secpick" id="b_findr" role="status"></div></div>
@@ -521,16 +521,16 @@ dialog{max-height:calc(100svh - 32px)}
  <label>المحافظة<select id="b_gov" required></select></label>
  <label>المنطقة<input id="b_area" list="b_areas" maxlength="40" placeholder="مثلاً: الرمال"><datalist id="b_areas"></datalist></label>
  <label>الشارع والعنوان<input id="b_street" maxlength="120" placeholder="مثلاً: شارع عمر المختار، قرب البنك"></label>
- <label>رقم الهاتف أو الواتساب<input id="b_phone" dir="ltr" inputmode="tel" placeholder="0591234567"></label>
+ <label>رقم الهاتف أو الواتساب<input id="b_phone" dir="ltr" autocomplete="off" inputmode="tel" placeholder="0591234567"></label>
  <label>المسوق الذي جلب المحل<select id="b_mkt"><option value="">— بدون مسوق —</option></select></label>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">ساعات العمل</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="hh">من<select id="h_from"></select></label><label class="hh">إلى<select id="h_to"></select></label><label class="hh" style="flex-direction:row;display:flex;align-items:center;gap:6px"><input type="checkbox" id="h_24"> 24 ساعة</label></div></div>
- <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
+ <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" autocomplete="off" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
  <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
- <label>فيسبوك<input id="b_fb" dir="ltr" placeholder="رابط الصفحة أو اسمها"></label>
- <label>إنستغرام<input id="b_ig" dir="ltr" placeholder="رابط الحساب أو اسمه"></label>
- <label>تيك توك<input id="b_tt" dir="ltr" placeholder="رابط الحساب أو اسمه"></label>
- <label>تلغرام<input id="b_tg" dir="ltr" placeholder="رابط القناة أو اسمها"></label>
- <label class="wide">موقع المحل الخاص (إن وُجد)<input id="b_web" dir="ltr" inputmode="url" placeholder="www.example.com"></label>
+ <label>فيسبوك<input id="b_fb" dir="ltr" autocomplete="off" placeholder="رابط الصفحة أو اسمها"></label>
+ <label>إنستغرام<input id="b_ig" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
+ <label>تيك توك<input id="b_tt" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
+ <label>تلغرام<input id="b_tg" dir="ltr" autocomplete="off" placeholder="رابط القناة أو اسمها"></label>
+ <label class="wide">موقع المحل الخاص (إن وُجد)<input id="b_web" dir="ltr" autocomplete="off" inputmode="url" placeholder="www.example.com"></label>
  <div class="wide pbox" id="w_photos"><div class="ph"><b>صور المحل</b><a class="btn ghost" id="b_fblink" target="_blank" rel="noopener" style="min-height:36px">ابحث عنه في فيسبوك</a></div>
   <small>افتح صفحته على فيسبوك واسحب الصورة إلى المربع. إن لم تقبلها: اضغط على الصورة بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V).</small>
   <div class="ps main" data-ps="0" tabindex="0"></div>
@@ -1407,7 +1407,7 @@ function fqFill(raw){const t=String(raw||"").trim(),done=[],warn=[];if(!t){$("fb
   if(!$("b_sub").value){const n=fqNrm(t);let best=null;for(const c of CATS)for(const sb of c.subs||[]){const k=fqNrm(sb);if(k.length>=4&&n.includes(k)&&(!best||k.length>best.k.length))best={c,sb,k}}
     if(best){$("b_cat").value=best.c.id;fillSubs(best.sb);done.push("القسم: "+best.sb+" (غيّره إن لم يناسب)")}}
   $("fbq_msg").textContent=(done.length?"تم ملء: "+done.join("، ")+". ":"")+warn.join(" · ");$("fbq_msg").style.color=done.length?"var(--sea,#0b7285)":"#b42318";
-  if(done.length)$("b_name").scrollIntoView({block:"center"})}
+  if(done.length){if(!warn.length)$("fbq_t").value="";$("b_name").scrollIntoView({block:"center"})}}
 const fqT=$("fbq_t");
 fqT.addEventListener("paste",()=>setTimeout(()=>fqFill(fqT.value),30));
 fqT.addEventListener("dragover",e=>{e.preventDefault();fqT.classList.add("over")});fqT.addEventListener("dragleave",()=>fqT.classList.remove("over"));
