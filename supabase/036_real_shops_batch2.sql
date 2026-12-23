@@ -34,7 +34,7 @@ insert into _in values
   ('nfcfaaeb219bb','جولدن همر جيم','fun','صالات رياضية','north','معسكر جباليا','خلف مدارس بلوك 4، بجوار ملعب كرة القدم','0595111050','https://www.facebook.com/GlodenHummerGYM',null,null),
   ('nfcc6d9336cb5','ديلفري ع الطاير','move','ديلفري','gaza',null,null,'0592555678','https://www.facebook.com/al.taier400',null,null),
   ('nfcb351e421db','سهم ديلفري','move','ديلفري','gaza','الميناء','شارع المؤسسات، بالقرب من برج الغفري','0593800818','https://www.facebook.com/p/Sahm-%D8%B3%D9%87%D9%85-%D8%AF%D9%8A%D9%84%D9%81%D8%B1%D9%8A-%D9%84%D8%AC%D9%85%D9%8A%D8%B9-%D8%A7%D9%84%D8%AE%D8%AF%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D9%84%D9%88%D8%AC%D8%B3%D8%AA%D9%8A%D8%A9-100074469446319',null,null),
-  ('nfc111eb589d1','أسرع ديليفري','move','ديلفري','gaza',null,null,'0598790005','https://www.facebook.com/asraadelevry',null,null),
+  ('nfc111eb589d1','أسرع ديليفري','move','ديلفري','rafah',null,null,'0598790005','https://www.facebook.com/asraadelevry',null,null),
   ('nfcb94ed42c47','لبش ديلفري','move','ديلفري','gaza',null,null,null,'https://www.facebook.com/labsh.delivery',null,null),
   ('nfc0c550e3805','ديلفري النمر','move','ديلفري','gaza',null,null,null,'https://www.facebook.com/del.nemer',null,null),
   ('nfc51727bb2fd','سنا ديليفري','move','ديلفري','khy',null,'شارع جمال عبد الناصر','0592060800','https://www.facebook.com/SanaDelivery',null,null),
