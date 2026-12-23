@@ -225,7 +225,9 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .map .pin:focus-visible circle{stroke:var(--sea);stroke-width:4}
 .maplist{max-height:520px;overflow:auto;border-top:1px solid var(--rule)}
 .minimap{height:150px;border-radius:14px;overflow:hidden;background:light-dark(#dff1f3,#0f2a2d);position:relative}
-.minimap svg{position:absolute;inset:0;width:100%;height:100%}
+.minimap svg:not(.leaflet-zoom-animated){position:absolute;inset:0;width:100%;height:100%}
+.minimap.live{height:240px;direction:ltr;isolation:isolate}.pickmap{height:300px;border-radius:14px;overflow:hidden;direction:ltr;isolation:isolate;cursor:crosshair}
+.lpin.big{width:28px;height:28px;border-width:4px}
 .gal{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
 .gal button{flex:none;width:72px;height:56px;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:#f3efe8;cursor:pointer}
 .gal button[aria-current=true]{border-color:var(--sea)}
@@ -424,7 +426,7 @@ dialog{max-height:calc(100svh - 32px)}
       <span class="sample" id="sampleNote">المحلات المكتوب عليها «مثال» أمثلة توضيحية، وصورها ليست صور المحلات</span>
       <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
     </div>
-    <div id="mapView" hidden><p class="fine" style="margin:12px 0 0;color:var(--mute)">تظهر على الخريطة المحلات المشتركة فقط. باقي المحلات في عرض «قائمة».</p><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
+    <div id="mapView" hidden><p class="fine" id="mapNote" style="margin:12px 0 0;color:var(--mute)"></p><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
     <div id="listView"><div class="list" id="list"></div></div>
   </section>
 </main>
@@ -523,7 +525,8 @@ dialog{max-height:calc(100svh - 32px)}
  <label>المسوق الذي جلب المحل<select id="b_mkt"><option value="">— بدون مسوق —</option></select></label>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">ساعات العمل</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="hh">من<select id="h_from"></select></label><label class="hh">إلى<select id="h_to"></select></label><label class="hh" style="flex-direction:row;display:flex;align-items:center;gap:6px"><input type="checkbox" id="h_24"> 24 ساعة</label></div></div>
  <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" autocomplete="off" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
- <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
+ <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sea" id="b_pick" style="min-height:38px">اختر الموقع على الخريطة</button><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
+ <div class="wide pickmap" id="b_map" hidden></div>
  <label>فيسبوك<input id="b_fb" dir="ltr" autocomplete="off" placeholder="رابط الصفحة أو اسمها"></label>
  <label>إنستغرام<input id="b_ig" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
  <label>تيك توك<input id="b_tt" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
@@ -1057,7 +1060,10 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));
-  if(state.view==="map"){const on=rows.filter(b=>b.paid&&hasLoc(b));$("maplist").innerHTML=on.length?on.map(entry).join(""):`<div class="empty">لا توجد محلات مشتركة هنا على الخريطة.</div>`;drawMap()}
+  if(state.view==="map"){const on=rows.filter(b=>b.paid&&hasLoc(b));const sub=rows.filter(b=>b.paid),no=sub.filter(b=>!hasLoc(b));
+    $("mapNote").innerHTML=`تظهر على الخريطة المحلات المشتركة التي حُدِّد موقعها: <b>${on.length}</b> من ${sub.length}. باقي المحلات في عرض «قائمة».`+(isAdmin&&no.length?` <button type="button" class="btn ghost" id="noLoc" style="min-height:38px">${state.noLoc?"اعرض المحلات التي على الخريطة":`محلات بدون موقع (${no.length})`}</button>`:"");
+    const show=isAdmin&&state.noLoc?no:on;
+    $("maplist").innerHTML=show.length?show.map(entry).join(""):`<div class="empty">${sub.length?"لم يُحدَّد موقع هذه المحلات على الخريطة بعد. تجدها في عرض «قائمة».":"لا توجد محلات مشتركة هنا."}</div>`;drawMap()}
   $("list").innerHTML=rows.length?(found&&findNote(found)?`<p class="snote">${esc(findNote(found))}</p>`:"")+rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">${waitNote()?esc(waitNote()):state.q||state.sq?"لا توجد نتائج لهذا البحث.":"لا محلات في هذا القسم بعد."}<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
   {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
    slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
@@ -1083,10 +1089,18 @@ const sqName=q=>q?`${govBy[q.gov].n} — مربع ${q.n}`:"";
 let lastRows=[];
 const GOVLBL={north:[31.545,34.52],gaza:[31.505,34.465],mid:[31.43,34.40],khy:[31.345,34.34],rafah:[31.285,34.27]};
 let lmap=null,layer=null,sqLayer=null;
+const tiles=()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
+if(window.L)L.Map.addInitHook(function(){this.attributionControl&&this.attributionControl.setPrefix(false)});
+const bigPin=c=>L.divIcon({className:"",html:`<div class="lpin big" style="background:${c}"></div>`,iconSize:[28,28],iconAnchor:[14,14]});
+/* The shop's own live map inside its card. Without the map library the drawn outline stays. */
+let cmap=null;
+function cardMap(b){if(cmap){cmap.remove();cmap=null}const el=$("card").querySelector(".minimap");if(!el||!window.L)return;
+  el.innerHTML="";el.classList.add("live");cmap=L.map(el,{scrollWheelZoom:false}).setView([b.lat,b.lng],16);tiles().addTo(cmap);
+  L.marker([b.lat,b.lng],{icon:bigPin(catBy[b.cat].c),title:b.name}).addTo(cmap);setTimeout(()=>cmap&&cmap.invalidateSize(),60)}
 function drawMap(){
   if(!window.L){$("map").textContent="تعذّر تحميل الخريطة. تأكد من الاتصال بالإنترنت.";return}
   if(!lmap){lmap=L.map("map",{zoomControl:true,attributionControl:true}).setView([31.42,34.38],11);
-    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(lmap);layer=L.layerGroup().addTo(lmap);
+    tiles().addTo(lmap);layer=L.layerGroup().addTo(lmap);
     const GC={north:"#1864ab",gaza:"#d9480f",mid:"#2b8a3e",khy:"#7048e8",rafah:"#c2255c"};sqLayer=L.layerGroup().addTo(lmap);
     SQ.forEach(q=>{const rc=L.rectangle([[LAT0+q.r*DLAT,LNG0+q.k*DLNG],[LAT0+(q.r+1)*DLAT,LNG0+(q.k+1)*DLNG]],{color:GC[q.gov],weight:1,fillOpacity:.13,opacity:.85}).bindTooltip(sqName(q),{sticky:true}).on("click",()=>{state.sq=state.sq===q.id?"":q.id;track("view_square",{square:q.id});render()});q.rect=rc;rc.addTo(sqLayer)});
     GOVS.forEach(g=>L.marker(GOVLBL[g.id],{interactive:false,icon:L.divIcon({className:"",html:`<div class="glbl">${esc(g.n)}</div>`,iconSize:[110,24],iconAnchor:[55,12]})}).addTo(lmap))}
@@ -1120,10 +1134,10 @@ function openCard(id){
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button><button type="button" class="btn ghost" data-link="${b.id}">نسخ رابط هذا المحل</button></div>
   ${b.sample?"":`<form class="follow" data-follow="${b.id}"><b>تابع عروض هذا المحل</b><small>اترك رقم واتساب ليصلك جديد عروض «${esc(b.name)}» فقط. لا نشارك رقمك مع أحد، ويمكنك طلب الحذف في أي وقت.</small><div class="fr"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" aria-label="رقم واتساب" required><button type="submit" class="btn sea">تابع العروض</button></div><label><input type="checkbox" required> أوافق على أن يراسلني الدليل أو المحل بعروضه على واتساب</label></form>`}
   ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك بالاشتراك الكامل.":"اشترك لتظهر صورة محلك وموقعه على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة${canLinks?` من موقع ${esc(b.plat||"أفراح غزة")}`:""} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
-  cardId=id;if(!$("card").open)$("card").showModal();
+  cardId=id;if(!$("card").open)$("card").showModal();if(b.paid&&hasLoc(b))cardMap(b);
 }
 function toast(t){const el=$("toast");const host=[...document.querySelectorAll("dialog[open]")].pop()||document.body;if(el.parentNode!==host)host.appendChild(el);el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),Math.max(2500,t.length*90))}
 async function copy(text,ok){try{await navigator.clipboard.writeText(text);toast(ok)}catch(e){toast("تعذّر النسخ")}}
@@ -1141,6 +1155,7 @@ document.addEventListener("click",e=>{
   else if(t.hasAttribute("data-close"))$("card").close();
   else if(t.dataset.copy){track("contact_click",{via:"phone"});copy(fmtPhone(t.dataset.copy),"تم نسخ الرقم")}
   else if(t.dataset.share){const b=DATA.find(x=>x.id===t.dataset.share);copy(`${b.name}\n${catBy[b.cat].n}\n${[addrOf(b),govBy[b.gov].n].filter(Boolean).join("، ")}${b.paid&&hasLoc(b)?"\nالموقع: "+mapsUrl(b):""}${b.phone?"\nهاتف: "+fmtPhone(b.phone):""}\nمن دليل قطاع غزة التجاري 2027`,"تم نسخ البطاقة")}
+  else if(t.id==="noLoc"){state.noLoc=!state.noLoc;render()}
   else if(t.id==="reset"){state.q="";state.cat="all";state.sub="";state.sq="";state.gov="all";$("q").value="";render()}
 });
 document.addEventListener("click",e=>{const g=e.target.closest("[data-gal]");if(!g)return;const im=$("card").querySelector(".shot img");if(im){im.src=g.dataset.gal;im.removeAttribute("data-fb")}
@@ -1370,8 +1385,19 @@ $("b_nopaid").addEventListener("click",()=>{$("b_paid").value="";syncPaid();psNo
 $("b_gov").innerHTML=GOVS.map(g=>`<option value="${g.id}">${esc(g.n)}</option>`).join("");
 const syncAreas=()=>{$("b_areas").innerHTML=(govBy[$("b_gov").value]?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")};
 $("b_gov").addEventListener("change",syncAreas);
-const parseLoc=v=>{const m=String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/)||String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/);return m?[+m[1],+m[2]]:null};
-function openBiz(id){bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();$("b_findr").innerHTML="";fillCats();
+const parseLoc=v=>{const m=String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);return m?[+m[1],+m[2]]:null};
+/* Pick the shop's place by tapping the map; the pin can be dragged. */
+let pmap=null,ppin=null;
+function setPin(ll,write=true){const p=[+ll[0],+ll[1]];if(ppin)ppin.setLatLng(p);else{ppin=L.marker(p,{icon:bigPin("#e4572e"),draggable:true}).addTo(pmap);ppin.on("dragend",()=>{const q=ppin.getLatLng();setPin([q.lat,q.lng])})}
+  if(write){$("b_loc").value=p[0].toFixed(6)+","+p[1].toFixed(6);$("b_locmsg").textContent="تم تحديد الموقع. يمكنك سحب العلامة لتعديله، ثم احفظ."}}
+function openPick(){if(!window.L)return toast("تعذّر تحميل الخريطة. تأكد من الاتصال بالإنترنت.");$("b_map").hidden=false;
+  if(!pmap){pmap=L.map("b_map");tiles().addTo(pmap);pmap.on("click",e=>setPin([e.latlng.lat,e.latlng.lng]))}
+  if(ppin){ppin.remove();ppin=null}const ll=parseLoc($("b_loc").value);pmap.invalidateSize();
+  if(ll){setPin(ll,false);pmap.setView(ll,17)}else{pmap.setView(GOVLBL[$("b_gov").value]||[31.505,34.465],14);$("b_locmsg").textContent="كبّر الخريطة ثم اضغط على مكان المحل"}
+  $("b_map").scrollIntoView({block:"center"})}
+$("b_pick").addEventListener("click",openPick);
+$("b_loc").addEventListener("input",()=>{const ll=parseLoc($("b_loc").value);if(ll&&pmap&&!$("b_map").hidden){setPin(ll,false);pmap.setView(ll,17)}});
+function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;const b=id?DATA.find(x=>x.id===id):null;$("bizForm").reset();$("b_findr").innerHTML="";fillCats();
   $("bizT").textContent=b?"تعديل بيانات المحل":"إضافة محل";
   if(b){$("b_name").value=b.name;$("b_cat").value=b.cat;fillSubs(b.sub||"");$("b_gov").value=b.gov;$("b_area").value=b.area||"";$("b_street").value=b.street||"";$("b_phone").value=b.phone||"";setHours(b.hours);
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
@@ -1457,7 +1483,7 @@ document.addEventListener("click",e=>{const ad=e.target.closest("[data-bizad]");
   const b=DATA.find(x=>x.id===ad.dataset.bizad);if(!b)return;$("card").close();$("openAds").click();
   $("p_cat").value=b.cat;$("p_cat").dispatchEvent(new Event("change"));$("p_biz").value=b.id;choosePick(b.id);
   $("adsAdmin").querySelector("#adForm").scrollIntoView({block:"start"})},true);
-document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed)openBiz(ed.dataset.bizedit);else hideBiz(dl.dataset.bizdel)},true);
+document.addEventListener("click",e=>{const ed=e.target.closest("[data-bizedit]"),dl=e.target.closest("[data-bizdel]");if(!ed&&!dl)return;e.stopImmediatePropagation();if(ed){openBiz(ed.dataset.bizedit);if(ed.hasAttribute("data-toloc"))openPick()}else hideBiz(dl.dataset.bizdel)},true);
 /* ---------- Confirmed payment: recorded only after the money is in hand; it also extends the subscription ---------- */
 let payFor=null,payRef="";
 const payUntil=()=>{const b=DATA.find(x=>x.id===payFor),y=plus(today(),-1);return plus([b?.paidUntil||y,y,freeNow()?FREE_UNTIL:y].sort().pop(),(+$("y_months").value||0)*30)};
