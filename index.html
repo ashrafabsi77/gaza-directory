@@ -428,7 +428,7 @@ dialog{max-height:calc(100svh - 32px)}
       <span class="meta" id="pageMeta"></span>
       <div class="subs" id="subs" hidden></div>
       <div class="sectools" id="secTools" hidden></div>
-      <span class="sample" id="sampleNote">المحلات المكتوب عليها «مثال» أمثلة توضيحية، وصورها ليست صور المحلات</span>
+      <span class="sample" id="sampleNote">المحلات المكتوب عليها «مثال» بياناتها قيد المراجعة مع أصحابها</span>
       <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
     </div>
     <div id="mapView" hidden><p class="fine" id="mapNote" style="margin:12px 0 0;color:var(--mute)"></p><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
@@ -876,6 +876,9 @@ const SHOPS=[
 ["gm202","شركة مطابع النبراس","books","طباعة وتصوير","gaza","عسقولة","0597581212"],
 ["gm203","تكنو جيم","fun","صالات رياضية","gaza","تل الهوا","082621439"]];
 SHOPS.forEach(([id,name,cat,sub,gov,area,phone])=>{const g=GOVS.find(x=>x.id===gov);DATA.push({id,name,cat,sub,gov,area,street:"",phone,hours:"",lat:g.ll[0][0],lng:g.ll[0][1],paid:false,sample:false})});
+/* The made-up examples (b0, b1, …) are no longer listed. One that staff turned into a real shop lives in the database and stays. */
+const madeUp=b=>/^b\d+$/.test(b.id)&&b.sample&&!b.grp;
+DATA.splice(0,DATA.length,...DATA.filter(b=>!madeUp(b)));
 const S_CATS=CATS.map(c=>({...c})),S_DATA=DATA.map(b=>({...b}));
 const state={cat:"all",sub:"",sq:"",gov:"all",q:"",view:"list"};
 let ADS=[];
@@ -908,7 +911,7 @@ function applyDb(){
   data.forEach(b=>{b.paid=(b.paidUntil||"")>=today()||!!(b.demo&&b.sample);b.full=b.paid&&b.plan==="full";
     /* Shops waiting for their owner (مثال 2, مثال 3) are shown as full during the free period, so every card is one of three forms. */
     b.trial=!b.paid&&!!b.sample&&!!(b.grp||b.afrah)&&freeNow();if(b.trial)b.paid=b.full=true});
-  DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&catBy[b.cat]&&govBy[b.gov]));
+  DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&!madeUp(b)&&catBy[b.cat]&&govBy[b.gov]));
   if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
   if(state.sub&&!(catBy[state.cat]?.subs||[]).includes(state.sub))state.sub="";
 }
