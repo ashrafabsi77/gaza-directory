@@ -1,4 +1,4 @@
--- 034: محلات جُمعت من صفحات فيسبوك العامة (155 محلاً)، عليها «مثال 3» حتى تراجعها وتؤكدها مع صاحب المحل
+-- 034: محلات جُمعت من صفحات فيسبوك العامة (155 محلاً) ومن التسجيل الصوتي (19 محلاً)، عليها «مثال 3» حتى تراجعها وتؤكدها مع صاحب المحل
 -- المدخل: أشرف محمد العبسي. ساعات العمل 9:00 ص – 10:00 م مؤقتة. الصور غير موجودة هنا وتُضاف من رابط فيسبوك.
 -- لا يغيّر أي محل موجود، ويتخطى أي محل اسمه أو جواله أو رابطه موجود في الدليل. آمن للتشغيل أكثر من مرة.
 begin;
@@ -159,7 +159,26 @@ insert into _fb values
   ('nfba89a004c96','منجرة ومعرض الباشا للموبيليا','home','أثاث منزلي','gaza',null,null,null,'https://www.facebook.com/people/%D9%85%D9%86%D8%AC%D8%B1%D8%A9-%D9%88%D9%85%D8%B9%D8%B1%D8%B6-%D8%A7%D9%84%D8%A8%D8%A7%D8%B4%D8%A7-%D9%84%D9%84%D9%85%D9%88%D8%A8%D9%8A%D9%84%D9%8A%D8%A7/100087072225004'),
   ('nfb3693a73aa1','Cnc ملك للأثاث والديكور','home','أثاث منزلي','north','جباليا','دوار ستة الشهداء','0599128485','https://www.facebook.com/p/Cnc%D9%85%D9%84%D9%83--100063981820155'),
   ('nfb391920e7f0','محلات دير البلح للمواد الزراعية','agri','أدوات زراعية','mid','دير البلح',null,null,'https://www.facebook.com/DeiralBalah'),
-  ('nfb937817c33a','كافتيريا جود','food','كافيهات','khy','حي الأمل','شارع الرحمة، جمعية الثقافة والفكر الحر',null,'https://www.facebook.com/p/%D9%83%D8%A7%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7-%D8%AC%D9%88%D8%AF-100057032456795');
+  ('nfb937817c33a','كافتيريا جود','food','كافيهات','khy','حي الأمل','شارع الرحمة، جمعية الثقافة والفكر الحر',null,'https://www.facebook.com/p/%D9%83%D8%A7%D9%81%D8%AA%D9%8A%D8%B1%D9%8A%D8%A7-%D8%AC%D9%88%D8%AF-100057032456795'),
+  ('nau18243bf283','صيدلية سيلا فارم','health','صيدليات','gaza',null,null,'0598414664',null),
+  ('nauf70757d6b4','حلويات الملكي','food','حلويات وكيك','gaza',null,null,'0599353527',null),
+  ('nau1041cecebe','مهدي خدماتي','office',null,'gaza',null,null,'0566125588',null),
+  ('nau2b2b1e94c6','أبو ياسر شبير للمواد الغذائية','market','مواد تموينية بالجملة','gaza',null,null,null,null),
+  ('nau1edad2b9ba','مهدي للمفروشات والستائر','home','مفروشات وستائر','gaza',null,null,'0592736123',null),
+  ('naub437e1accb','صالون الوسام','beauty',null,'gaza',null,null,'0597248967',null),
+  ('naude95fcfda2','منجرة أبو شنب','crafts','نجارة','gaza',null,'منطقة دار بكر، مقابل بستيتا',null,null),
+  ('nau8e958df984','صيدلية البسمة','health','صيدليات','gaza',null,null,null,null),
+  ('nau3c782a9e90','مغسلة بدر','crafts','دراي كلين وغسيل ملابس','gaza',null,null,'0598702758',null),
+  ('naud57d6b7968','مكسرات عكيلة','market',null,'gaza',null,null,'0599332090',null),
+  ('nau999395141d','حرز الله للصرافة','money','صرافة','gaza',null,null,'0598440445',null),
+  ('nauf07faf322d','لاندلز دراي كلين','crafts','دراي كلين وغسيل ملابس','gaza',null,'شارع الشفاء','0599726957',null),
+  ('nau206774a95c','شركة بيت الديكور','home','أدوات ديكور','gaza',null,'شارع الشفاء',null,null),
+  ('nau33bf096238','قاعة روفان','wed','قاعات أفراح','gaza',null,null,'0598693030',null),
+  ('nauc58bd1bd8d','مركز أبو العينين للديكور','home','أدوات ديكور','gaza',null,null,'0599403012',null),
+  ('nau7c7476f207','صالون دلولة','beauty',null,'gaza',null,null,null,null),
+  ('nau42041fb21b','شركة ناهض العسل للستائر والمفروشات','home','مفروشات وستائر','gaza',null,null,'0592700645',null),
+  ('nauf4a1249258','الفستان الأبيض','wed','فساتين زفاف','gaza',null,null,'0595211687',null),
+  ('nau7eb134c6bd','الدهشان للكعك والبيتي فور','food','حلويات وكيك','gaza',null,null,'0567478901',null);
 
 create temp table _new on commit drop as
 select f.* from _fb f
@@ -182,5 +201,6 @@ commit;
 
 -- النتيجة
 select (select count(*) from public.directory_businesses where id like 'nfb%') as "محلات مثال 3 من فيسبوك",
-       155 - (select count(*) from public.directory_businesses where id like 'nfb%') as "تم تخطيها لأنها موجودة",
+       (select count(*) from public.directory_businesses where id like 'nau%') as "محلات مثال 3 من الصوت",
+       174 - (select count(*) from public.directory_businesses where id like 'nfb%' or id like 'nau%') as "تم تخطيها لأنها موجودة",
        (select p.full_name from public.directory_log l join public.profiles p on p.id = l.staff where l.business_id like 'nfb%' limit 1) as "المدخل";
