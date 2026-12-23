@@ -1,4 +1,4 @@
--- 034: محلات جُمعت من صفحات فيسبوك العامة (155 محلاً) ومن التسجيل الصوتي (19 محلاً)، عليها «مثال 3» حتى تراجعها وتؤكدها مع صاحب المحل
+-- 034: محلات جُمعت من صفحات فيسبوك العامة (155 محلاً) ومن التسجيل الصوتي (21 محلاً)، عليها «مثال 3» حتى تراجعها وتؤكدها مع صاحب المحل
 -- المدخل: أشرف محمد العبسي. ساعات العمل 9:00 ص – 10:00 م مؤقتة. الصور غير موجودة هنا وتُضاف من رابط فيسبوك.
 -- لا يغيّر أي محل موجود، ويتخطى أي محل اسمه أو جواله أو رابطه موجود في الدليل. آمن للتشغيل أكثر من مرة.
 begin;
@@ -178,7 +178,9 @@ insert into _fb values
   ('nau7c7476f207','صالون دلولة','beauty',null,'gaza',null,null,'0593432235',null),
   ('nau42041fb21b','شركة ناهض العسل للستائر والمفروشات','home','مفروشات وستائر','gaza',null,null,'0592700645',null),
   ('nauf4a1249258','الفستان الأبيض','wed','فساتين زفاف','gaza',null,null,'0595211687',null),
-  ('nau7eb134c6bd','الدهشان للكعك والبيتي فور','food','حلويات وكيك','gaza',null,null,'0567478901',null);
+  ('nau7eb134c6bd','الدهشان للكعك والبيتي فور','food','حلويات وكيك','gaza',null,null,'0567478901',null),
+  ('nauf13339107c','كيك المتربيعي','food','حلويات وكيك','gaza',null,null,'0597400082',null),
+  ('nau5b3c903796','عبود السودة للمعمول والحلقوم','food','حلويات وكيك','gaza',null,null,'0598777060',null);
 
 -- لمن شغّل النسخة الأولى: يكمل أرقام محلات الصوت الناقصة فقط، ولا يغيّر رقماً موجوداً
 update public.directory_businesses b set phone = f.phone
@@ -207,5 +209,5 @@ commit;
 -- النتيجة
 select (select count(*) from public.directory_businesses where id like 'nfb%') as "محلات مثال 3 من فيسبوك",
        (select count(*) from public.directory_businesses where id like 'nau%') as "محلات مثال 3 من الصوت",
-       174 - (select count(*) from public.directory_businesses where id like 'nfb%' or id like 'nau%') as "تم تخطيها لأنها موجودة",
+       176 - (select count(*) from public.directory_businesses where id like 'nfb%' or id like 'nau%') as "تم تخطيها لأنها موجودة",
        (select p.full_name from public.directory_log l join public.profiles p on p.id = l.staff where l.business_id like 'nfb%' limit 1) as "المدخل";
