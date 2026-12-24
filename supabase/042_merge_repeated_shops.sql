@@ -4,27 +4,25 @@ begin;
 select set_config('beonline.sync', 'on', true), set_config('ronaq.bypass', 'on', true);
 create temp table _m (new_id text, old_id text) on commit drop;
 insert into _m values
-
   ('nov1eefbff469f', 'gm042'),
-  ('nov625e6e85f0', 'nfdfd9da4a957'),
-  ('nov809b565f41', 'nfb3c15993754'),
-  ('novffd53c95ee', 'gm090'),
-  ('nov1a4823444d', 'nfc03487da5f2'),
-  ('nov40f7c3223c', 'nfdd7c4c78619'),
-  ('nov71177a86ab', 'nfcb8cf6c4910'),
-  ('nov61dee7f06b', 'gm113'),
-  ('nov3bcd28b157', 'nfc7f60d1e51f'),
-  ('novfc8c37c893', 'nfc987aa6da48'),
-  ('nov8115f56fa8', 'gm162'),
-  ('nov7efc1ea27d', 'nfb185e87c1d7'),
-  ('noveffc7df486', 'nos47f0ceca1d'),
-  ('novc5de12c83b', 'gm067'),
-  ('nov4f31802f48', 'gm008'),
-  ('novc4dc4a5ae6', 'gm116'),
-  ('nov3156f66479', 'nfcd80769156f');
+  ('nov3625e6e85f0', 'nfdfd9da4a957'),
+  ('nov2809b565f41', 'nfb3c15993754'),
+  ('nov2ffd53c95ee', 'gm090'),
+  ('nov21a4823444d', 'nfc03487da5f2'),
+  ('nov240f7c3223c', 'nfdd7c4c78619'),
+  ('nov271177a86ab', 'nfcb8cf6c4910'),
+  ('nov261dee7f06b', 'gm113'),
+  ('nov23bcd28b157', 'nfc7f60d1e51f'),
+  ('nov3fc8c37c893', 'nfc987aa6da48'),
+  ('nov18115f56fa8', 'gm162'),
+  ('nov37efc1ea27d', 'nfb185e87c1d7'),
+  ('nov2effc7df486', 'nos47f0ceca1d'),
+  ('nov3c5de12c83b', 'gm067'),
+  ('nov14f31802f48', 'gm008'),
+  ('nov2c4dc4a5ae6', 'gm116'),
+  ('nov23156f66479', 'nfcd80769156f');
 
 insert into public.directory_businesses (id, name, cat, sub, gov, area, phone, sample, hidden) values
-
   ('gm008', 'مطعم سنونو', 'food', 'مطاعم', 'gaza', 'تل الهوا، شارع بيروت', '0599468542', false, false),
   ('gm067', 'سوبرماركت العبدساوي', 'market', 'سوبرماركت', 'khy', null, null, false, false),
   ('gm090', 'عيادة روتس لطب وتجميل الأسنان — د. محمد حرزالله', 'health', 'عيادات أسنان', 'gaza', 'الوحدة', null, false, false),
@@ -47,4 +45,4 @@ commit;
 
 -- النتيجة
 select count(*) filter (where hidden) as "نسخ مكررة أُخفيت", count(*) as "من أصل"
-from public.directory_businesses where id in ('nov1eefbff469f', 'nov625e6e85f0', 'nov809b565f41', 'novffd53c95ee', 'nov1a4823444d', 'nov40f7c3223c', 'nov71177a86ab', 'nov61dee7f06b', 'nov3bcd28b157', 'novfc8c37c893', 'nov8115f56fa8', 'nov7efc1ea27d', 'noveffc7df486', 'novc5de12c83b', 'nov4f31802f48', 'novc4dc4a5ae6', 'nov3156f66479');
+from public.directory_businesses where id in ('nov1eefbff469f', 'nov3625e6e85f0', 'nov2809b565f41', 'nov2ffd53c95ee', 'nov21a4823444d', 'nov240f7c3223c', 'nov271177a86ab', 'nov261dee7f06b', 'nov23bcd28b157', 'nov3fc8c37c893', 'nov18115f56fa8', 'nov37efc1ea27d', 'nov2effc7df486', 'nov3c5de12c83b', 'nov14f31802f48', 'nov2c4dc4a5ae6', 'nov23156f66479');
