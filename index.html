@@ -236,6 +236,7 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .gal{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:thin}
 .gal button{flex:none;width:72px;height:56px;border:2px solid transparent;border-radius:10px;overflow:hidden;padding:0;background:#f3efe8;cursor:pointer}
 .gal button[aria-current=true]{border-color:var(--sea)}
+.upg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}.upg figure{margin:0;position:relative;aspect-ratio:1;border:1px solid var(--rule);border-radius:10px;overflow:hidden;background:var(--paper)}.upg img{width:100%;height:100%;object-fit:cover;display:block}.upg figure.off img{opacity:.25}.upg button{position:absolute;top:4px;left:4px;min-width:36px;min-height:36px;border:0;border-radius:18px;padding:0 10px;background:rgba(0,0,0,.72);color:#fff;cursor:pointer}.upg span{position:absolute;bottom:4px;right:4px;background:#ffd45a;color:#141210;border-radius:999px;padding:0 8px;font-size:12px;font-weight:700}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .showcase{margin:14px 0 6px}
 .showcase h2{font-size:18px;margin:0 0 8px}
@@ -489,7 +490,7 @@ dialog{max-height:calc(100svh - 32px)}
 <dialog id="card" aria-labelledby="cardName"></dialog>
 <dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openFol" hidden>المتابعون</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openUp" hidden>صور من التجار</button><button type="button" id="openFol" hidden>المتابعون</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="adForm" class="adform">
@@ -584,6 +585,9 @@ dialog{max-height:calc(100svh - 32px)}
 <label>العرض سارٍ حتى تاريخ<input id="o_end" type="date" required></label>
 <div class="pbox"><div class="ph"><b>صورة العرض (إن وُجدت)</b></div><div class="ps" id="o_pic" tabindex="0"></div></div>
 <button type="submit" class="btn sea" id="o_save">نشر العرض</button></form></dialog>
+<dialog id="upDlg" aria-labelledby="upT" style="max-width:min(860px,calc(100vw - 24px));width:100%"><div style="padding:20px;display:grid;gap:14px">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 id="upT" style="margin:0">صور وصلت من التجار</h2><button type="button" class="btn ghost" data-upclose>إغلاق</button></div>
+ <div id="upBody" style="display:grid;gap:14px"></div></div></dialog>
 <dialog id="folDlg" aria-labelledby="folT" style="max-width:min(760px,calc(100vw - 24px));width:100%"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="folT" style="margin:0;font-size:22px">المتابعون</h3><button type="button" class="btn ghost" data-folclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <div id="folBody" style="display:grid;gap:10px" aria-live="polite"></div></div></dialog>
@@ -979,7 +983,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const PHOTOS={"food": ["XqmxSY7PAlE", "3V7VrylTrCk", "kIUkCpWyCjk", "XCY9LyIfffo", "N_0JWU58npo"], "market": ["2Vl1JZFmtOw", "qKvcBU3-q_E", "EJNR0CJMaU8", "8ZUcq8z2SMM", "H6JDMQ0ym8k"], "fashion": ["MHN96iFvKIU", "JA6puEzNt5g", "aJe1a2ZpubA", "9WEShb3-l7U", "LxgOZ6n5-4g"], "mobile": ["ZvhZBzwmLic", "OuKBpYTWLu4", "Hqk5hcD0QF4", "MKSh191933w", "AzYcjEE3mw0"], "health": ["tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI", "fTQHPb6r4wQ", "tvP6pCnq9iI"], "build": ["t5YUoHW6zRo", "Ybxh0KVEI-k", "BLw1hVxlKlQ", "wYKgV2SZMc8", "OIfFRthAASc"], "home": ["1E8DirSjzR4", "FCS0s2hr-AE", "BfMkZhs2El8", "c0JoR_-2x3E", "nixb-gHNgkU"], "beauty": ["BBGyxhtPpC0", "k6RsU8om2UE", "OOKPHqAICKA", "cSb1Bm5ZAxk", "EW_rqoSdDes"], "cars": ["XP8o9_Arwqg", "iFQpqbLMOFU", "rU_bvNfr8pQ", "XP8o9_Arwqg", "iFQpqbLMOFU"], "crafts": ["WWLuyDP3t1U", "iEW3iKU9geI", "gJWlckmTeYc", "XfpcUoV49MY", "ILBrHd6PFJA"], "edu": ["z3SEWxnEu3Q", "RBxh2DjoQWY", "ggeZ9oyI-PE", "Cfpsdc11YVc", "6pIde2VxHqQ"], "office": ["5Tebpx2JEr4", "G7Ta6kIv6qU", "2cWK8EW4fRw", "I8sWaXL5ezo", "33vCWwFP_R4"]};
 /* Golden pen: the general manager (ADMIN account of أفراح غزة) replaces a shop's photo. Photos are kept in Supabase. */
 const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
-const OVR={},EXTRA={};let OFFERS=[],offReady=false;let sb=null,isAdmin=false,adminId=null;
+const OVR={},EXTRA={};let OFFERS=[],offReady=false,upReady=false,UPS=[],upBusy=false;const ASKED={};let sb=null,isAdmin=false,adminId=null;
 /* The shop's place on the company platforms: shown only to the general manager and whoever he gives «رابط الدليل والمنصات». */
 let canLinks=false,cardId=null;
 const photoUrl=(b,w)=>OVR[b.id]||b.img||(b.sample&&PHOTOS[b.cat]&&/^b\d+$/.test(b.id)?`https://unsplash.com/photos/${PHOTOS[b.cat][parseInt(b.id.slice(1))%5]}/download?w=${w}`:null);
@@ -1269,7 +1273,7 @@ async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.us
     if(isAdmin){canLinks=lv===1;if(!canLinks){const pr=await sb.rpc("my_permissions");canLinks=!pr.error&&(pr.data||[]).includes("LINKS")}}
     if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الموظفون والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الموظفون والصلاحيات»")}}
   $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
-  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=$("openLog").hidden=$("openFol").hidden=!canManage;if(isAdmin)loadStaff();render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
+  $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=$("openLog").hidden=$("openFol").hidden=!canManage;if(isAdmin)loadStaff();$("openUp").hidden=true;if(isAdmin)loadUps().then(()=>{if($("card").open&&cardId)openCard(cardId)});render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
 async function loadOffers(){if(!sb)return;const{data,error}=await sb.from("directory_offers").select("*").order("created_at",{ascending:false}).limit(1000);offReady=!error;if(!error)OFFERS=(data||[]).filter(o=>!o.image_url||/^https:\/\//i.test(o.image_url))}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
 /* The public shop list is kept on the device, so the next visit can search all shops at once, even before the internet answers. */
@@ -1283,7 +1287,7 @@ async function initSupa(){
   await new Promise((r,j)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}).catch(()=>{});
   if(!window.supabase){loading=false;if(!loadFail){loadFail=true;render()}if(!sug.hidden)drawSug();setTimeout(initSupa,10000);return}
   sb=window.supabase.createClient(SUPA.url,SUPA.key);
-  const photos=async()=>{let ph=await sb.from("directory_photos").select("business_id,url,extra");if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
+  const photos=async()=>{let ph;try{ph={data:await allRows(()=>sb.from("directory_photos").select("business_id,url,extra").order("business_id"))}}catch(e){ph={error:e}}if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
   (ph.data||[]).forEach(r=>{if(r.url)OVR[r.business_id]=r.url;if(Array.isArray(r.extra)&&r.extra.length)EXTRA[r.business_id]=r.extra.filter(u=>/^https:\/\//i.test(u))})};
   await Promise.all([photos().catch(()=>{}),loadOffers().catch(()=>{}),loadAfrah(),loadEntries().then(ok=>{loadFail=!ok},()=>{loadFail=true})]);
   loading=false;render();if(!sug.hidden)drawSug();openTarget();
@@ -1293,18 +1297,22 @@ async function initSupa(){
 /* A link ending in #b-<id> (from أفراح غزة, عيادات غزة and the other Be Online sites) opens that shop's card directly. */
 const targetBiz=()=>location.hash.startsWith("#b-")?decodeURIComponent(location.hash.slice(3)):null;
 /* Asks the owner for his own photos and his approval, in one ready WhatsApp message. Staff press send themselves. */
-const askWa=b=>{const p=normPhone(b.phone);return p&&!b.afrah?`<a class="btn wa" data-askpics target="_blank" rel="noopener" href="https://wa.me/970${p.slice(1)}?text=${encodeURIComponent(`السلام عليكم،
+const askMsg=(b,link)=>`السلام عليكم،
 معكم «دليل قطاع غزة التجاري 2027» من Be Online IT.
 محلكم «${b.name}» له صفحة في الدليل:
 https://daleel-gaza-2027.vercel.app/#b-${encodeURIComponent(b.id)}
 
 عرض الصور والاشتراك الكامل مجاني حتى 15/2/2027.
-لو سمحتم أرسلوا لنا هنا:
+${link?`لإضافة صور محلكم وتصحيح بياناته افتحوا هذا الرابط الخاص بكم:
+${link}`:`لو سمحتم أرسلوا لنا هنا:
 1) صورة رئيسية للمحل، وحتى 10 صور لبضاعتكم
 2) تأكيد العنوان ورقم الجوال وساعات العمل
 
-إرسالكم للصور موافقة منكم على نشرها في الدليل. وإن كنتم لا ترغبون بوجود المحل في الدليل، فأخبرونا ونحذفه.
-شكراً لكم.`)}">اطلب الصور من صاحب المحل</a>`:""};
+إرسالكم للصور موافقة منكم على نشرها في الدليل.`}
+
+وإن كنتم لا ترغبون بوجود المحل في الدليل، فأخبرونا ونحذفه.
+شكراً لكم.`;
+const askWa=b=>b.afrah?"":(normPhone(b.phone)?`<button type="button" class="btn wa" data-askpics="${esc(b.id)}">اطلب الصور من صاحب المحل</button>`:"")+(upReady?`<button type="button" class="btn ghost" data-copyup="${esc(b.id)}">انسخ رابط رفع الصور</button>`:"")+(ASKED[b.id]?`<small style="flex-basis:100%;color:var(--mute)">جُهّز له رابط الصور يوم ${esc(dmy(gz(ASKED[b.id]).d))}</small>`:"");
 const normPhone=v=>{let d=String(v||"").replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g,"").replace(/^(00)?(970|972)/,"");if(d[0]!=="0")d="0"+d;return /^05[0-9]{8}$/.test(d)?d:""};
 const supaPost=(table,row)=>fetch(SUPA.url+"/rest/v1/"+table,{method:"POST",headers:{apikey:SUPA.key,Authorization:"Bearer "+SUPA.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
 const SEEN=new Set();
@@ -1724,6 +1732,49 @@ document.addEventListener("click",async e=>{const n=e.target.closest("[data-offn
   if(!confirm("إنهاء هذا العرض الآن؟ لن يظهر للزوار بعدها."))return;const o=OFFERS.find(x=>x.id===s.dataset.offstop);s.disabled=true;
   const{error}=await sb.from("directory_offers").update({stopped:true}).eq("id",s.dataset.offstop);if(error){s.disabled=false;return dbErr(error,"تعذّر إنهاء العرض")}
   await loadOffers();render();toast("انتهى العرض");if(o&&$("card").open)openCard(o.business_id)});
+/* ---------- Photos sent by shop owners: each owner has a private link; nothing is shown until a staff member approves ---------- */
+const UPB="merchant-uploads",UPSITE="https://daleel-gaza-2027.vercel.app/upload.html#";
+const upCount=()=>{$("openUp").textContent=UPS.length?`صور من التجار (${UPS.length})`:"صور من التجار"};
+async function loadUps(){if(!sb||!isAdmin)return;
+  try{const[u,l]=await Promise.all([allRows(()=>sb.from("directory_uploads").select("*").eq("status","pending").order("created_at").order("id")),allRows(()=>sb.from("directory_upload_links").select("business_id,created_at").order("created_at").order("token"))]);
+    UPS=u;l.forEach(x=>{ASKED[x.business_id]=x.created_at});upReady=true}catch(e){upReady=false}
+  $("openUp").hidden=!upReady||!isAdmin;upCount()}
+setInterval(()=>{if(isAdmin&&upReady&&!document.hidden&&!$("upDlg").open)loadUps()},180000);
+async function upLink(b){const soon=new Date(Date.now()+3*864e5).toISOString(),old=await sb.from("directory_upload_links").select("token").eq("business_id",b.id).gt("expires_at",soon).order("expires_at",{ascending:false}).limit(1);
+  if(old.error)throw old.error;let t=old.data?.[0]?.token;
+  if(!t){t=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,"0")).join("");const{error}=await sb.from("directory_upload_links").insert({token:t,business_id:b.id,business_name:b.name.slice(0,200),created_by:adminId});if(error)throw error;ASKED[b.id]=new Date().toISOString()}
+  return UPSITE+t}
+document.addEventListener("click",async e=>{const a=e.target.closest("[data-askpics]"),c=e.target.closest("[data-copyup]");if(!a&&!c||!isAdmin)return;const b=DATA.find(x=>x.id===(a||c).dataset[a?"askpics":"copyup"]);if(!b)return;
+  if(c){c.disabled=true;try{await copy(await upLink(b),"نُسخ رابط رفع الصور لهذا المحل")}catch(err){dbErr(err,"تعذّر تجهيز الرابط")}finally{c.disabled=false}return}
+  const w=window.open("","_blank");if(!w)return toast("اسمح للموقع بفتح نافذة جديدة ثم اضغط مرة أخرى");w.opener=null;let link="";
+  if(upReady)try{link=await upLink(b)}catch(err){console.error(err);w.close();return dbErr(err,"تعذّر تجهيز الرابط")}
+  w.location.replace("https://wa.me/970"+normPhone(b.phone).slice(1)+"?text="+encodeURIComponent(askMsg(b,link)))});
+async function openUps(){if(!isAdmin)return;$("upBody").innerHTML="<p>جارٍ تحضير الصور…</p>";if(!$("upDlg").open)$("upDlg").showModal();await loadUps();if(!upReady){$("upBody").innerHTML="<p>تعذّر تحضير القائمة. تأكد من الإنترنت ثم افتحها مرة أخرى.</p>";return}await drawUps()}
+async function drawUps(){upCount();const box=$("upBody"),show=UPS.slice(0,10),paths=show.flatMap(u=>u.files||[]);let src={};
+  if(paths.length){const{data,error}=await sb.storage.from(UPB).createSignedUrls(paths,3600);if(error)console.error(error);(data||[]).forEach(x=>{if(x.signedUrl)src[x.path]=x.signedUrl})}
+  box.innerHTML=show.map(u=>{const b=DATA.find(x=>x.id===u.business_id),info=[["الجوال",u.phone],["العنوان",u.address],["ساعات العمل",u.hours],["ملاحظة",u.note]].filter(x=>x[1]);
+    return`<section class="pbox" data-up="${esc(u.id)}" style="display:grid;gap:10px"><div class="ph"><b>${esc(b?.name||u.business_name)}</b><small>${esc(dmy(gz(u.created_at).d))}${b?` · ${esc(govBy[b.gov].n)}`:" · المحل غير معروض الآن"}</small></div>`
+    +(u.wants_removal?`<p style="margin:0;font-weight:700;color:#b3261e">صاحب المحل يطلب حذف محله من الدليل.</p>`:`<div class="upg">${(u.files||[]).map((f,i)=>`<figure data-f="${esc(f)}">${src[f]?`<a href="${esc(src[f])}" target="_blank" rel="noopener"><img alt="صورة ${i+1}" src="${esc(src[f])}"></a>`:"<small>تعذّر عرض الصورة</small>"}${i?"":"<span>الرئيسية</span>"}<button type="button" data-upx aria-label="استبعاد الصورة ${i+1}">×</button></figure>`).join("")}</div>`)
+    +(info.length?`<div><b>بيانات كتبها صاحب المحل</b>${info.map(([k,v])=>`<div>${k}: <bdi>${esc(v)}</bdi></div>`).join("")}<small>لا تتغير بيانات المحل وحدها. عدّلها من «تعديل بيانات المحل» بعد التأكد.</small></div>`:"")
+    +`<div class="actions">${u.wants_removal?`<button type="button" class="btn sea" data-updone>تم التعامل مع الطلب</button>`:`<button type="button" class="btn sea" data-upok${b?"":" disabled"}>موافقة ونشر الصور</button><button type="button" class="btn ghost" data-upno>رفض</button>`}${b?`<button type="button" class="btn ghost" data-upcard>افتح المحل</button>`:""}</div></section>`}).join("")
+    +(UPS.length>show.length?`<p style="margin:0">بقي ${UPS.length-show.length} طلبات أخرى، تظهر بعد الانتهاء من هذه.</p>`:"")||"<p>لا صور جديدة الآن. عندما يرفع تاجر صوره تظهر هنا.</p>"}
+/* Approved photos are copied to the site's own photo store; the shop's earlier photos stay after the new ones, up to 10 extra. */
+async function upApprove(u,files){const b=DATA.find(x=>x.id===u.business_id),urls=[];if(!b)throw new Error("shop");
+  for(let i=0;i<files.length;i++){toast(`جارٍ نشر الصور… (${i+1} من ${files.length})`);const d=await sb.storage.from(UPB).download(files[i]);if(d.error)throw d.error;
+    const path=`${adminId}/directory/${b.id}-m${i}-${Date.now()}.jpg`,up=await sb.storage.from("banners").upload(path,d.data,{contentType:"image/jpeg"});if(up.error)throw up.error;urls.push(sb.storage.from("banners").getPublicUrl(path).data.publicUrl)}
+  const had=demoOnly(b)?[]:[OVR[b.id]||b.img,...(EXTRA[b.id]||(b.imgs||[]).slice(1))].filter(x=>/^https:\/\//i.test(x||"")),all=[...new Set([...urls,...had])],extra=all.slice(1,11);
+  const{error}=await sb.from("directory_photos").upsert({business_id:b.id,url:all[0],extra,updated_at:new Date().toISOString()});if(error)throw error;OVR[b.id]=all[0];EXTRA[b.id]=extra}
+async function upClose(u,status){const{error}=await sb.from("directory_uploads").update({status,reviewed_by:adminId,reviewed_at:new Date().toISOString()}).eq("id",u.id);if(error)throw error;
+  const used=new Set(UPS.filter(x=>x!==u).flatMap(x=>x.files||[])),del=(u.files||[]).filter(f=>!used.has(f));if(del.length)await sb.storage.from(UPB).remove(del).catch(()=>{});UPS=UPS.filter(x=>x!==u)}
+$("openUp").addEventListener("click",openUps);document.querySelector("[data-upclose]").addEventListener("click",()=>$("upDlg").close());
+$("upBody").addEventListener("click",async e=>{const t=e.target.closest("button"),sec=e.target.closest("[data-up]");if(!t||!sec||upBusy)return;const u=UPS.find(x=>x.id===sec.dataset.up);if(!u)return;
+  if(t.hasAttribute("data-upx")){const f=t.closest("figure"),off=f.classList.toggle("off");t.textContent=off?"إرجاع":"×";return}
+  if(t.hasAttribute("data-upcard")){$("upDlg").close();return openCard(u.business_id)}
+  const files=[...sec.querySelectorAll("figure:not(.off)")].map(f=>f.dataset.f),ok=t.hasAttribute("data-upok");
+  if(ok&&!files.length)return toast("استبعدت كل الصور. اضغط «رفض» إن كنت لا تريدها");if(t.hasAttribute("data-upno")&&!confirm("رفض هذه الصور وحذفها؟ لا يمكن التراجع."))return;
+  upBusy=true;sec.querySelectorAll("button").forEach(x=>x.disabled=true);
+  try{if(ok)await upApprove(u,files);await upClose(u,t.hasAttribute("data-upno")?"rejected":"approved");toast(ok?"نُشرت الصور في صفحة المحل":"تم");if(ok)render();await drawUps()}
+  catch(err){console.error(err);sec.querySelectorAll("button").forEach(x=>x.disabled=false);dbErr(err,"لم يكتمل الأمر. حاول مرة أخرى")}finally{upBusy=false}});
 /* ---------- Followers (managers): who follows each shop, and sending an offer by WhatsApp one by one ---------- */
 let FOL=[],SENT=new Set(),folBiz=null,folOff="",folMsg="";
 const offMsg=(b,o)=>`مرحباً، عرض جديد من «${b.name}»:\n${o.body}\nالعرض سارٍ حتى ${dmy(o.ends_on)}\nالتفاصيل: ${location.origin+location.pathname}#b-${encodeURIComponent(b.id)}\n\nوصلتك هذه الرسالة لأنك تتابع عروض المحل في دليل قطاع غزة التجاري 2027. لإيقافها أرسل: إيقاف`;
