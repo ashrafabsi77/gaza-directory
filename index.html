@@ -1701,12 +1701,17 @@ function drawPS(){psNote();document.querySelectorAll("#w_photos .ps").forEach(el
 function fillPS(b){const real=b&&!demoOnly(b);PS.length=0;PS[0]={url:real?(OVR[b.id]||b.img||null):null};
   const ex=real?(EXTRA[b.id]||(b.imgs||[]).slice(1)):[];for(let i=1;i<=10;i++)PS[i]={url:ex[i-1]||null};
   PS0=PS.map(x=>x.url);psAt=PS[0].url?Math.max(1,PS.findIndex((x,i)=>i&&!x.url)):0;if(psAt<0)psAt=1;drawPS();syncFb()}
-const setPS=(i,blob)=>{PS[i]={blob,prev:URL.createObjectURL(blob),url:null};psAt=PS.findIndex((x,k)=>k>i&&!x.url&&!x.blob);if(psAt<0)psAt=i;drawPS()};
+/* The same picture is never added twice (a repeated paste, or a copy that failed and pasted the previous picture again). */
+const picKey=async b=>{try{return[...new Uint8Array(await crypto.subtle.digest("SHA-256",await b.arrayBuffer()))].join()}catch{return""}};
+const picAt=k=>k?PS.findIndex(x=>x&&x.blob&&x.k===k):-1;
+const setPS=async(i,blob)=>{const k=await picKey(blob),had=picAt(k);if(had>=0)return toast(`هذه الصورة موجودة في ${had?"خانة "+had:"الصورة الرئيسية"}. لإضافة صورة أخرى انسخها أولاً من جديد`);
+  PS[i]={blob,k,prev:URL.createObjectURL(blob),url:null};psAt=PS.findIndex((x,k)=>k>i&&!x.url&&!x.blob);if(psAt<0)psAt=i;drawPS()};
 /* Many photos at once: the first goes where the staff member is, the rest fill the empty boxes in order. Nothing already there is replaced except the chosen box. */
 const imgsOf=l=>[...(l||[])].filter(f=>/^image\//.test(f.type));
-function setMany(files,at){if(!files.length)return toast("لم أجد صوراً في الملفات التي اخترتها");
+async function setMany(files,at){if(!files.length)return toast("لم أجد صوراً في الملفات التي اخترتها");
+  const keys=await Promise.all(files.map(picKey)),K=new Map(files.map((f,n)=>[f,keys[n]]));files=files.filter((f,n)=>!keys[n]||keys.indexOf(keys[n])===n&&picAt(keys[n])<0);if(!files.length)return toast("هذه الصور موجودة هنا من قبل");
   const slots=[at,...PS.keys()].filter((k,n,a)=>a.indexOf(k)===n&&(k===at||!PS[k]?.url&&!PS[k]?.blob)),put=files.slice(0,slots.length);
-  put.forEach((f,n)=>{PS[slots[n]]={blob:f,prev:URL.createObjectURL(f),url:null}});const nx=PS.findIndex(x=>!x.url&&!x.blob);psAt=nx<0?0:nx;drawPS();
+  put.forEach((f,n)=>{PS[slots[n]]={blob:f,k:K.get(f),prev:URL.createObjectURL(f),url:null}});const nx=PS.findIndex(x=>!x.url&&!x.blob);psAt=nx<0?0:nx;drawPS();
   const left=files.length-put.length;toast(put.length===1?"تمت إضافة الصورة":put.length===2&&!left?"تمت إضافة صورتين":`تمت إضافة ${put.length} صور`+(left?`، ولم يبقَ مكان لـ ${left}`:""))}
 $("b_many").addEventListener("click",()=>{const at=PS.findIndex(x=>!x.url&&!x.blob);if(at<0)return toast("كل خانات الصور ممتلئة. احذف صورة أولاً");const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.id="manyIn";i.hidden=true;document.body.appendChild(i);
   i.onchange=()=>{setMany(imgsOf(i.files),at);i.remove()};i.oncancel=()=>i.remove();i.click()});
@@ -1725,7 +1730,8 @@ psBox.addEventListener("click",async e=>{const rm=e.target.closest("[data-psrm]"
 psBox.addEventListener("focusin",e=>{const el=e.target.closest(".ps");if(el&&+el.dataset.ps!==psAt){psAt=+el.dataset.ps;drawPS();psBox.querySelector(`[data-ps="${psAt}"]`).focus()}});
 psBox.addEventListener("dragover",e=>{const el=e.target.closest(".ps");if(!el)return;e.preventDefault();el.classList.add("over")});
 psBox.addEventListener("dragleave",e=>{const el=e.target.closest(".ps");if(el)el.classList.remove("over")});
-psBox.addEventListener("drop",e=>{const el=e.target.closest(".ps");if(!el)return;e.preventDefault();el.classList.remove("over");psAt=+el.dataset.ps;takePS(psAt,e.dataTransfer)});
+psBox.addEventListener("drop",e=>{const el=e.target.closest(".ps");if(!el)return;e.preventDefault();e.stopPropagation(); /* or the form below would add the same picture to the next empty box */
+  el.classList.remove("over");psAt=+el.dataset.ps;takePS(psAt,e.dataTransfer)});
 $("bizDlg").addEventListener("dragover",e=>e.preventDefault());$("bizDlg").addEventListener("drop",e=>{if(e.target.closest(".ps"))return;e.preventDefault();const fs=imgsOf(e.dataTransfer.files),at=PS.findIndex(x=>!x.url&&!x.blob);if(fs.length)at<0?toast("كل خانات الصور ممتلئة. احذف صورة أولاً"):setMany(fs,at)});
 document.addEventListener("paste",e=>{if(!$("bizDlg").open||e.target.closest?.("input,textarea,select"))return;const d=e.clipboardData;if(!d)return;e.preventDefault();takePS(psAt,d)});
 /* Uploads new photos; returns true when the extra photos could not be saved yet. */
