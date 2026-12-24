@@ -535,7 +535,7 @@ dialog{max-height:calc(100svh - 32px)}
  <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" autocomplete="off" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
  <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sea" id="b_pick" style="min-height:38px">اختر الموقع على الخريطة</button><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
  <div class="wide pickmap" id="b_map" hidden></div>
- <label>فيسبوك<input id="b_fb" dir="ltr" autocomplete="off" placeholder="رابط الصفحة أو اسمها"></label>
+ <label>فيسبوك<input id="b_fb" dir="ltr" autocomplete="off" placeholder="رابط الصفحة أو اسمها"><small id="b_fbmsg" role="alert" style="color:#b42318;font-weight:700"></small></label>
  <label>إنستغرام<input id="b_ig" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
  <label>تيك توك<input id="b_tt" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
  <label>تلغرام<input id="b_tg" dir="ltr" autocomplete="off" placeholder="رابط القناة أو اسمها"></label>
@@ -1490,7 +1490,7 @@ function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;bizSrc=null;$(
   if(!b)setHours("9:00 ص – 10:00 م");
   $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";syncPaid();fillPS(b);if(!b&&freeNow())add30("full");
   fillMkt();$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_mkt").disabled=!!b&&!canManage;
-  $("b_locmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbqBox").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
+  $("b_locmsg").textContent="";$("b_fbmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbqBox").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
 /* A new branch: a separate shop that starts as a copy (name, section, hours, links, photos). Only its place is filled in. */
 const brBase=n=>String(n||"").replace(/\s*[—–-]\s*فرع\s.*$/,"").trim();
@@ -1504,6 +1504,19 @@ function openBranch(id){const s=DATA.find(x=>x.id===id);if(!s||!isAdmin||demoOnl
   $("b_name").value=brAuto=brName();fillPS(s);PS0=PS.map(()=>null);$("b_area").focus()}
 $("b_area").addEventListener("input",syncBr);$("b_gov").addEventListener("change",syncBr);
 document.addEventListener("click",e=>{const t=e.target.closest("[data-bizbranch]");if(t){e.stopImmediatePropagation();openBranch(t.dataset.bizbranch)}},true);
+/* ---------- One Facebook page = one shop ----------
+   When copying fails, the paste brings back the previous shop's link. A link that already belongs to another shop is refused. */
+const fbKey=v=>{let t=String(v||"").trim();if(!t)return"";if(!/^https?:/i.test(t))t="https://www.facebook.com/"+t.replace(/^@|^(www\.|m\.|web\.)?facebook\.com\//i,"");let U;try{U=new URL(t)}catch{return""}
+  if(!/(^|\.)(facebook\.com|fb\.com|fb\.me)$/i.test(U.hostname))return"";
+  const seg=decodeURIComponent(U.pathname).split("/").filter(Boolean).map(x=>x.toLowerCase()),id=U.searchParams.get("id");if(id&&(seg[0]==="profile.php"||!seg.length))return id;
+  if(["p","people","pages"].includes(seg[0])){const m=(seg[2]||seg[1]||"").match(/(\d{9,})$/);if(m)return m[1]}
+  return["share","groups"].includes(seg[0])?seg.join("/"):seg[0]||""};
+/* The other shop that already has this link. Branches of one shop may share a page. */
+function fbOwner(v){const k=fbKey(v);if(!k)return null;const me=bizFor||bizNew,old=me&&DATA.find(x=>x.id===me);if(bizSrc||old&&fbKey(old.fb)===k)return null;
+  const nm=norm($("b_name").value);return DATA.find(x=>x.id!==me&&x.fb&&fbKey(x.fb)===k&&norm(x.name)!==nm&&!(nm&&brBase(x.name)===brBase($("b_name").value)))||null}
+const fbWarn=x=>`هذا رابط «${x.name}» المسجل في الدليل. يبدو أن النسخ لم ينجح ولُصق الرابط السابق: انسخ رابط هذا المحل مرة أخرى.`;
+const syncFbMsg=()=>{const x=fbOwner($("b_fb").value);$("b_fbmsg").textContent=x?fbWarn(x):"";return x};
+["b_fb","b_name"].forEach(i=>$(i).addEventListener("input",syncFbMsg));
 /* ---------- Quick paste from Facebook: paste or drag a page's name, phone and links once and the fields fill themselves ---------- */
 const fqAr=t=>String(t||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d));
 const fqClean=t=>fqAr(t).replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/[\u{1F000}-\u{1FFFF}\u2600-\u27BF\uFE0F]/gu,"").replace(/^\s*\(\d+\+?\)\s*/,"").replace(/\s*[|\-–—]\s*(Facebook|فيسبوك|فايسبوك)\s*$/i,"").replace(/\s+/g," ").trim();
@@ -1527,14 +1540,14 @@ function fqFill(raw){const t=String(raw||"").trim(),done=[],warn=[];if(!t){$("fb
       if(hit){$("b_gov").value=hit.g.id;syncAreas();$("b_area").value=hit.a;done.push("المنطقة")}else if(!$("b_street").value.trim()){$("b_street").value=rest.slice(0,120);done.push("العنوان (راجعه)")}}}
   else warn.push("لم أجد اسماً");
   const ph=fqPhone(t);if(ph){$("b_phone").value=ph;done.push("الهاتف")}
-  if(L.fb){$("b_fb").value=L.fb;done.push("فيسبوك")}if(L.ig){$("b_ig").value=L.ig;done.push("إنستغرام")}if(L.tt){$("b_tt").value=L.tt;done.push("تيك توك")}if(L.tg){$("b_tg").value=L.tg;done.push("تلغرام")}
+  if(L.fb){const x=fbOwner(L.fb);if(x){$("b_fb").value="";warn.push(fbWarn(x))}else{$("b_fb").value=L.fb;done.push("فيسبوك")}$("b_fbmsg").textContent=""}if(L.ig){$("b_ig").value=L.ig;done.push("إنستغرام")}if(L.tt){$("b_tt").value=L.tt;done.push("تيك توك")}if(L.tg){$("b_tg").value=L.tg;done.push("تلغرام")}
   {const wm=(fqAr(t).match(/(?:https?:\/\/|www\.)[^\s<>"'،]+/gi)||[]).map(x=>x.replace(/[).,;:]+$/,"")).find(x=>!/facebook\.com|fb\.com|fb\.me|instagram\.com|tiktok\.com|t\.me|google\.|goo\.gl|wa\.me|whatsapp\.com/i.test(x));
     if(wm){$("b_web").value=/^https?:/i.test(wm)?wm:"https://"+wm;done.push("موقع المحل")}}
   if(L.map){if(parseLoc(L.map)){$("b_loc").value=L.map;done.push("الموقع")}else warn.push("رابط الخرائط مختصر: افتحه والصق الرابط الطويل في خانة الموقع")}
   if(!$("b_sub").value){const n=fqNrm(t);let best=null;for(const c of CATS)for(const sb of c.subs||[]){const k=fqNrm(sb);if(k.length>=4&&n.includes(k)&&(!best||k.length>best.k.length))best={c,sb,k}}
     if(best){$("b_cat").value=best.c.id;fillSubs(best.sb);done.push("القسم: "+best.sb+" (غيّره إن لم يناسب)")}}
-  $("fbq_msg").textContent=(done.length?"تم ملء: "+done.join("، ")+". ":"")+warn.join(" · ");$("fbq_msg").style.color=done.length?"var(--sea,#0b7285)":"#b42318";
-  if(done.length){if(!warn.length)$("fbq_t").value="";$("b_name").scrollIntoView({block:"center"})}}
+  $("fbq_msg").textContent=(done.length?"تم ملء: "+done.join("، ")+". ":"")+warn.join(" · ");$("fbq_msg").style.color=done.length&&!warn.length?"var(--sea,#0b7285)":"#b42318";
+  if(done.length){if(!warn.length){$("fbq_t").value="";$("b_name").scrollIntoView({block:"center"})}}}
 const fqT=$("fbq_t");
 fqT.addEventListener("paste",()=>setTimeout(()=>fqFill(fqT.value),30));
 fqT.addEventListener("dragover",e=>{e.preventDefault();fqT.classList.add("over")});fqT.addEventListener("dragleave",()=>fqT.classList.remove("over"));
@@ -1555,6 +1568,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   if(bizSrc&&!$("b_area").value.trim()&&!$("b_street").value.trim()){$("b_area").focus();return toast("اكتب منطقة الفرع أو شارعه أولاً")}
   if(!bizFor){const nm=norm($("b_name").value),ph=cleanPhone($("b_phone").value),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
     if(dup&&!confirm(`«${dup.name}» موجود في الدليل مسبقاً في قسم «${catBy[dup.cat].n}». هل تضيفه مرة ثانية؟`))return}
+  {const x=syncFbMsg();if(x){$("b_fb").scrollIntoView({block:"center"});$("b_fb").focus({preventScroll:true});return toast(fbWarn(x))}}
   if(canManage&&freeNow()&&PS[0]&&(PS[0].url||PS[0].blob)&&!(isDate($("b_paid").value)&&$("b_paid").value>=today())&&!$("b_sample").checked&&confirm(`المحل بدون اشتراك، فلن تظهر صورته للزوار. هل تفعّل له الاشتراك الكامل المجاني حتى ${dmy(FREE_UNTIL)}؟`))add30("full");
   $("b_save").disabled=true;
   try{const id=bizFor||(bizNew=bizNew||newId("n")),old=DATA.find(x=>x.id===id);
@@ -1664,6 +1678,14 @@ function choosePick(id){const b=DATA.find(x=>x.id===id);pickBiz=b||null;$("p_sel
 $("p_biz").addEventListener("change",()=>choosePick($("p_biz").value));
 $("p_clear").addEventListener("click",()=>{choosePick(null);$("p_cat").value="";$("p_biz").innerHTML=`<option value="">— اختر المحل —</option>`;$("p_biz").disabled=true});
 /* Four picture slots: each picture is added on its own (from anywhere) and sits beside the others. */
+/* ---------- Facebook beside the directory ----------
+   For the team on a computer, a Facebook link opens in a separate window on the free half of the screen, so both are seen together and photos can be dragged across.
+   On a phone, and for visitors, links open as usual. */
+document.addEventListener("click",e=>{const a=e.target.closest?.("a[href]");if(!a||!isAdmin||e.button||e.ctrlKey||e.metaKey||e.shiftKey||!matchMedia("(hover:hover) and (pointer:fine)").matches)return;
+  let U;try{U=new URL(a.href)}catch{return}if(!/(^|\.)(facebook\.com|fb\.com|fb\.me)$/i.test(U.hostname))return;
+  const S=screen,L0=S.availLeft||0,T0=S.availTop||0,W=S.availWidth,w=Math.max(480,Math.round(W/2)),mid=screenX+outerWidth/2,left=outerWidth<W*.8&&mid<L0+W/2?L0+W-w:L0;
+  const fbWin=window.open("about:blank","_blank",`popup=yes,width=${w},height=${S.availHeight},left=${left},top=${T0}`);if(!fbWin)return;
+  e.preventDefault();try{fbWin.opener=null}catch{}fbWin.location.replace(a.href);fbWin.focus()});
 /* ---------- Shop photos: one main photo and 10 extra, filled by drag, paste or file ---------- */
 const PS=[];let PS0=[],psAt=0;
 const fbHref=()=>{const v=$("b_fb").value.trim();if(v)return /^https?:\/\//i.test(v)?v:"https://www.facebook.com/"+v.replace(/^@/,"");
