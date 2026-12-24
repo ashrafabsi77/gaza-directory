@@ -538,7 +538,7 @@ dialog{max-height:calc(100svh - 32px)}
  <label>تيك توك<input id="b_tt" dir="ltr" autocomplete="off" placeholder="رابط الحساب أو اسمه"></label>
  <label>تلغرام<input id="b_tg" dir="ltr" autocomplete="off" placeholder="رابط القناة أو اسمها"></label>
  <label class="wide">موقع المحل الخاص (إن وُجد)<input id="b_web" dir="ltr" autocomplete="off" inputmode="url" placeholder="www.example.com"></label>
- <div class="wide pbox" id="w_photos"><div class="ph"><b>صور المحل</b><a class="btn ghost" id="b_fblink" target="_blank" rel="noopener" style="min-height:36px">ابحث عنه في فيسبوك</a></div>
+ <div class="wide pbox" id="w_photos"><div class="ph"><b>صور المحل</b><button type="button" class="btn sea" id="b_many" style="min-height:36px">＋ أضف كل الصور مرة واحدة</button><a class="btn ghost" id="b_fblink" target="_blank" rel="noopener" style="min-height:36px">ابحث عنه في فيسبوك</a></div>
   <small><b>لصورة واضحة:</b> اضغط على الصورة في فيسبوك أولاً لتفتح كبيرة، ثم اسحبها أو انسخها. الصورة الصغيرة من القائمة تظهر ضعيفة.</small>
   <small>افتح صفحته على فيسبوك واسحب الصورة إلى المربع. إن لم تقبلها: اضغط على الصورة بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V).</small>
   <div class="ps main" data-ps="0" tabindex="0"></div>
@@ -1168,7 +1168,7 @@ function openCard(id){
   <div class="actions">${b.phone?`<button type="button" class="btn sea" data-copy="${b.phone}">نسخ رقم الهاتف</button>`:""}<button type="button" class="btn ghost" data-share="${b.id}">نسخ بطاقة النشاط</button><button type="button" class="btn ghost" data-link="${b.id}">نسخ رابط هذا المحل</button>${demoOnly(b)?"":`<button type="button" class="btn ghost" data-qr="${b.id}">رمز QR للمحل</button>`}</div>
   ${!b.full?"":b.sample?`<div class="follow"><b>تابع عروض هذا المحل</b><small>تُفتح المتابعة بعد أن يؤكد صاحب المحل بياناته.</small></div>`:`<form class="follow" data-follow="${b.id}"><b>تابع عروض هذا المحل</b><small>اترك رقم واتساب ليصلك جديد عروض «${esc(b.name)}» فقط. لا نشارك رقمك مع أحد، ويمكنك طلب الحذف في أي وقت.</small><div class="fr"><input type="tel" inputmode="tel" autocomplete="tel" placeholder="059xxxxxxx" aria-label="رقم واتساب" required><button type="submit" class="btn sea">تابع العروض</button></div><label><input type="checkbox" required> أوافق على أن يراسلني الدليل أو المحل بعروضه على واتساب</label></form>`}
   ${isAdmin?`<p class="fine planline">${b.demo&&b.sample?"مثال على بطاقة المشترك":b.trial?`${mlab(b)}: تظهر بشكل الاشتراك الكامل حتى ${esc(dmy(FREE_UNTIL))}، ولم يُفعَّل لها اشتراك بعد`:b.paid?`مشترك ${b.full?"كامل":"عادي"} حتى ${esc(dmy(b.paidUntil))}${hasLoc(b)?"":" — لم يُحدَّد موقعه على الخريطة بعد"}`:b.paidUntil?`انتهى الاشتراك في ${esc(dmy(b.paidUntil))} — الخريطة والروابط محفوظة ومخفية عن الزوار`:"مجاني — الخريطة والروابط لا تظهر للزوار حتى يشترك، وصوره الحقيقية تظهر"}${b.afrah&&b.db?` — مرتبط بموقع ${esc(b.plat||"أفراح غزة")}: أي تعديل هنا ينتقل إليه تلقائياً`:""}${!b.full&&(EXTRA[b.id]||[]).length?` — له ${(EXTRA[b.id]||[]).length} صور إضافية مخفية حتى يشترك اشتراكاً كاملاً`:""}</p>`:""}
-  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${demoOnly(b)?"":`<button type="button" class="btn sea" data-bizbranch="${b.id}">＋ إضافة فرع لهذا المحل</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/search/pages/?q=${encodeURIComponent(b.name+" "+govBy[b.gov].n)}">ابحث عنه في فيسبوك</a>`}${b.db&&b.full&&!b.sample?`<button type="button" class="btn sea" data-offnew="${b.id}">＋ عرض جديد</button>`:""}${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${b.db&&b.sample&&b.grp&&!b.afrah?`<button type="button" class="btn sea" data-bizok="${b.id}">البيانات صحيحة: إلغاء «${mlab(b)}»</button>`:""}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
+  ${isAdmin?`<div class="actions"><button type="button" class="btn gold" data-bizedit="${b.id}">تعديل بيانات المحل</button>${demoOnly(b)?"":`<button type="button" class="btn sea" data-bizbranch="${b.id}">＋ إضافة فرع لهذا المحل</button><a class="btn ghost" target="_blank" rel="noopener" href="https://www.facebook.com/search/pages/?q=${encodeURIComponent(b.name+" "+govBy[b.gov].n)}">ابحث عنه في فيسبوك</a>${askWa(b)}`}${b.db&&b.full&&!b.sample?`<button type="button" class="btn sea" data-offnew="${b.id}">＋ عرض جديد</button>`:""}${hasLoc(b)?"":`<button type="button" class="btn sea" data-bizedit="${b.id}" data-toloc>حدّد موقعه على الخريطة</button>`}${b.db&&b.sample&&b.grp&&!b.afrah?`<button type="button" class="btn sea" data-bizok="${b.id}">البيانات صحيحة: إلغاء «${mlab(b)}»</button>`:""}${canAds?`<button type="button" class="btn sea" data-bizad="${b.id}">عمل إعلان لهذا المحل</button>`:""}${canManage?`<button type="button" class="btn sea" data-bizpay="${b.id}">تأكيد دفع</button>`:""}${canManage?`<button type="button" class="btn ghost" data-bizdel="${b.id}">حذف المحل</button>`:""}</div>`:""}
   ${b.full||b.sample&&!b.afrah||isAdmin?"":`<div class="upsell"><b>${b.paid?"رقِّ اشتراكك":"هل هذا محلك؟"}</b><span>${b.paid?"أضف معرضاً من 10 صور لمحلك ومنتجاتك، وخانة ليتابع زبائنك عروضك، بالاشتراك الكامل.":"اشترك لتظهر صورة محلك وموقعه على الخريطة وروابط التواصل، أو اختر الاشتراك الكامل وأضف 10 صور."}</span><div class="actions">${b.paid?"":`<a class="btn wa" target="_blank" rel="noopener" data-track="subscribe_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك العادي (30 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك عادي — 30 ₪ شهرياً</a>`}<a class="btn gold" target="_blank" rel="noopener" data-track="subscribe_full_click" href="https://wa.me/970567603375?text=${encodeURIComponent("أريد الاشتراك الكامل (50 ₪ شهرياً) في دليل قطاع غزة التجاري 2027 لمحل: "+b.name)}">اشتراك كامل — 50 ₪ شهرياً</a></div></div>`}
   ${b.afrah&&b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">بطاقة مثال: البيانات منقولة${canLinks?` من موقع ${esc(b.plat||"أفراح غزة")}`:""} ليراجعها صاحب المحل ويطلب أي تعديل قبل اعتمادها.</p>`:b.sample&&b.grp?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">البيانات ${b.fb?"منقولة من صفحة المحل على فيسبوك، وهي ":b.id.startsWith("nos")?'منقولة من خرائط <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>، وهي ':""}قيد المراجعة مع صاحب المحل.</p>`:b.sample?`<p class="fine" style="margin:0;color:var(--mute);font-size:13px">${b.paid?"بطاقة مثال على المحل المشترك: الهاتف والروابط توضيحية، والموقع تقريبي.":"بطاقة مثال: الاسم والهاتف والعنوان توضيحية."}</p>`:""}</div>`;
   cardId=id;if(!$("card").open)$("card").showModal();if(b.paid&&hasLoc(b))cardMap(b);
@@ -1292,6 +1292,19 @@ async function initSupa(){
 }
 /* A link ending in #b-<id> (from أفراح غزة, عيادات غزة and the other Be Online sites) opens that shop's card directly. */
 const targetBiz=()=>location.hash.startsWith("#b-")?decodeURIComponent(location.hash.slice(3)):null;
+/* Asks the owner for his own photos and his approval, in one ready WhatsApp message. Staff press send themselves. */
+const askWa=b=>{const p=normPhone(b.phone);return p&&!b.afrah?`<a class="btn wa" data-askpics target="_blank" rel="noopener" href="https://wa.me/970${p.slice(1)}?text=${encodeURIComponent(`السلام عليكم،
+معكم «دليل قطاع غزة التجاري 2027» من Be Online IT.
+محلكم «${b.name}» له صفحة في الدليل:
+https://daleel-gaza-2027.vercel.app/#b-${encodeURIComponent(b.id)}
+
+عرض الصور والاشتراك الكامل مجاني حتى 15/2/2027.
+لو سمحتم أرسلوا لنا هنا:
+1) صورة رئيسية للمحل، وحتى 10 صور لبضاعتكم
+2) تأكيد العنوان ورقم الجوال وساعات العمل
+
+إرسالكم للصور موافقة منكم على نشرها في الدليل. وإن كنتم لا ترغبون بوجود المحل في الدليل، فأخبرونا ونحذفه.
+شكراً لكم.`)}">اطلب الصور من صاحب المحل</a>`:""};
 const normPhone=v=>{let d=String(v||"").replace(/[٠-٩]/g,x=>"٠١٢٣٤٥٦٧٨٩".indexOf(x)).replace(/\D/g,"").replace(/^(00)?(970|972)/,"");if(d[0]!=="0")d="0"+d;return /^05[0-9]{8}$/.test(d)?d:""};
 const supaPost=(table,row)=>fetch(SUPA.url+"/rest/v1/"+table,{method:"POST",headers:{apikey:SUPA.key,Authorization:"Bearer "+SUPA.key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify(row)});
 const SEEN=new Set();
@@ -1629,8 +1642,16 @@ function fillPS(b){const real=b&&!demoOnly(b);PS.length=0;PS[0]={url:real?(OVR[b
   const ex=real?(EXTRA[b.id]||(b.imgs||[]).slice(1)):[];for(let i=1;i<=10;i++)PS[i]={url:ex[i-1]||null};
   PS0=PS.map(x=>x.url);psAt=PS[0].url?Math.max(1,PS.findIndex((x,i)=>i&&!x.url)):0;if(psAt<0)psAt=1;drawPS();syncFb()}
 const setPS=(i,blob)=>{PS[i]={blob,prev:URL.createObjectURL(blob),url:null};psAt=PS.findIndex((x,k)=>k>i&&!x.url&&!x.blob);if(psAt<0)psAt=i;drawPS()};
+/* Many photos at once: the first goes where the staff member is, the rest fill the empty boxes in order. Nothing already there is replaced except the chosen box. */
+const imgsOf=l=>[...(l||[])].filter(f=>/^image\//.test(f.type));
+function setMany(files,at){if(!files.length)return toast("لم أجد صوراً في الملفات التي اخترتها");
+  const slots=[at,...PS.keys()].filter((k,n,a)=>a.indexOf(k)===n&&(k===at||!PS[k]?.url&&!PS[k]?.blob)),put=files.slice(0,slots.length);
+  put.forEach((f,n)=>{PS[slots[n]]={blob:f,prev:URL.createObjectURL(f),url:null}});const nx=PS.findIndex(x=>!x.url&&!x.blob);psAt=nx<0?0:nx;drawPS();
+  const left=files.length-put.length;toast(put.length===1?"تمت إضافة الصورة":put.length===2&&!left?"تمت إضافة صورتين":`تمت إضافة ${put.length} صور`+(left?`، ولم يبقَ مكان لـ ${left}`:""))}
+$("b_many").addEventListener("click",()=>{const at=PS.findIndex(x=>!x.url&&!x.blob);if(at<0)return toast("كل خانات الصور ممتلئة. احذف صورة أولاً");const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.id="manyIn";i.hidden=true;document.body.appendChild(i);
+  i.onchange=()=>{setMany(imgsOf(i.files),at);i.remove()};i.oncancel=()=>i.remove();i.click()});
 const NOFETCH="فيسبوك لم يسمح بسحب هذه الصورة مباشرة: اضغط عليها بزر الفأرة الأيمن ← «نسخ الصورة»، ثم اضغط على المربع والصق (Ctrl+V)";
-async function takePS(i,dt){const b=await picFrom(dt);if(b)setPS(i,b)}
+async function takePS(i,dt){const fs=imgsOf(dt.files);if(fs.length>1)return setMany(fs,i);const b=await picFrom(dt);if(b)setPS(i,b)}
 async function picFrom(dt){const f=[...(dt.files||[])].find(f=>/^image\//.test(f.type));if(f)return f;
   const h=dt.getData("text/html")||"",m=h.match(/<img[^>]+src=["']([^"']+)/i);
   let u=m?m[1].replace(/&amp;/g,"&"):(dt.getData("text/uri-list")||dt.getData("text/plain")||"").split(/\s+/).find(x=>/^https?:\/\//i.test(x));
@@ -1645,7 +1666,7 @@ psBox.addEventListener("focusin",e=>{const el=e.target.closest(".ps");if(el&&+el
 psBox.addEventListener("dragover",e=>{const el=e.target.closest(".ps");if(!el)return;e.preventDefault();el.classList.add("over")});
 psBox.addEventListener("dragleave",e=>{const el=e.target.closest(".ps");if(el)el.classList.remove("over")});
 psBox.addEventListener("drop",e=>{const el=e.target.closest(".ps");if(!el)return;e.preventDefault();el.classList.remove("over");psAt=+el.dataset.ps;takePS(psAt,e.dataTransfer)});
-$("bizDlg").addEventListener("dragover",e=>e.preventDefault());$("bizDlg").addEventListener("drop",e=>{if(!e.target.closest(".ps"))e.preventDefault()});
+$("bizDlg").addEventListener("dragover",e=>e.preventDefault());$("bizDlg").addEventListener("drop",e=>{if(e.target.closest(".ps"))return;e.preventDefault();const fs=imgsOf(e.dataTransfer.files),at=PS.findIndex(x=>!x.url&&!x.blob);if(fs.length)at<0?toast("كل خانات الصور ممتلئة. احذف صورة أولاً"):setMany(fs,at)});
 document.addEventListener("paste",e=>{if(!$("bizDlg").open||e.target.closest?.("input,textarea,select"))return;const d=e.clipboardData;if(!d)return;e.preventDefault();takePS(psAt,d)});
 /* Uploads new photos; returns true when the extra photos could not be saved yet. */
 async function savePS(id){const urls=[];
