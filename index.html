@@ -149,6 +149,7 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .pagehead .meta{color:var(--mute)}
 .pagehead .sample{font-size:13px;color:var(--mute)}
 .list{columns:2 340px;column-gap:36px;column-rule:1px solid var(--rule)}
+.more{display:flex;flex-direction:column;align-items:center;gap:6px;padding:22px 0 6px}.more[hidden]{display:none}.more .btn{min-width:200px}.more small{color:var(--mute)}
 .entry{break-inside:avoid;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start;color:inherit}
 .entry:hover h3,.entry:focus-visible h3{color:var(--or-ink)}
 .entry:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
@@ -433,7 +434,7 @@ dialog{max-height:calc(100svh - 32px)}
       <div class="viewsw" role="group" aria-label="طريقة العرض"><button type="button" data-view="list" aria-pressed="true">قائمة</button><button type="button" data-view="map" aria-pressed="false">خريطة</button></div>
     </div>
     <div id="mapView" hidden><p class="fine" id="mapNote" style="margin:12px 0 0;color:var(--mute)"></p><div class="mapwrap"><div class="map" id="map"></div><div class="maplist" id="maplist"></div></div></div>
-    <div id="listView"><div class="list" id="list"></div></div>
+    <div id="listView"><div id="list"></div></div><div id="more" class="more" hidden></div>
   </section>
 </main>
 
@@ -906,16 +907,17 @@ function applyDb(){
   const cats=S_CATS.map(c=>({...c}));
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort,...(Array.isArray(r.subs)?{subs:r.subs.map(String)}:{}),alias:r.sub_alias||{}};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
-  const data=S_DATA.map(b=>({...b}));
+  const data=S_DATA.map(b=>({...b})),byId=new Map(data.map(b=>[b.id,b])),put=b=>{data.push(b);byId.set(b.id,b)};
   DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:cleanPhone(r.phone),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
-    const b=data.find(x=>x.id===r.id);if(b)Object.assign(b,v);else data.push({id:r.id,...v})});
-  AFRAH.forEach(a=>{const x=data.find(x=>x.id===a.id);if(!x)data.push({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
+    const b=byId.get(r.id);if(b)Object.assign(b,v);else put({id:r.id,...v})});
+  AFRAH.forEach(a=>{const x=byId.get(a.id);if(!x)put({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
   data.forEach(b=>{const al=catBy[b.cat]?.alias;if(al&&b.sub&&Object.hasOwn(al,b.sub))b.sub=al[b.sub]});
   data.forEach(b=>{b.paid=(b.paidUntil||"")>=today()||!!(b.demo&&b.sample);b.full=b.paid&&b.plan==="full";
     /* Shops waiting for their owner (مثال 2, مثال 3) are shown as full during the free period, so every card is one of three forms. */
     b.trial=!b.paid&&!!b.sample&&!!(b.grp||b.afrah)&&freeNow();if(b.trial)b.paid=b.full=true});
   DATA.length=0;DATA.push(...data.filter(b=>!b.hidden&&!madeUp(b)&&catBy[b.cat]&&govBy[b.gov]));
+  warmIdx();
   if(state.cat!=="all"&&!catBy[state.cat])state.cat="all";
   if(state.sub&&!(catBy[state.cat]?.subs||[]).includes(state.sub))state.sub="";
 }
@@ -1025,13 +1027,18 @@ const SYN={};[["مطعم","مطاعم"],["مخبز","مخابز","فرن"],["د�
   .forEach(g=>{const n=g.map(norm);n.forEach(w=>SYN[w]=n.filter(x=>x!==w))});
 const STOP=new Set(["في","من","على","عند","قرب","جنب","محل","محلات","متجر"].map(norm));
 const IDX=new WeakMap();
+/* «صيدليات» in «صحة وصيدليات» must not bring the clinics: a word that has its own subsection counts only there. */
+const CATW=new WeakMap();
+function catWords(b){const c=catBy[b.cat];if(!c)return"";const o=CATW.get(c)||{};CATW.set(c,o);const k=b.sub?"s":"n";if(o[k]!=null)return o[k];
+  const other=new Set(b.sub?(c.subs||[]).flatMap(n=>norm(n).split(" ")).map(w=>root(bare(w))):[]);
+  return o[k]=norm(c.n).split(" ").filter(w=>!other.has(root(bare(w)))&&!other.has(root(bare(w.replace(/^و/,""))))).join(" ")}
+/* The search index is prepared in short steps while the page is idle, so the first letter typed answers at once. */
+let warmT=0;function warmIdx(){clearTimeout(warmT);let i=0;const step=()=>{const end=performance.now()+12;while(i<DATA.length&&performance.now()<end)idxOf(DATA[i++]);if(i<DATA.length)warmT=setTimeout(step,20)};warmT=setTimeout(step,400)}
 function idxOf(b){let x=IDX.get(b);if(x)return x;const t=new Map(),put=(w,k)=>{if(w&&!(t.get(w)>=k))t.set(w,k)};
   const add=(txt,k)=>{const raw=String(txt||""),ws=norm(raw).split(" ").filter(Boolean);
     ws.forEach((w,i)=>{put(w,k);put(bare(w),k);if(w.length>=5&&w[0]==="و")put(bare(w.slice(1)),k);if(w.length>3&&/ا$/.test(w))put(bare(w).slice(0,-1)+"ي",k);if(ws[i+1])put(w+ws[i+1],k*.95)});
     if(/ى/.test(raw))norm(raw.replace(/ى/g,"ا")).split(" ").forEach(w=>{put(w,k);put(bare(w),k)})};
-  add(b.name,100);add(b.sub,60);{const c=catBy[b.cat],other=new Set(b.sub?(c?.subs||[]).flatMap(n=>norm(n).split(" ")).map(w=>root(bare(w))):[]);
-    /* «صيدليات» in «صحة وصيدليات» must not bring the clinics: a word that has its own subsection counts only there. */
-    add(norm(c?.n).split(" ").filter(w=>!other.has(root(bare(w)))&&!other.has(root(bare(w.replace(/^و/,""))))).join(" "),50)}add(b.area,45);add(b.street,40);add(govBy[b.gov]?.n,30);
+  add(b.name,100);add(b.sub,60);add(catWords(b),50);add(b.area,45);add(b.street,40);add(govBy[b.gov]?.n,30);
   x={t:[...t],phone:String(b.phone||""),name:norm(b.name)};IDX.set(b,x);return x}
 /* Is `w` within `max` slips of the start of `t`? (missing, extra, wrong or swapped letters) */
 function near(w,t,max){t=t.slice(0,w.length+max);if(t.length<w.length-max)return false;let p2=null,p=Array.from({length:t.length+1},(_,j)=>j);
@@ -1100,13 +1107,31 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
   if(state.view==="map"){const on=rows.filter(b=>b.paid&&hasLoc(b));const sub=rows.filter(b=>b.paid),no=sub.filter(b=>!hasLoc(b));
     $("mapNote").innerHTML=`تظهر على الخريطة المحلات المشتركة التي حُدِّد موقعها: <b>${on.length}</b> من ${sub.length}. باقي المحلات في عرض «قائمة».`+(isAdmin&&no.length?` <button type="button" class="btn ghost" id="noLoc" style="min-height:38px">${state.noLoc?"اعرض المحلات التي على الخريطة":`محلات بدون موقع (${no.length})`}</button>`:"");
     const show=isAdmin&&state.noLoc?no:on;
-    $("maplist").innerHTML=show.length?show.map(entry).join(""):`<div class="empty">${sub.length?"لم يُحدَّد موقع هذه المحلات على الخريطة بعد. تجدها في عرض «قائمة».":"لا توجد محلات مشتركة هنا."}</div>`;drawMap()}
-  $("list").innerHTML=rows.length?(found&&findNote(found)?`<p class="snote">${esc(findNote(found))}</p>`:"")+rest.map((b,i)=>entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")).join(""):`<div class="empty">${waitNote()?esc(waitNote()):state.q||state.sq?"لا توجد نتائج لهذا البحث.":"لا محلات في هذا القسم بعد."}<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
-  {const pool=listAdPool(),slots=[...document.querySelectorAll("#list .adslot")],step=Math.max(1,Math.ceil(pool.length/Math.max(1,slots.length)));
-   slots.forEach((el,k)=>rotator(el,pool,ROT_MS.list,k*step,state.gov==="all"))}
+    mapRows=show;{const k=[state.view,state.cat,state.sub,state.gov,state.sq,state.q,state.noLoc].join("|");if(k!==pageKey){pageKey=k;shownN=PAGE;autoLeft=3}}
+    $("maplist").innerHTML=show.length?show.slice(0,shownN).map(entry).join(""):`<div class="empty">${sub.length?"لم يُحدَّد موقع هذه المحلات على الخريطة بعد. تجدها في عرض «قائمة».":"لا توجد محلات مشتركة هنا."}</div>`;drawMap()}
+  {const k=[state.view,state.cat,state.sub,state.gov,state.sq,state.q,state.noLoc].join("|");if(k!==pageKey){pageKey=k;shownN=PAGE;autoLeft=3}}
+  $("list").innerHTML=rows.length?(found&&findNote(found)?`<p class="snote">${esc(findNote(found))}</p>`:"")+batch(rest,0,shownN):`<div class="empty">${waitNote()?esc(waitNote()):state.q||state.sq?"لا توجد نتائج لهذا البحث.":"لا محلات في هذا القسم بعد."}<br><button type="button" class="btn ghost" id="reset">عرض كل الدليل</button></div>`;
+  fillSlots();drawMore();
   $("stats").innerHTML=`<span><b>${DATA.length}</b> نشاطاً</span><span><b>${CATS.length}</b> قسماً</span><span><b>${GOVS.length}</b> محافظات</span>`;
   renderGovs();
 }
+
+/* ---------- The list comes in batches ----------
+   Only the first shops are drawn; the next ones are added as the reader nears the end, so a list of thousands stays light on a phone. */
+const PAGE=40;let shownN=PAGE,pageKey="",moreRows=[],autoLeft=3;
+/* Each batch has its own columns: adding shops never moves the ones being read. */
+const batch=(rows,from,to)=>`<div class="list">`+rows.slice(from,to).map((b,j)=>{const i=from+j;return entry(b)+((i+1)%8===0?`<div class="adslot" data-pos="${(i+1)/8-1}"></div>`:"")}).join("")+"</div>";
+function fillSlots(){const pool=listAdPool(),all=Math.floor(lastRows.length/8),step=Math.max(1,Math.ceil(pool.length/Math.max(1,all)));
+  document.querySelectorAll("#list .adslot:not([data-on])").forEach(el=>{el.dataset.on="1";rotator(el,pool,ROT_MS.list,+el.dataset.pos*step,state.gov==="all")})}
+function drawMore(){moreRows=state.view==="map"?mapRows:lastRows;const el=$("more"),left=moreRows.length-shownN;(state.view==="map"?$("mapView"):$("listView")).append(el);
+  el.hidden=left<=0;if(left>0)el.innerHTML=`<button type="button" class="btn ghost" id="moreBtn">عرض المزيد</button><small>ظهر <span class="num">${shownN}</span> من <span class="num">${moreRows.length}</span></small>`}
+function showMore(){if(shownN>=moreRows.length)return;const from=shownN,byKey=document.activeElement?.id==="moreBtn";shownN=from+PAGE;const box=state.view==="map"?$("maplist"):$("list");
+  box.insertAdjacentHTML("beforeend",state.view==="map"?moreRows.slice(from,shownN).map(entry).join(""):batch(moreRows,from,shownN));
+  if(state.view!=="map")fillSlots();drawMore();if(byKey)box.querySelector(`[data-id="${CSS.escape(moreRows[from].id)}"]`)?.focus({preventScroll:true})}
+let mapRows=[];
+document.addEventListener("click",e=>{if(e.target.closest("#moreBtn")){autoLeft=3;showMore()}});
+/* Three batches add themselves while scrolling, then the button waits, so the bottom of the page can always be reached. */
+if("IntersectionObserver"in window)new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)&&autoLeft>0)requestAnimationFrame(()=>{autoLeft--;showMore()})},{rootMargin:"600px 0px"}).observe($("more"));
 
 /* ---------- Approximate 1 km squares ----------
    The strip's outline and the lines between governorates are approximate (no official boundary file yet).
@@ -1125,7 +1150,7 @@ const squareOf=b=>b&&b.paid!==false&&hasLoc(b)?SQBY[Math.floor((b.lat-LAT0)/DLAT
 const sqName=q=>q?`${govBy[q.gov].n} — مربع ${q.n}`:"";
 let lastRows=[];
 const GOVLBL={north:[31.545,34.52],gaza:[31.505,34.465],mid:[31.43,34.40],khy:[31.345,34.34],rafah:[31.285,34.27]};
-let lmap=null,layer=null,sqLayer=null;
+let lmap=null,layer=null,sqLayer=null,dots=null;
 const tiles=()=>L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"});
 if(window.L)L.Map.addInitHook(function(){this.attributionControl&&this.attributionControl.setPrefix(false)});
 const bigPin=c=>L.divIcon({className:"",html:`<div class="lpin big" style="background:${c}"></div>`,iconSize:[28,28],iconAnchor:[14,14]});
@@ -1144,7 +1169,9 @@ function drawMap(){
   layer.clearLayers();
   SQ.forEach(q=>q.rect&&q.rect.setStyle(q.id===state.sq?{fillOpacity:.35,weight:2}:{fillOpacity:.06,weight:.6}));
   const on=lastRows.filter(b=>b.paid&&hasLoc(b));
-  on.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
+  /* Hundreds of pins are drawn on one canvas instead of one element each. */
+  if(on.length>250){dots=dots||L.canvas({padding:.3,tolerance:8});on.forEach(b=>L.circleMarker([b.lat,b.lng],{renderer:dots,radius:6,color:"#fff",weight:1.5,fillColor:catBy[b.cat].c,fillOpacity:1}).bindTooltip(esc(b.name)).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer))}
+  else on.forEach(b=>{const c=catBy[b.cat].c;L.marker([b.lat,b.lng],{title:b.name,icon:L.divIcon({className:"",html:`<div class="lpin" style="background:${c}"></div>`,iconSize:[22,22],iconAnchor:[11,11]})}).on("click",()=>{track("view_business",{business:b.id,from:"map"});openCard(b.id)}).addTo(layer)});
   setTimeout(()=>lmap.invalidateSize(),50);
   if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
@@ -1416,8 +1443,11 @@ async function loadAfrah(){if(!sb)return;
       return{id:"af-"+r.id,name:r.name,cat:pl.cat,sub:pl.sub,gov:g.id,area:(r.address||"").trim(),street:"",phone:/^05\d{8}$/.test(wa)?wa:"",hours:"",
         lat:r.lat??g.ll[0][0],lng:r.lng??g.ll[0][1],fb:sl.facebook,ig:sl.instagram,tt:sl.tiktok,tg:sl.telegram,img:afImgs(r)[0]||"",imgs:afImgs(r).slice(0,12),sample:true,afrah:AFRAH_URL+r.id}});
     applyDb();fillCats();render()}catch(e){}}
+/* The pages of the shops table are asked for together, not one after the other. */
+async function allShops(){const one=k=>sb.from("directory_businesses").select("*").order("id").range(k*1000,k*1000+999).then(r=>{if(r.error)throw r.error;return r.data||[]});
+  const ps=await Promise.all([0,1,2,3,4].map(one));while(ps[ps.length-1].length===1000)ps.push(await one(ps.length));return ps.flat()}
 async function loadEntries(){if(!sb)return;
-  const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),allRows(()=>sb.from("directory_businesses").select("*").order("id")).then(data=>({data}),error=>({error}))]);
+  const[c,b]=await Promise.all([sb.from("directory_categories").select("*").order("sort"),allShops().then(data=>({data}),error=>({error}))]);
   if(!c.error)DBCATS=c.data||[];if(!b.error)DBBIZ=b.data||[];if(c.error&&b.error)return false;applyDb();fillCats();render();if(!sug.hidden)drawSug();if($("catDlg").open)renderCats();if($("adsAdmin").open&&!pickBiz)fillPickCats();return !b.error}
 const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?.code||"")+" "+(e?.message||""))?"الجداول غير موجودة بعد: شغّل كود Supabase أولاً":/permission|policy|42501/i.test(e?.message||"")?"لا توجد صلاحية: ادخل بحساب المدير":fb+(e?.message?" ("+e.message+")":""));
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
