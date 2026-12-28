@@ -153,7 +153,9 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .entry{break-inside:avoid;display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);cursor:pointer;background:none;border-inline:0;border-top:0;width:100%;text-align:start;color:inherit}
 .entry:hover h3,.entry:focus-visible h3{color:var(--or-ink)}
 .entry:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
-.thumb{width:96px;height:72px;border-radius:12px;overflow:hidden;display:block;background:var(--c)}
+:root{--gold:linear-gradient(135deg,#8c5a0c,#ffe08a 28%,#c8901c 52%,#fff0b8 74%,#8c5a0c)}
+.thumb{box-sizing:border-box;width:96px;height:72px;padding:3px;border-radius:12px;overflow:hidden;display:block;background:var(--gold)}
+.thumb img,.thumb>svg,.thumb .nopic{border-radius:9px}
 .thumb svg,.shot svg{display:block;width:100%;height:100%}
 .thumb,.shot{position:relative}
 .thumb img{display:block;width:100%;height:100%;object-fit:contain;background:#f3efe8}
@@ -241,10 +243,11 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .gal img{width:100%;height:100%;object-fit:cover;display:block}
 .showcase{margin:14px 0 6px}
 .showcase h2{font-size:18px;margin:0 0 8px}
-.showcase .strip{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;scroll-snap-type:x proximity}
-.showcase .strip button{flex:none;width:200px;height:140px;border:0;padding:0;border-radius:14px;overflow:hidden;position:relative;cursor:pointer;scroll-snap-align:start;background:#f3efe8}
-.showcase .strip img{width:100%;height:100%;object-fit:cover;display:block}
-.showcase .strip span{position:absolute;inset:auto 0 0 0;padding:16px 8px 6px;color:#fff;font-size:13px;font-weight:700;text-align:start;background:linear-gradient(transparent,rgba(0,0,0,.7))}
+.showcase .strip{display:flex;gap:10px;overflow-x:auto;padding:6px 2px 10px;scroll-snap-type:x proximity}
+.showcase .strip button{flex:none;width:200px;display:flex;flex-direction:column;border:0;padding:5px;border-radius:14px;cursor:pointer;scroll-snap-align:start;background:var(--gold);box-shadow:0 6px 14px -4px rgba(0,0,0,.5)}
+/* The whole picture shows inside the frame, never cropped. */
+.showcase .strip img{width:100%;height:140px;object-fit:contain;display:block;background:#14110d;border-radius:9px 9px 0 0}
+.showcase .strip span{flex:1;display:grid;place-content:center;min-height:44px;padding:6px 6px 7px;color:#ffd45a;font-size:13px;font-weight:700;line-height:1.35;text-align:center;background:#14110d;border-radius:0 0 9px 9px}
 .shot{min-height:160px;background:#f3efe8}
 .shot svg{height:220px}
 .entry h3{font-size:18px;margin:0;line-height:1.3}
@@ -301,6 +304,11 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .ad.R .adimg,.ad.R .adimgs{grid-column:1;grid-row:1/3;display:flex;gap:8px;justify-content:center;align-items:center;width:100%;height:100%;min-height:0;background:none;overflow:hidden;border-radius:12px}
 .ad.R .adimg img,.ad.R .adimgs img{flex:1 1 0;min-width:0;width:100%;height:100%;object-fit:contain;border-radius:10px;display:block}
 .ad.R.L-wide .adimgs img:nth-child(n+3){display:none}
+/* Gold frame on ad pictures. The banner keeps its size and the frame follows the picture's own shape (--r, set by adFit). */
+.ad.R .adimg,.ad.R .adimgs{container-type:size}
+.ad.R .adimg img,.ad.R .adimgs img{box-sizing:border-box;border:4px solid;border-image:var(--gold) 1;border-radius:0}
+.ad.R .adimgs{--n:1}.ad.R .adimgs:has(img:nth-child(2)){--n:2}.ad.R .adimgs:has(img:nth-child(3)){--n:3}.ad.R .adimgs:has(img:nth-child(4)){--n:4}.ad.R.L-wide .adimgs:has(img:nth-child(2)){--n:2}
+@supports (width:1cqw){.ad.R .adimg img,.ad.R .adimgs img{flex:0 0 auto;width:min(calc((100cqw - (var(--n,1) - 1) * 8px) / var(--n,1)),calc(100cqh * var(--r,1.5)));height:auto;aspect-ratio:var(--r,1.5)}}
 .ad.R .adtxt{grid-column:2;align-self:end;min-width:0}
 .ad.R .go{grid-column:2;align-self:start;justify-self:start;padding:8px 14px;font-size:15px;display:block}
 .ad.R b{font-size:clamp(16px,1.7vw,22px)}
@@ -933,7 +941,8 @@ const adHtml=a=>{
 let DBADS=[];
 const fromDb=r=>({id:r.id,slot:r.slot,cat:r.cat,gov:r.gov,t:r.title,s:r.subtitle,a1:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#7048e8",img:r.image_url,imgs:(r.images&&r.images.length?r.images:(r.image_url?[r.image_url]:[])).filter(Boolean).slice(0,4),lay:r.layout||"auto",phone:r.phone,link:r.link,rep:Math.max(1,Math.min(20,+r.repeats||1)),biz:r.business_id&&DATA.find(b=>b.id===r.business_id)?r.business_id:null,real:true});
 /* «تلقائي»: a single picture decides the shape from its own width and height. */
-window.adFit=im=>{const ad=im.closest(".ad");if(!ad||ad.classList.contains("L-wide")||ad.classList.contains("L-tall"))return;
+window.adFit=im=>{if(im.naturalHeight)im.style.setProperty("--r",im.naturalWidth/im.naturalHeight);
+  const ad=im.closest(".ad");if(!ad||ad.classList.contains("L-wide")||ad.classList.contains("L-tall"))return;
   if(im!==im.parentNode.firstElementChild)return;const r=im.naturalWidth/im.naturalHeight;ad.classList.add(r<0.95?"L-tall":"L-wide")};
 /* Uploads up to 4 ad pictures; returns their links and the first picture's width/height ratio. */
 const imgRatio=f=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.width/im.height);im.onerror=()=>r(null);im.src=URL.createObjectURL(f)});
