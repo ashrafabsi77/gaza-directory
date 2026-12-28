@@ -248,7 +248,7 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 /* The whole picture shows inside the frame, never cropped. */
 .showcase .strip img{width:100%;height:140px;object-fit:contain;display:block;background:#14110d;border-radius:9px 9px 0 0}
 .showcase .strip span{flex:1;display:grid;place-content:center;min-height:44px;padding:6px 6px 7px;color:#ffd45a;font-size:13px;font-weight:700;line-height:1.35;text-align:center;background:#14110d;border-radius:0 0 9px 9px}
-.shot{min-height:160px;background:#f3efe8}
+.shot{min-height:160px;background:#f3efe8}.shot>svg{display:block;width:100%;height:220px}.thumb>svg{display:block;width:100%;height:100%}.mitha.ex{background:#b3261e}
 .shot svg{height:220px}
 .entry h3{font-size:18px;margin:0;line-height:1.3}
 .entry .l2{color:var(--mute);font-size:14px}
@@ -478,7 +478,7 @@ dialog{max-height:calc(100svh - 32px)}
       <h2>احجز لمتجرك داخل الدليل</h2>
       <div class="price"><span class="big">1 ₪</span><span class="per">فقط<br>في اليوم</span></div>
       <div class="plans">
-        <div><h3>مجاناً</h3><ul><li>اسم المحل</li><li>رقم الجوال</li><li>العنوان</li><li>ظهور في البحث</li><li>بدون صور</li></ul></div>
+        <div><h3>مجاناً</h3><ul><li>اسم المحل</li><li>رقم الجوال</li><li>العنوان</li><li>ظهور في البحث</li><li>بدون صورة خاصة بمحلك</li></ul></div>
         <div><h3>اشتراك عادي<br><small>30 ₪ شهرياً</small></h3><ul><li>كل ما في المجاني، ومعه:</li><li>الصورة الرئيسية للمحل</li><li>موقعه على الخريطة وساعات العمل</li><li>روابطك: فيسبوك، إنستغرام، واتساب، تيك توك، تلغرام</li></ul></div>
         <div><h3>اشتراك كامل<br><small>50 ₪ شهرياً</small></h3><ul><li>كل ما في الاشتراك العادي، ومعه:</li><li>معرض من 10 صور إضافية لمحلك ومنتجاتك</li><li>عروضك تظهر في بطاقتك، ونرسلها على واتساب للزبائن الذين يتابعون محلك</li></ul></div>
       </div>
@@ -1015,7 +1015,9 @@ const pen=b=>isAdmin?`<span class="pen" role="button" tabindex="0" data-pen="${b
 /* Storefront illustration (fallback when a photo fails to load): awning in the trade colour, window, sign with the name. Replaced by the shop's real photos on the live site. */
 const front=(b,big)=>{const c=(catBy[b.cat]||{c:"#495057"}).c,v=[...b.id].reduce((a,ch)=>a+ch.charCodeAt(0),0)%4,stripes=Array.from({length:9},(_,i)=>`<rect x="${i*36}" y="34" width="18" height="40" fill="${i%2?"#fff":c}"/>`).join("");
  const goods=Array.from({length:5},(_,i)=>`<rect x="${70+i*34}" y="${150-((i*7+v*5)%22)}" width="26" height="${30+((i*7+v*5)%22)}" rx="4" fill="${c}" opacity="${.45+i*.1}"/>`).join("");
- return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="${["#efe6d8","#e3ebf0","#f0e4e4","#e6efe3"][v]}"/><rect y="200" width="320" height="40" fill="#cfc6b8"/><rect x="18" y="20" width="284" height="186" fill="#fbf8f3"/><rect x="18" y="20" width="284" height="16" fill="${c}"/>${stripes}<path d="M0 74h324" stroke="${c}" stroke-width="6"/><rect x="40" y="96" width="170" height="104" fill="#bfd6dc"/><rect x="40" y="96" width="170" height="104" fill="url(#gl)" opacity=".6"/>${goods}<rect x="226" y="104" width="58" height="96" fill="${c}"/><circle cx="272" cy="154" r="3" fill="#fff"/><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>${big?`<rect x="0" y="0" width="320" height="0"/>`:""}</svg>`};
+ return `<svg viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="320" height="240" fill="${["#efe6d8","#e3ebf0","#f0e4e4","#e6efe3"][v]}"/><rect y="200" width="320" height="40" fill="#cfc6b8"/><rect x="18" y="20" width="284" height="186" fill="#fbf8f3"/><rect x="18" y="20" width="284" height="16" fill="${c}"/>${stripes}<path d="M0 74h324" stroke="${c}" stroke-width="6"/><rect x="40" y="96" width="170" height="104" fill="#bfd6dc"/><rect x="40" y="96" width="170" height="104" fill="url(#gl)" opacity=".6"/>${goods}<rect x="226" y="104" width="58" height="96" fill="${c}"/><circle cx="272" cy="154" r="3" fill="#fff"/><defs><linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="125" cy="132" r="50" fill="#fff" stroke="${c}" stroke-width="5"/><text x="125" y="134" font-size="56" text-anchor="middle" dominant-baseline="central">${catIcon(catBy[b.cat]||{n:""})}</text></svg>`};
+/* A shop with no photo of its own shows a drawn storefront marked «مثال», until its real photo is added. */
+const exPic=b=>`${front(b)}<span class="mitha ex">مثال</span>`;
 /* Gaza Strip outline (lat,lng) projected to a box. */
 const OUT=[[31.596,34.490],[31.560,34.567],[31.520,34.520],[31.470,34.480],[31.420,34.410],[31.360,34.380],[31.300,34.290],[31.220,34.268],[31.318,34.220],[31.400,34.320],[31.470,34.395],[31.530,34.440]];
 const proj=(W,H,pad=24)=>{const la0=31.21,la1=31.60,lo0=34.21,lo1=34.58,kx=Math.cos(31.4*Math.PI/180);const sx=(W-2*pad)/((lo1-lo0)*kx),sy=(H-2*pad)/(la1-la0),k=Math.min(sx,sy);const ox=(W-(lo1-lo0)*kx*k)/2,oy=(H-(la1-la0)*k)/2;return(la,lo)=>[ox+(lo-lo0)*kx*k,H-oy-(la-la0)*k]};
@@ -1185,7 +1187,7 @@ function drawMap(){
   if(on.length)lmap.fitBounds(L.latLngBounds(on.map(b=>[b.lat,b.lng])).pad(.15),{maxZoom:15});
 }
 const mapRO=new ResizeObserver(()=>{if(lmap)lmap.invalidateSize()});
-function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry${b.paid?"":" free"}" data-id="${b.id}" style="--c:${c.c}">${b.paid?`<span class="thumb">${showPic(b)?pic(b,240):noPic(b)}${badge(b,"مثال")}${pen(b)}</span>`:""}<span><h3>${esc(b.name)}${offersOf(b).length?' <span class="otag">عرض</span>':""}${!b.paid&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
+function entry(b){const c=catBy[b.cat];return `<button type="button" class="entry" data-id="${b.id}" style="--c:${c.c}"><span class="thumb">${showPic(b)?pic(b,240)+badge(b,"مثال"):exPic(b)}${b.paid?pen(b):""}</span><span><h3>${esc(b.name)}${offersOf(b).length?' <span class="otag">عرض</span>':""}${b.sample&&!showPic(b)?` <span class="mitha in">${mlab(b)}</span>`:""}</h3><span class="l2">${esc(c.n)}${b.sub?" · "+esc(b.sub):""}</span><span class="l2 addr" style="display:block">${esc(addrOf(b)||"")}${addrOf(b)?" · ":""}${esc(govBy[b.gov].n)}</span><span class="l3"><span class="phone">${fmtPhone(b.phone)}</span></span></span></button>`}
 function openCard(id){
   const b=DATA.find(x=>x.id===id);if(!b)return;const c=catBy[b.cat],g=govBy[b.gov];
   const wa=/^05\d{8}$/.test(b.phone||"")?"https://wa.me/970"+b.phone.replace(/^0/,""):null;
@@ -1197,7 +1199,7 @@ function openCard(id){
   $("card").style.setProperty("--c",c.c);
   const gal=b.full?[showPic(b)?photoUrl(b,800):null,...(EXTRA[b.id]||(b.imgs||[]).slice(1))].filter(Boolean).slice(0,11):[];
   const P=proj(480,150,10),[px,py]=P(b.lat,b.lng);
-  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button>${b.paid?`<div class="shot">${showPic(b)?pic(b,800,"صورة "+b.name):gal.length?`<img alt="${esc("صورة "+b.name)}" referrerpolicy="no-referrer" src="${esc(gal[0])}">`:noPic(b)}${badge(b,"مثال")}${pen(b)}</div>`:""}${gal.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${gal.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:b.full?`<div class="gal none" role="img" aria-label="صور المحل الإضافية لم تُضف بعد">${"<i>صورة</i>".repeat(5)}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${!b.paid&&b.sample?` <span class="mitha in">${mlab(b)}</span>`:""}</h3></div>
+  $("card").innerHTML=`<button type="button" class="x" data-close aria-label="إغلاق">×</button><div class="shot">${showPic(b)?pic(b,800,"صورة "+b.name)+badge(b,"مثال"):gal.length?`<img alt="${esc("صورة "+b.name)}" referrerpolicy="no-referrer" src="${esc(gal[0])}">${badge(b,"مثال")}`:exPic(b)}${b.paid?pen(b):""}</div>${gal.length>1?`<div class="gal" aria-label="صور ${esc(b.name)}">${gal.map((u,i)=>`<button type="button" data-gal="${esc(u)}" aria-label="صورة ${i+1}"${i?"":' aria-current="true"'}><img loading="lazy" referrerpolicy="no-referrer" alt="" src="${esc(u)}"></button>`).join("")}</div>`:b.full?`<div class="gal none" role="img" aria-label="صور المحل الإضافية لم تُضف بعد">${"<i>صورة</i>".repeat(5)}</div>`:""}<div class="card-top"><div>${esc(c.n)}</div><h3 id="cardName">${esc(b.name)}${b.sample&&!showPic(b)?` <span class="mitha in">${mlab(b)}</span>`:""}</h3></div>
   <div class="card-body">${offersOf(b).map(o=>`<div class="offer"><span class="tg">عرض</span>${o.image_url?`<img alt="${esc("صورة عرض "+b.name)}" referrerpolicy="no-referrer" src="${esc(o.image_url)}">`:""}<p>${esc(o.body)}</p><small>العرض سارٍ حتى ${esc(dmy(o.ends_on))}</small>${isAdmin?`<button type="button" class="btn ghost" data-offstop="${esc(o.id)}">إنهاء العرض الآن</button>`:""}</div>`).join("")}<dl style="margin:0;display:grid;gap:8px">
   <div class="row"><dt>الهاتف</dt><dd>${b.phone?`<span class="phone">${fmtPhone(b.phone)}</span>`:NOTYET}</dd></div>
   <div class="row"><dt>العنوان</dt><dd>${esc([addrOf(b),g.n].filter(Boolean).join("، "))}</dd></div>
@@ -1245,7 +1247,7 @@ document.addEventListener("load",e=>{const im=e.target;if(im.tagName!=="IMG"||!i
   else{const p=im.closest("#w_photos .ps");if(p&&Math.max(im.naturalWidth,im.naturalHeight)<SMALLPX&&!p.querySelector(".weak"))p.insertAdjacentHTML("beforeend",`<span class="weak">صورة صغيرة ${im.naturalWidth}×${im.naturalHeight}: ستظهر ضعيفة</span>`)}},true);
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.dataset.fb)return;
   const th=im.closest(".entry .thumb"),sh=im.closest("#card .shot");
-  const b=DATA.find(x=>x.id===im.dataset.fb);if(b&&(th||sh)){im.outerHTML=noPic(b);return}
+  const b=DATA.find(x=>x.id===im.dataset.fb);if(b&&(th||sh)){im.outerHTML=exPic(b);return}
   if(b)im.outerHTML=front(b)},true);
 document.addEventListener("keydown",e=>{const p=e.target.closest?.(".pin");if(p&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openCard(p.dataset.id)}});
 mapRO.observe($("map"));
