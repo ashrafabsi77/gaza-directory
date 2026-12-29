@@ -50,6 +50,7 @@ button,input{font:inherit}
 .coverbar{position:absolute;top:14px;left:14px;z-index:3;display:flex;direction:ltr;align-items:center;gap:12px}
 .getapp{display:inline-flex;direction:rtl;align-items:center;gap:12px;border:2px solid #fff;border-radius:18px;padding:7px 8px 7px 18px;background:linear-gradient(#ffe58f,#ffd045 55%,#f3b524);color:#0c2a45;font:inherit;font-weight:700;text-align:start;text-shadow:none;cursor:pointer;box-shadow:0 10px 26px -8px rgba(0,0,0,.75)}
 .getapp:hover{background:linear-gradient(#fff0b8,#ffda66 55%,#ffc233)}
+#invMine[hidden]{display:none}#invMine svg{flex:none}
 .getapp:focus-visible,.adminbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .getapp img{display:block;width:54px;height:54px;border-radius:13px}
 .getapp b{display:block;font-family:"Readex Pro",sans-serif;font-size:21px;line-height:1.3;white-space:nowrap}
@@ -406,6 +407,7 @@ dialog{max-height:calc(100svh - 32px)}
 <header class="band cover">
   <div class="coverbar">
     <button type="button" class="getapp" id="getApp"><img src="/app/icon-192.png" alt="" width="54" height="54"><span><b>تنزيل التطبيق</b><small>مجاناً على جوالك</small></span><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 5-5m-5 5-5-5M4 20h16"/></svg></button>
+    <button type="button" class="adminbtn" id="invMine" hidden><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M9 3h6a2 2 0 0 1 2 2v2h3a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h3V5a2 2 0 0 1 2-2Zm0 4h6V5H9v2Z"/></svg>مستثمر</button>
     <button type="button" class="adminbtn" id="adminLink"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5Zm-3 8V7a3 3 0 1 1 6 0v3H9Z"/></svg>دخول الموظفين</button>
   </div>
   <div class="wrap">
@@ -506,9 +508,34 @@ dialog{max-height:calc(100svh - 32px)}
 </footer>
 
 <dialog id="card" aria-labelledby="cardName"></dialog>
-<dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password" required></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
+<dialog id="login" aria-labelledby="loginT"><form id="loginForm"><h3 id="loginT" style="margin:0">دخول الموظفين</h3><p style="margin:0;color:var(--mute);font-size:14px">بكودك وكلمة السر في أفراح غزة. الصلاحيات حسب ما حدده لك مديرك.</p><label>الكود<br><input id="lcode" dir="ltr" autocomplete="username" required></label><label>كلمة السر<br><input id="lpass" type="password" dir="ltr" autocomplete="current-password"></label><p id="lerr" style="margin:0;color:#c92a2a;font-size:14px"></p><div class="actions"><button class="btn sea" type="submit">دخول</button><button class="btn ghost" type="button" data-lclose>إلغاء</button></div></form></dialog>
 <input type="file" id="penFile" accept="image/*" hidden>
-<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openUp" hidden>صور من التجار</button><button type="button" id="openFol" hidden>المتابعون</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="logout">خروج</button></div>
+<div class="adminbar" id="adminbar" hidden>القلم الذهبي مفعّل <button type="button" id="openBizNew">إضافة محل</button><button type="button" id="openCats">الأقسام</button><button type="button" id="openAds">إدارة الإعلانات</button><button type="button" id="openLog" hidden>سجل المحلات المضافة</button><button type="button" id="openUp" hidden>صور من التجار</button><button type="button" id="openFol" hidden>المتابعون</button><button type="button" id="openReports" hidden>التقارير والحسابات</button><button type="button" id="openInc" hidden>دخل الإعلانات والخدمات</button><button type="button" id="openInv" hidden>💼 المستثمرون</button><button type="button" id="logout">خروج</button></div>
+<dialog id="incAdmin" aria-labelledby="incT" style="max-width:min(520px,calc(100vw - 32px))"><form id="incForm" style="padding:20px;display:grid;gap:12px">
+<h3 id="incT" style="margin:0">دخل الإعلانات والخدمات</h3><p style="margin:0;color:var(--mute);font-size:14px">سجّل المبلغ بعد قبضه. اشتراكات المحلات تُسجَّل من بطاقة المحل، فلا تكررها هنا.</p>
+<label>النوع<br><select id="n_kind"><option value="ad">إعلان</option><option value="photo">تغيير صورة</option><option value="messages">رسائل للمتابعين</option><option value="other">دخل آخر</option></select></label>
+<label>ممّن وعن ماذا<br><input id="n_details" required maxlength="200"></label>
+<label>المبلغ المقبوض (₪)<br><input id="n_amount" type="number" min="0.5" step="0.5" required inputmode="decimal"></label>
+<label>تاريخ القبض<br><input id="n_day" type="date" required></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn sea" id="incSave">تسجيل</button><button type="button" class="btn ghost" id="incClose">إغلاق</button></div>
+<div id="incList" style="display:grid;gap:8px"></div>
+</form></dialog>
+<dialog id="invView" aria-labelledby="invVT" style="max-width:min(520px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:12px">
+<h3 id="invVT" style="margin:0">صفحة المستثمر</h3><div id="invBody"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn ghost" id="invViewClose">إغلاق</button><button type="button" class="btn ghost" id="invOut">خروج المستثمر</button></div>
+</div></dialog>
+<dialog id="invAdmin" aria-labelledby="invT" style="max-width:min(560px,calc(100vw - 32px))"><form id="invForm" style="padding:20px;display:grid;gap:12px">
+<h3 id="invT" style="margin:0">المستثمرون</h3>
+<div id="invList" style="display:grid;gap:8px"></div>
+<p id="invCode" style="margin:0;font-weight:700;user-select:all" hidden></p>
+<h4 id="invFormT" style="margin:6px 0 0">مستثمر جديد</h4>
+<label>اسم المستثمر<br><input id="i_name" required></label>
+<label>المبلغ المستثمَر (₪)<br><input id="i_amount" type="number" min="1" step="0.5" required inputmode="decimal"></label>
+<label>نسبته من الإيراد (%)<br><input id="i_pct" type="number" min="0.1" max="100" step="0.1" required inputmode="decimal"></label>
+<label>يُحسب الإيراد من تاريخ<br><input id="i_start" type="date" required></label>
+<label>ما يراه المستثمر من نص (الاتفاق، ملاحظات)<br><textarea id="i_notes" rows="4" style="width:100%"></textarea></label>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="submit" class="btn sea" id="invSave">إضافة وإنشاء كود</button><button type="button" class="btn ghost" id="invNew">مستثمر جديد</button><button type="button" class="btn ghost" id="invClose">إغلاق</button></div>
+</form></dialog>
 <dialog id="adsAdmin" aria-labelledby="adsT" style="max-width:min(760px,calc(100vw - 32px))"><div style="padding:20px;display:grid;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><h3 id="adsT" style="margin:0;font-size:22px">إدارة الإعلانات</h3><button type="button" class="btn ghost" data-adclose style="margin-inline-start:auto;min-height:38px">إغلاق</button></div>
 <form id="adForm" class="adform">
@@ -1310,16 +1337,16 @@ render();
 let penFor=null;
 const compress=f=>new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,2000/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("compress")),"image/jpeg",.92)};im.onerror=rej;im.src=URL.createObjectURL(f)});
 /* Staff permissions come from the company hierarchy (أفراح غزة › بوابة الموظفين › الموظفون والصلاحيات). */
-const SITE="gaza-directory";let canManage=false,canAds=false,myDept="",STAFF=[];
-async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;canLinks=false;adminId=null;
+const SITE="gaza-directory";let isBoss=false,canManage=false,canAds=false,myDept="",STAFF=[];
+async function checkAdmin(){const{data}=await sb.auth.getUser();const u=data?.user;isAdmin=false;canManage=false;canAds=false;canLinks=false;isBoss=false;adminId=null;
   if(u){adminId=u.id;let r=null;
     const res=await sb.rpc("my_staff_role");if(!res.error)r=(res.data||[])[0]||null;
     if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",u.id).maybeSingle();if(p?.role==="ADMIN")r={level:1,all_sites:true,sites:[]}}
     const lv=r?.level??99,onSite=!!r&&(lv<=3||r.all_sites||(r.sites||[]).includes(SITE));
-    isAdmin=onSite&&lv<=6;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&depsOf(r).includes("marketing"));myDept=r?.department||"";
+    isAdmin=onSite&&lv<=6;isBoss=isAdmin&&lv===1;canManage=isAdmin&&lv<=4;canAds=canManage||(isAdmin&&depsOf(r).includes("marketing"));myDept=r?.department||"";
     if(isAdmin){canLinks=lv===1;if(!canLinks){const pr=await sb.rpc("my_permissions");canLinks=!pr.error&&(pr.data||[]).includes("LINKS")}}
     if(!isAdmin){await sb.auth.signOut();toast(lv>6?"حسابك ليس في «الموظفون والصلاحيات» (بوابة الموظفين). يضيفه المدير هناك بمستوى وقسم":"الدليل ليس ضمن مواقعك. يضع المدير علامة على الدليل في «الموظفون والصلاحيات»")}}
-  $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;
+  $("adminbar").hidden=!isAdmin;$("adminLink").hidden=isAdmin;$("openInv").hidden=!isBoss;$("openInc").hidden=!canManage;if(isAdmin)invLeave();
   $("openCats").hidden=!canManage;$("openAds").hidden=!canAds;$("openReports").hidden=$("openLog").hidden=$("openFol").hidden=!canManage;if(isAdmin)loadStaff();$("openUp").hidden=true;if(isAdmin)loadUps().then(()=>{if($("card").open&&cardId)openCard(cardId)});render();if(canLinks&&$("card").open&&cardId)openCard(cardId)}
 async function loadOffers(){if(!sb)return;const{data,error}=await sb.from("directory_offers").select("*").order("created_at",{ascending:false}).limit(1000);offReady=!error;if(!error)OFFERS=(data||[]).filter(o=>!o.image_url||/^https:\/\//i.test(o.image_url))}
 async function loadAds(){if(!sb)return;const{data}=await sb.from("directory_ads").select("*").order("created_at",{ascending:false});DBADS=data||[];mergeDbAds();if($("adsAdmin").open)renderAdsAdmin()}
@@ -1333,7 +1360,7 @@ async function initSupa(){
   openCopy();
   await new Promise((r,j)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js";sc.onload=r;sc.onerror=j;document.head.appendChild(sc)}).catch(()=>{});
   if(!window.supabase){loading=false;if(!loadFail){loadFail=true;render()}if(!sug.hidden)drawSug();setTimeout(initSupa,10000);return}
-  sb=window.supabase.createClient(SUPA.url,SUPA.key);
+  sb=window.supabase.createClient(SUPA.url,SUPA.key);invRestore();
   const photos=async()=>{let ph;try{ph={data:await allRows(()=>sb.from("directory_photos").select("business_id,url,extra").order("business_id"))}}catch(e){ph={error:e}}if(ph.error)ph=await sb.from("directory_photos").select("business_id,url");
   (ph.data||[]).forEach(r=>{if(r.url)OVR[r.business_id]=r.url;if(Array.isArray(r.extra)&&r.extra.length)EXTRA[r.business_id]=r.extra.filter(u=>/^https:\/\//i.test(u))})};
   await Promise.all([photos().catch(()=>{}),loadOffers().catch(()=>{}),loadAfrah(),loadEntries().then(ok=>{loadFail=!ok},()=>{loadFail=true})]);
@@ -1379,10 +1406,69 @@ $("adminLink").addEventListener("click",()=>{if(!sb)return toast("جاري ال�
 document.querySelector("[data-lclose]").addEventListener("click",()=>$("login").close());
 $("loginForm").addEventListener("submit",async e=>{e.preventDefault();$("lerr").textContent="";
   const code=$("lcode").value.replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim().replace(/\s+/g,"").toLowerCase();
+  if(!$("lpass").value){if(await invEnter(code)){$("lcode").value="";$("login").close();toast("أهلاً بك — اضغط أيقونة «مستثمر»")}else $("lerr").textContent="الكود أو كلمة السر غير صحيحة";return}
   const{error}=await sb.auth.signInWithPassword({email:code+"@users.ronaq.app",password:$("lpass").value});
   if(error){$("lerr").textContent="الكود أو كلمة السر غير صحيحة";return}
   $("lpass").value="";$("login").close();await checkAdmin();if(isAdmin)toast("أهلاً بك — اضغط القلم الذهبي على أي صورة")});
-$("logout").addEventListener("click",async()=>{await sb.auth.signOut();isAdmin=false;canLinks=false;$("adminbar").hidden=true;$("adminLink").hidden=false;render();toast("تم الخروج")});
+$("logout").addEventListener("click",async()=>{await sb.auth.signOut();isAdmin=false;isBoss=false;canLinks=false;$("openInv").hidden=true;$("openInc").hidden=true;$("adminbar").hidden=true;$("adminLink").hidden=false;render();toast("تم الخروج")});
+/* ---------- Investors: the top manager manages them; an investor sees only his own figures ---------- */
+const INVKEY="dir-investor";let invCodeNow="",invRows=[],invEdit=null;
+const invStore=v=>{try{if(v===undefined)return sessionStorage.getItem(INVKEY)||"";v?sessionStorage.setItem(INVKEY,v):sessionStorage.removeItem(INVKEY)}catch(e){}return""};
+const invMoney=n=>Number(n).toLocaleString("en-US",{maximumFractionDigits:2})+" ₪";
+const invErr=e=>/للمدير|يتجاوز|ناقصة|غير موجود/.test(e.message||"")?e.message:/schema cache|does not exist/i.test(e.message||"")?"تحتاج هذه الخدمة تشغيل الملف 043 في Supabase أولاً":"تعذّر التنفيذ، حاول مرة أخرى";
+const INVKIND={sub:"اشتراكات",ad:"إعلانات",photo:"تغيير صور",messages:"رسائل للمتابعين",other:"دخل آخر"};
+let invPeek=null;
+function invShow(d){const cell=(t,v)=>`<div class="fowr"><span><small>${t}</small><b>${v}</b></span></div>`;
+  $("invBody").innerHTML=`<p>أهلاً <b>${esc(d.name)}</b></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${cell("مبلغ الاستثمار",invMoney(d.amount))}${cell("النسبة من الإيراد",Number(d.pct)+"%")}${cell("إيراد الدليل",invMoney(d.revenue))}${cell("الحصة المستحقة",invMoney(d.share))}</div>${d.notes?`<p style="white-space:pre-wrap">${esc(d.notes)}</p>`:""}${(d.kinds||[]).map(k=>`<p style="margin:0">${esc(INVKIND[k.kind]||k.kind)}: <b>${invMoney(k.revenue)}</b></p>`).join("")}${d.months.map(m=>`<div class="fowr"><span><b>${esc(m.month)}</b><small>الإيراد ${invMoney(m.revenue)} · الحصة ${invMoney(m.share)}</small></span><button type="button" class="btn ghost" data-invm="${esc(m.month)}">التفاصيل</button></div><div data-invl="${esc(m.month)}" style="display:grid;gap:6px" hidden></div>`).join("")}<p><small>يشمل كل دخل الدليل المسجّل منذ ${esc(d.start_on)}. الحصة هي المستحقة، ولا تبيّن ما صُرف منها.</small></p>`}
+async function invLines(box,month){const off=+box.dataset.n||0;
+  const{data,error}=invPeek?await sb.rpc("directory_investor_peek_items",{p_id:invPeek,p_month:month,p_offset:off}):await sb.rpc("directory_investor_items",{p_code:invCodeNow,p_month:month,p_offset:off});
+  if(error||!data)return toast("تعذّر تحميل التفاصيل");
+  box.querySelector("[data-invmore]")?.remove();box.dataset.n=off+data.length;
+  box.insertAdjacentHTML("beforeend",data.map(x=>`<p style="margin:0;border-bottom:1px solid var(--rule);padding:4px 0"><b>${invMoney(x.amount)}</b> · ${esc(INVKIND[x.kind]||x.kind)}<br><small>${esc(x.day)} · ${esc(x.details)}</small></p>`).join("")+(data.length===100?`<button type="button" class="btn ghost" data-invmore="${esc(month)}">المزيد</button>`:""))}
+$("invBody").addEventListener("click",async e=>{const b=e.target.closest("[data-invm],[data-invmore]");if(!b)return;const month=b.dataset.invm||b.dataset.invmore,box=$("invBody").querySelector(`[data-invl="${month}"]`);
+  if(b.dataset.invm){box.hidden=!box.hidden;if(box.hidden||box.dataset.n)return;box.dataset.n=0}
+  b.disabled=true;await invLines(box,month);b.disabled=false});
+function invLeave(){invCodeNow="";invStore("");$("invMine").hidden=true;$("invBody").innerHTML="";if($("invView").open)$("invView").close()}
+async function invEnter(code){if(!code)return false;const{data,error}=await sb.rpc("directory_investor_view",{p_code:code});
+  if(error||!data)return false;invCodeNow=code;invStore(code);$("invMine").hidden=false;return true}
+async function invRestore(){const c=invStore();if(c)await invEnter(c)}
+$("invMine").addEventListener("click",async()=>{const{data,error}=await sb.rpc("directory_investor_view",{p_code:invCodeNow});
+  if(error)return toast("تعذّر الاتصال، حاول مرة أخرى");if(!data){invLeave();return toast("الكود موقوف")}
+  invPeek=null;invShow(data);$("invOut").hidden=false;$("invView").showModal()});
+$("invViewClose").addEventListener("click",()=>$("invView").close());
+$("invOut").addEventListener("click",()=>{invLeave();toast("تم الخروج")});
+function invFill(i){invEdit=i?i.id:null;$("i_name").value=i?i.name:"";$("i_amount").value=i?i.amount:"";$("i_pct").value=i?i.pct:"";$("i_start").value=i?i.start_on:"2027-01-15";$("i_notes").value=i?i.notes||"":"";
+  $("invFormT").textContent=i?"تعديل: "+i.name:"مستثمر جديد";$("invSave").textContent=i?"حفظ التعديل":"إضافة وإنشاء كود"}
+function invShowCode(c){$("invCode").textContent=c?"كود المستثمر (انسخه الآن، لن يظهر مرة أخرى): "+c:"";$("invCode").hidden=!c}
+async function loadInv(){const{data,error}=await sb.rpc("directory_investor_list");invRows=data||[];
+  $("invList").innerHTML=error?`<p>${esc(invErr(error))}</p>`:invRows.map(i=>`<div class="fowr"><span><b>${esc(i.name)}</b><small>${invMoney(i.amount)} · ${Number(i.pct)}% · من ${esc(i.start_on)}${i.active?"":" · موقوف"}</small></span><button type="button" class="btn ghost" data-inv="peek" data-id="${+i.id}">عرض</button><button type="button" class="btn ghost" data-inv="edit" data-id="${+i.id}">تعديل</button><button type="button" class="btn ghost" data-inv="code" data-id="${+i.id}">كود جديد</button>${i.active?`<button type="button" class="btn ghost" data-inv="stop" data-id="${+i.id}">إيقاف</button>`:""}</div>`).join("")||"<p>لا يوجد مستثمرون بعد.</p>"}
+$("openInv").addEventListener("click",()=>{invShowCode("");invFill(null);$("invList").textContent="…";$("invAdmin").showModal();loadInv()});
+$("invNew").addEventListener("click",()=>{invShowCode("");invFill(null)});
+$("invClose").addEventListener("click",()=>$("invAdmin").close());
+$("invAdmin").addEventListener("close",()=>invShowCode(""));
+$("invForm").addEventListener("submit",async e=>{e.preventDefault();$("invSave").disabled=true;
+  const{data,error}=await sb.rpc("directory_investor_save",{p_id:invEdit,p_name:$("i_name").value,p_amount:+$("i_amount").value,p_pct:+$("i_pct").value,p_start:$("i_start").value,p_notes:$("i_notes").value});
+  $("invSave").disabled=false;if(error)return toast(invErr(error));
+  invShowCode(data);toast("تم الحفظ");invFill(null);loadInv()});
+$("invList").addEventListener("click",async e=>{const b=e.target.closest("[data-inv]");if(!b)return;const id=+b.dataset.id,i=invRows.find(x=>x.id===id),a=b.dataset.inv;if(!i)return;
+  if(a==="edit"){invShowCode("");invFill(i);$("i_name").focus();return}
+  if(a==="peek"){const{data,error}=await sb.rpc("directory_investor_peek",{p_id:id});if(error||!data)return toast(invErr(error||{}));invPeek=id;invShow(data);$("invOut").hidden=true;$("invView").showModal();return}
+  if(a==="code"){if(!confirm(`إنشاء كود جديد لـ«${i.name}»؟ الكود القديم يتوقف.`))return;const{data,error}=await sb.rpc("directory_investor_newcode",{p_id:id});if(error)return toast(invErr(error));invShowCode(data);return loadInv()}
+  if(!confirm(`إيقاف كود «${i.name}»؟`))return;const{error}=await sb.rpc("directory_investor_stop",{p_id:id});if(error)return toast(invErr(error));loadInv()});
+/* ---------- Other income (ads and services): managers record it; it counts toward the investors' revenue ---------- */
+let incRef=null;
+const incErr=e=>/schema cache|does not exist/i.test(e.message||"")?"تحتاج هذه الخدمة تشغيل الملف 043 في Supabase أولاً":"تعذّر التنفيذ، حاول مرة أخرى";
+async function loadInc(){const{data,error}=await sb.from("directory_income").select("*").eq("voided",false).order("day",{ascending:false}).order("id",{ascending:false}).limit(50);
+  $("incList").innerHTML=error?`<p>${esc(incErr(error))}</p>`:(data||[]).map(x=>`<div class="fowr"><span><b>${invMoney(x.amount)} · ${esc(INVKIND[x.kind]||x.kind)}</b><small>${esc(x.day)} · ${esc(x.details)}</small></span><button type="button" class="btn ghost" data-incvoid="${+x.id}">إلغاء</button></div>`).join("")||"<p>لا يوجد دخل مسجّل بعد.</p>"}
+function incReset(){incRef=crypto.randomUUID();$("n_details").value="";$("n_amount").value="";const d=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Gaza"});$("n_day").value=d;$("n_day").max=d}
+$("openInc").addEventListener("click",()=>{incReset();$("incList").textContent="…";$("incAdmin").showModal();loadInc()});
+$("incClose").addEventListener("click",()=>$("incAdmin").close());
+$("incForm").addEventListener("submit",async e=>{e.preventDefault();$("incSave").disabled=true;
+  const{error}=await sb.from("directory_income").insert({ref:incRef,kind:$("n_kind").value,details:$("n_details").value.trim(),amount:+$("n_amount").value,day:$("n_day").value});
+  $("incSave").disabled=false;if(error&&error.code!=="23505")return toast(incErr(error));
+  toast("سُجّل المبلغ");incReset();loadInc()});
+$("incList").addEventListener("click",async e=>{const b=e.target.closest("[data-incvoid]");if(!b||!confirm("إلغاء هذا المبلغ من دخل الدليل؟"))return;
+  const{error}=await sb.from("directory_income").update({voided:true}).eq("id",+b.dataset.incvoid);if(error)return toast(incErr(error));loadInc()});
 document.addEventListener("click",e=>{const p=e.target.closest("[data-pen]");if(!p)return;e.preventDefault();e.stopImmediatePropagation();penFor=p.dataset.pen;$("penFile").value="";$("penFile").click()},true);
 $("penFile").addEventListener("change",async()=>{const f=$("penFile").files[0];if(!f||!penFor||!isAdmin)return;
   try{toast("جاري رفع الصورة…");const blob=await compress(f);const path=`${adminId}/directory/${penFor}-${Date.now()}.jpg`;
