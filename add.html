@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إدخال سريع — دليل قطاع غزة التجاري 2027</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c2a45">
+<link rel="icon" type="image/png" sizes="48x48" href="/app/favicon-48.png">
+<style>
+:root{color-scheme:light;--ink:#141210;--mute:#5c564e;--rule:#e0dace;--sea:#0b7a83;--navy:#0c2a45;--gold:#ffd45a;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fbfaf7;color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:12px 16px}header>div,main{max-width:640px;margin:0 auto}
+header>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{color:var(--gold);font-size:19px;display:block}header small{display:block}
+header button{font:inherit;font-size:14px;background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+main{padding:16px 14px 40px}
+form,.stack{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;gap:12px}
+h1,h2{margin:0;font-size:20px}h2{font-size:17px;color:var(--navy)}p{margin:0}
+label{display:grid;gap:4px;font-weight:700;font-size:16px}
+input,select,textarea{font:inherit;font-weight:400;border:1px solid #9c958a;border-radius:10px;padding:11px;background:#fff;color:var(--ink);width:100%}
+input[type=file]{padding:8px}input[type=checkbox]{width:22px;height:22px;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:700;min-height:50px;border-radius:12px;border:2px solid var(--sea);background:var(--sea);color:#fff;padding:9px 16px;cursor:pointer;width:100%;text-align:center;text-decoration:none;display:block}
+.btn.alt{background:#fff;color:var(--sea)}.btn:disabled{opacity:.55;cursor:default}
+.save{position:sticky;bottom:0;background:#fbfaf7;padding:8px 0;display:grid;gap:6px}
+.save .btn{background:var(--gold);border-color:#d99a1f;color:var(--navy);font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips:empty{display:none}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--sea);background:#e8f5f6;color:var(--navy);border-radius:999px;padding:6px 12px;cursor:pointer}
+.note{font-size:14px;color:var(--mute);font-weight:400}.warn{color:var(--bad);font-weight:700;font-size:15px}.warn:empty{display:none}
+.ok{color:#14532d;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;font-weight:400}
+details summary{cursor:pointer;font-weight:700;color:var(--sea);padding:6px 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs:empty{display:none}
+.thumbs img{width:76px;height:76px;object-fit:contain;background:#eee;border-radius:10px;border:1px solid var(--rule)}
+ul{margin:0;padding-inline-start:20px}a{color:var(--sea)}
+:focus-visible{outline:3px solid #f26b1d;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div><span><b>⚡ إدخال سريع</b><small id="who">دليل قطاع غزة التجاري 2027</small></span><button type="button" id="out" hidden>خروج</button></div></header>
+<main>
+<p id="wait" role="status">جارٍ التجهيز…</p>
+
+<form id="login" class="card" hidden>
+  <h1>دخول الموظف</h1>
+  <p class="note">نفس كودك وكلمة سرك. تدخل مرة واحدة على هذا الجهاز.</p>
+  <label>الكود<input id="code" autocomplete="username" autocapitalize="off" dir="ltr" required></label>
+  <label>كلمة السر<input id="pass" type="password" autocomplete="current-password" required></label>
+  <p class="warn" id="lerr" role="alert"></p>
+  <button class="btn" type="submit" id="lgo">دخول</button>
+</form>
+
+<form id="f" hidden novalidate autocomplete="off">
+  <div class="card">
+    <label>لصق من فيسبوك (اختياري)
+      <textarea id="paste" rows="2" placeholder="الصق اسم الصفحة والرقم والرابط، فتُملأ الخانات وحدها"></textarea></label>
+    <p class="note" id="pmsg" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h2>بيانات المحل</h2>
+    <label>اسم المحل *<input id="name" maxlength="80" placeholder="مثلاً: صيدلية الشفاء"></label>
+    <label>رقم الجوال أو الواتساب<input id="phone" type="tel" inputmode="tel" dir="ltr" placeholder="0591234567"></label>
+    <p class="warn" id="dup" role="status"></p>
+    <label>ابحث عن القسم<input id="find" type="search" maxlength="40" placeholder="مثلاً: شاورما، صيدلية، سباكة"></label>
+    <div class="chips" id="found"></div>
+    <div class="two">
+      <label>القسم *<select id="cat"></select></label>
+      <label>القسم الفرعي<select id="sub"></select></label>
+    </div>
+    <div class="two">
+      <label>المحافظة *<select id="gov"></select></label>
+      <label>المنطقة<input id="area" list="areas" maxlength="40" placeholder="الرمال"><datalist id="areas"></datalist></label>
+    </div>
+    <label>الشارع والعنوان<input id="street" maxlength="120" placeholder="شارع عمر المختار، قرب البنك"></label>
+    <button type="button" class="btn alt" id="here">📍 أنا داخل المحل — سجّل موقعه</button>
+    <label>أو رابط خرائط جوجل<input id="loc" dir="ltr" placeholder="https://maps…"></label>
+    <p class="note" id="locmsg" role="status"></p>
+  </div>
+
+  <div class="card">
+    <h2>فيسبوك والصورة</h2>
+    <label>رابط فيسبوك<input id="fb" dir="ltr" inputmode="url"></label>
+    <p class="warn" id="fbdup" role="status"></p>
+    <label>الصورة الرئيسية<input id="main" type="file" accept="image/*"></label>
+    <label>صور إضافية (حتى 10)<input id="extra" type="file" accept="image/*" multiple></label>
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+  <div class="card">
+    <details>
+      <summary>خانات أخرى (اختيارية)</summary>
+      <div class="stack" style="padding-top:10px">
+        <label>ساعات العمل<input id="hours" list="hl" maxlength="100"><datalist id="hl"><option value="9:00 ص – 9:00 م"><option value="8:00 ص – 10:00 م"><option value="10:00 ص – 11:00 م"><option value="24 ساعة"></datalist></label>
+        <label>إنستغرام<input id="ig" dir="ltr"></label>
+        <label>تيك توك<input id="tt" dir="ltr"></label>
+        <label>تلغرام<input id="tg" dir="ltr"></label>
+        <label>موقع المحل الخاص<input id="web" dir="ltr" inputmode="url"></label>
+        <label class="row"><input type="checkbox" id="sample"> يظهر عليه «مثال» (لم يوافق صاحبه بعد)</label>
+      </div>
+    </details>
+    <label>المسوق الذي جلب المحل<select id="mkt"></select></label>
+  </div>
+
+  <div class="save">
+    <p class="warn" id="msg" role="alert"></p>
+    <button class="btn" type="submit" id="save">حفظ المحل</button>
+  </div>
+  <button type="button" class="btn alt" id="clear">مسح الخانات</button>
+</form>
+
+<section id="done" class="card" hidden>
+  <p class="ok" id="doneT" role="status"></p>
+  <button type="button" class="btn alt" id="again" hidden>أعد رفع الصور</button>
+  <button type="button" class="btn" id="next">＋ إدخال محل جديد</button>
+  <a class="btn alt" id="view" target="_blank" rel="noopener">افتح بطاقة المحل</a>
+</section>
+
+<div id="today" class="card" hidden style="margin-top:14px"><h2 id="todayT"></h2><ul id="todayL"></ul></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
+const SITE="gaza-directory",FREE_UNTIL="2027-02-15",DRAFT="dir-add-draft",SECS="dir-add-secs",ROLE="dir-add-role";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const today=()=>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
+const digits=v=>String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+const cleanPhone=v=>digits(v).replace(/\D/g,"").replace(/^(?:00)?97[02]0?(?=\d{8,9}$)/,"0").replace(/^(?=5\d{8}$)/,"0");
+const norm=s=>String(s??"").normalize("NFKC").toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ؤ/g,"و").replace(/[ئىی]/g,"ي").replace(/ة/g,"ه").replace(/[^\p{L}\p{N}]+/gu," ").trim();
+const newId=()=>"n"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const TEXT=["name","phone","area","street","loc","fb","hours","ig","tt","tg","web"],KEEP=["cat","sub","gov","area","mkt"];
+let sb,me=null,role=null,CATS=[],GOVS=[],shopId=newId(),sent=null,saving=false,main=null,extras=[];
+
+/* ---------- Sections: the same list the directory itself uses ---------- */
+async function loadSections(){
+  const read=async()=>{const h=await (await fetch("/",{cache:"no-cache"})).text();
+    const pick=n=>{const m=h.match(new RegExp("\\nconst "+n+"=(\\[[\\s\\S]*?\\n\\]);"));if(!m)throw new Error("sections");return Function("return "+m[1])()};
+    const cats=pick("CATS").map(c=>({id:c.id,n:c.n,subs:c.subs||[]})),govs=pick("GOVS").map(g=>({id:g.id,n:g.n,areas:g.areas}));
+    const r=await sb.from("directory_categories").select("*").order("sort");
+    (r.data||[]).forEach(d=>{let c=cats.find(x=>x.id===d.id);if(!c)cats.push(c={id:d.id,n:d.name,subs:[]});c.n=d.name;c.hidden=d.hidden;if(Array.isArray(d.subs))c.subs=d.subs.map(String)});
+    const v={cats:cats.filter(c=>!c.hidden),govs};if(!r.error)put(SECS,v);return v};
+  const saved=get(SECS),fresh=read();
+  if(saved){fresh.then(v=>{CATS=v.cats;GOVS=v.govs;fillCats($("cat").value,$("sub").value)}).catch(()=>{});return saved}
+  return fresh}
+function fillCats(cat,sub){$("cat").innerHTML='<option value="">— اختر —</option>'+CATS.map(c=>`<option value="${esc(c.id)}">${esc(c.n)}</option>`).join("");$("cat").value=cat||"";fillSubs(sub)}
+function fillSubs(sub){const c=CATS.find(x=>x.id===$("cat").value);$("sub").innerHTML='<option value="">— بدون —</option>'+(c?.subs||[]).map(s=>`<option>${esc(s)}</option>`).join("");$("sub").value=sub||""}
+function fillAreas(){$("areas").innerHTML=(GOVS.find(g=>g.id===$("gov").value)?.areas||[]).map(a=>`<option value="${esc(a)}">`).join("")}
+$("cat").onchange=()=>fillSubs("");$("gov").onchange=()=>{fillAreas();checkDup()};
+$("find").oninput=()=>{const q=norm($("find").value).replace(/^ال/,""),out=[];
+  if(q.length>=2)for(const c of CATS){if(norm(c.n).includes(q))out.push([c.id,"",c.n]);for(const s of c.subs)if(norm(s).includes(q))out.push([c.id,s,s+" — "+c.n])}
+  $("found").replaceChildren(...out.slice(0,8).map(([c,s,label])=>{const b=document.createElement("button");b.type="button";b.textContent=label;
+    b.onclick=()=>{$("cat").value=c;fillSubs(s);$("find").value="";$("found").replaceChildren();draft()};return b}))};
+
+/* ---------- Login and staff permission (same accounts as the directory) ---------- */
+function show(id){for(const x of["wait","login","f","done"])$(x).hidden=x!==id}
+$("login").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";$("lgo").disabled=true;
+  const code=digits($("code").value).replace(/\s+/g,"").toLowerCase();
+  const{error}=await sb.auth.signInWithPassword({email:code+"@users.ronaq.app",password:$("pass").value});
+  $("lgo").disabled=false;if(error){$("lerr").textContent=/fetch|network/i.test(error.message)?"لا يوجد اتصال. حاول مرة أخرى":"الكود أو كلمة السر غير صحيحة";return}
+  $("pass").value="";enter()};
+$("out").onclick=async()=>{await sb.auth.signOut();put(ROLE,null);put(DRAFT,null);location.reload()};
+async function readRole(uid){
+  const res=await sb.rpc("my_staff_role");if(res.error){const c=get(ROLE);if(c?.uid===uid)return c;throw res.error}
+  let r=(res.data||[])[0]||null;
+  if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",uid).maybeSingle();if(p?.role==="ADMIN")r={level:1,all_sites:true,sites:[]}}
+  const lv=r?.level??99,on=!!r&&(lv<=3||r.all_sites||(r.sites||[]).includes(SITE));
+  const st=await sb.rpc("directory_staff"),old=get(ROLE);
+  const v={uid,ok:on&&lv<=6,manager:on&&lv<=4,marketing:[r?.department,...(r?.extra_departments||[])].includes("marketing"),staff:st.error?(old?.uid===uid?old.staff:[]):st.data};
+  put(ROLE,v.ok?v:null);return v}
+async function enter(){
+  show("wait");const{data}=await sb.auth.getSession(),u=data?.session?.user;
+  if(!u){show("login");return}
+  me=u.id;
+  try{role=await readRole(me);if(!role.ok){await sb.auth.signOut();show("login");$("lerr").textContent="حسابك ليس من موظفي الدليل. يضيفك المدير من «الموظفون والصلاحيات»";return}
+    const s=await loadSections();CATS=s.cats;GOVS=s.govs}
+  catch(e){console.error(e);$("wait").textContent="تعذّر الاتصال. تأكد من الإنترنت ثم حدّث الصفحة.";show("wait");return}
+  const self=role.staff.find(x=>x.id===me);$("who").textContent=self?`${self.full_name} (${self.unique_code||""})`:"دليل قطاع غزة التجاري 2027";$("out").hidden=false;
+  $("gov").innerHTML=GOVS.map(g=>`<option value="${esc(g.id)}">${esc(g.n)}</option>`).join("");
+  $("mkt").innerHTML='<option value="">— بدون مسوق —</option>'+role.staff.map(x=>`<option value="${esc(x.id)}">${esc(x.full_name)}${x.unique_code?" ("+esc(x.unique_code)+")":""}</option>`).join("");
+  clearForm(false);restore();drawToday();show("f")}
+
+/* ---------- Draft: typed text stays on the device if the internet or the page drops ---------- */
+function draft(){if(!me)return;const d={uid:me,id:shopId,sent,sample:$("sample").checked};for(const k of new Set([...TEXT,...KEEP]))d[k]=$(k).value;put(DRAFT,d)}
+function restore(){const d=get(DRAFT);if(!d||d.uid!==me)return;shopId=d.id||shopId;sent=d.sent||null;fillCats(d.cat,d.sub);if(d.gov)$("gov").value=d.gov;fillAreas();
+  for(const k of[...TEXT,"mkt"])$(k).value=d[k]||"";$("sample").checked=!!d.sample;checkDup();checkFb()}
+$("f").addEventListener("input",draft);$("f").addEventListener("change",draft);
+function clearForm(keep){const k={};if(keep)for(const x of KEEP)k[x]=$(x).value;
+  $("f").reset();shopId=newId();sent=null;main=null;extras=[];$("thumbs").replaceChildren();$("found").replaceChildren();
+  for(const x of["dup","fbdup","msg","pmsg","locmsg"])$(x).textContent="";
+  fillCats(k.cat,k.sub);$("gov").value=k.gov||"gaza";fillAreas();$("area").value=k.area||"";
+  $("mkt").value=keep?k.mkt:(role.marketing?me:"")}
+
+/* ---------- Quick paste from Facebook ---------- */
+function fill(){const t=digits($("paste").value).trim();if(!t)return;const done=[];
+  const line=t.split(/\r?\n/).map(l=>l.replace(/[\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,"").replace(/^\s*\(\d+\+?\)\s*/,"").replace(/\s*[|\-–—]\s*(Facebook|فيسبوك|فايسبوك)\s*$/i,"").trim()).find(l=>l&&!/^(https?:|www\.)|facebook\.com|instagram\.com/i.test(l)&&!/^[\d\s+\-().]+$/.test(l));
+  if(line){$("name").value=line.slice(0,80);done.push("الاسم")}
+  const re=/(?:\+|00)?\d[\d\s\-.]{7,17}\d/g;let m;while((m=re.exec(t))){const p=cleanPhone(m[0]);if(/^05[69]\d{7}$|^08\d{7}$/.test(p)){$("phone").value=p;done.push("الجوال");break}}
+  const link=h=>(t.match(new RegExp("(?:https?://)?(?:www\\.|m\\.|web\\.)?(?:"+h+")[^\\s<>\"'،]*","i"))||[])[0]?.replace(/[).,;:]+$/,"").replace(/^(?!https?:)/i,"https://");
+  for(const[id,h,l]of[["fb","facebook\\.com|fb\\.com|fb\\.me","فيسبوك"],["ig","instagram\\.com","إنستغرام"],["tt","tiktok\\.com","تيك توك"],["loc","google\\.[a-z.]+/maps|maps\\.app\\.goo\\.gl|goo\\.gl/maps","الموقع"]]){const u=link(h);if(u){$(id).value=u;done.push(l)}}
+  $("pmsg").textContent=done.length?"تم ملء: "+done.join("، ")+". راجعها":"لم أجد بيانات أعرفها";if(done.length){$("paste").value="";checkDup();checkFb();draft()}}
+$("paste").addEventListener("paste",()=>setTimeout(fill,30));$("paste").addEventListener("change",fill);
+
+/* ---------- Warn about a shop that is already there, instead of searching first ---------- */
+const catName=id=>CATS.find(c=>c.id===id)?.n||"";
+const shops=()=>sb.from("directory_businesses").select("id,name,area,cat,facebook").eq("hidden",false).neq("id",shopId).limit(20);
+async function findSame(){
+  const ph=cleanPhone($("phone").value),nm=$("name").value.trim(),jobs=[];
+  if(ph.length>=8)jobs.push(shops().eq("phone",ph).then(r=>(r.data||[]).map(x=>({...x,why:"نفس الرقم"}))));
+  if(nm.length>=3)jobs.push(shops().eq("gov",$("gov").value).ilike("name",nm.replace(/[\\%_]/g,"\\$&").replace(/[أإآا]/g,"_").replace(/[ةهىي](?=\s|$)/g,"_")).then(r=>(r.data||[]).map(x=>({...x,why:"نفس الاسم"}))));
+  return (await Promise.all(jobs)).flat()}
+let dupT=0;async function checkDup(){const n=++dupT;try{const x=(await findSame())[0];if(n===dupT)$("dup").textContent=x?`⚠️ ${x.why}: «${x.name}»${x.area?" — "+x.area:""} (${catName(x.cat)}) مسجل في الدليل`:""}catch(e){}}
+const fbKey=v=>{let t=String(v||"").trim();if(!t)return"";if(!/^https?:/i.test(t))t="https://www.facebook.com/"+t.replace(/^@|^(www\.|m\.|web\.)?facebook\.com\//i,"");let U;try{U=new URL(t)}catch{return""}
+  if(!/(^|\.)(facebook\.com|fb\.com|fb\.me)$/i.test(U.hostname))return"";
+  const seg=decodeURIComponent(U.pathname).split("/").filter(Boolean).map(x=>x.toLowerCase()),id=U.searchParams.get("id");if(id&&(seg[0]==="profile.php"||!seg.length))return id;
+  if(["p","people","pages"].includes(seg[0])){const m=(seg[2]||seg[1]||"").match(/(\d{9,})$/);if(m)return m[1]}
+  return["share","groups"].includes(seg[0])?seg.join("/"):seg[0]||""};
+const base=n=>norm(String(n||"").replace(/\s*[—–-]\s*فرع\s.*$/,""));
+/* One Facebook page = one shop (branches of the same shop may share it). */
+async function fbOwner(){const k=fbKey($("fb").value);if(!k)return null;const r=await shops().ilike("facebook","%"+k.replace(/[\\%_]/g,"\\$&")+"%");
+  return(r.data||[]).find(x=>fbKey(x.facebook)===k&&base(x.name)!==base($("name").value))||null}
+const fbText=x=>`⚠️ رابط فيسبوك هذا مسجل لمحل «${x.name}». تأكد أنك نسخت رابط المحل الصحيح.`;
+let fbT=0;async function checkFb(){const n=++fbT;try{const x=await fbOwner();if(n===fbT)$("fbdup").textContent=x?fbText(x):""}catch(e){}}
+$("phone").onchange=$("name").onchange=()=>{checkDup();checkFb()};$("fb").onchange=checkFb;
+
+/* ---------- Location and photos ---------- */
+const parseLoc=v=>{const m=String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||String(v).match(/(-?\d{1,2}\.\d+)\s*,\s*(-?\d{1,3}\.\d+)/);return m?[+m[1],+m[2]]:null};
+$("here").onclick=()=>{if(!navigator.geolocation)return $("locmsg").textContent="الجهاز لا يدعم تحديد الموقع";$("locmsg").textContent="جاري تحديد الموقع…";
+  navigator.geolocation.getCurrentPosition(p=>{$("loc").value=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);$("locmsg").textContent="تم تسجيل الموقع ✓";draft()},()=>{$("locmsg").textContent="تعذّر تحديد الموقع. اسمح للمتصفح بالموقع، أو الصق رابط الخرائط"},{enableHighAccuracy:true,timeout:15000})};
+function thumbs(){$("thumbs").replaceChildren(...[main,...extras].filter(Boolean).map(f=>{const i=new Image();i.src=URL.createObjectURL(f.file);i.alt="";i.onload=()=>URL.revokeObjectURL(i.src);return i}))}
+$("main").onchange=()=>{const f=$("main").files[0];main=f?{file:f}:null;thumbs()};
+$("extra").onchange=()=>{const fs=[...$("extra").files];extras=fs.slice(0,10).map(file=>({file}));$("msg").textContent=fs.length>10?"أخذنا أول 10 صور فقط":"";thumbs()};
+const compress=f=>new Promise((res,rej)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const k=Math.min(1,1800/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.imageSmoothingQuality="high";x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error("photo")),"image/jpeg",.88)};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("photo"))};im.src=u});
+async function upload(p,i){if(p.url)return p.url;$("msg").textContent=`جارٍ رفع الصورة ${i?i:"الرئيسية"}…`;
+  const path=`${me}/directory/${shopId}-${i}-${Date.now()}.jpg`,up=await sb.storage.from("banners").upload(path,await compress(p.file),{contentType:"image/jpeg"});
+  if(up.error)throw up.error;return p.url=sb.storage.from("banners").getPublicUrl(path).data.publicUrl}
+async function savePhotos(){if(!main&&!extras.length)return;const rec={business_id:shopId,updated_at:new Date().toISOString()};
+  rec.url=main?await upload(main,0):null;const ex=[];for(let i=0;i<extras.length;i++)ex.push(await upload(extras[i],i+1));if(ex.length)rec.extra=ex;
+  const r=await sb.from("directory_photos").upsert(rec);if(r.error)throw r.error}
+
+/* ---------- Save ---------- */
+function drawToday(){const t=get("dir-add-today"),l=t&&t.day===today()&&t.uid===me?t.list:[];$("today").hidden=!l.length;$("todayT").textContent=`أدخلت اليوم من هذا الجهاز: ${l.length}`;
+  $("todayL").innerHTML=l.slice(-15).reverse().map(x=>`<li><a href="/#b-${encodeURIComponent(x.id)}" target="_blank" rel="noopener">${esc(x.name)}</a></li>`).join("")}
+$("f").onsubmit=async e=>{e.preventDefault();if(saving)return;const say=(t,id)=>{$("msg").textContent=t;if(id)$(id).focus()};say("");
+  const name=$("name").value.trim(),phone=cleanPhone($("phone").value),loc=$("loc").value.trim(),ll=loc?parseLoc(loc):null;
+  if(!name)return say("اكتب اسم المحل","name");
+  if(!$("cat").value)return say("اختر القسم","cat");
+  if(loc&&!ll)return say("لم أفهم رابط الموقع. انسخ الرابط الطويل من خرائط جوجل، أو اترك الخانة فارغة","loc");
+  if(ll&&(ll[0]<31.2||ll[0]>31.62||ll[1]<34.2||ll[1]>34.6))return say("الموقع خارج قطاع غزة، تأكد منه","loc");
+  const miss=[!phone&&"رقم الجوال",!$("area").value.trim()&&!$("street").value.trim()&&"العنوان"].filter(Boolean);
+  if(miss.length&&!confirm(`المحل بدون ${miss.join(" و")}. هل تحفظه هكذا؟`))return;
+  saving=true;$("save").disabled=true;
+  try{
+    const same=await findSame();if(same.length&&!confirm(`«${same[0].name}» مسجل في الدليل (${same[0].why}). هل تضيفه مرة ثانية؟`))return;
+    const owner=await fbOwner();if(owner){$("fbdup").textContent=fbText(owner);return say("صحّح رابط فيسبوك أو امسحه","fb")}
+    say("جارٍ الحفظ…");
+    /* A retry after a dropped connection keeps the same shop. A different name and number is a different shop, never an overwrite. */
+    if(sent&&norm(sent.name)!==norm(name)&&sent.phone!==phone)shopId=newId();
+    sent={name,phone};draft();
+    let web=$("web").value.trim();if(web&&!/^https?:\/\//i.test(web))web="https://"+web;
+    const g=GOVS.find(x=>x.id===$("gov").value),v=k=>$(k).value.trim()||null;
+    const row={id:shopId,name,cat:$("cat").value,sub:$("sub").value||null,gov:g.id,area:v("area"),street:v("street"),phone:phone||null,hours:v("hours"),lat:ll?ll[0]:null,lng:ll?ll[1]:null,
+      facebook:v("fb"),instagram:v("ig"),tiktok:v("tt"),telegram:v("tg"),sample:$("sample").checked,hidden:false,updated_at:new Date().toISOString()};
+    if(web)row.website=web;
+    if($("mkt").value)row.marketer=$("mkt").value;
+    /* Managers: the same free full subscription the main form gives a new shop. Staff get it from the database itself. */
+    if(role.manager&&today()<=FREE_UNTIL){row.plan="full";row.paid_until=FREE_UNTIL}
+    const{error}=await sb.from("directory_businesses").upsert(row);if(error)throw error;
+    let photosOk=true;try{await savePhotos()}catch(x){console.error(x);photosOk=false}
+    const t=get("dir-add-today"),list=(t&&t.day===today()&&t.uid===me?t.list:[]).filter(x=>x.id!==shopId);list.push({id:shopId,name});put("dir-add-today",{day:today(),uid:me,list});
+    $("doneT").textContent=photosOk?`✓ تمت إضافة «${name}»`:`✓ حُفظ «${name}»، لكن الصور لم تُرفع`;$("again").hidden=photosOk;$("view").href="/#b-"+encodeURIComponent(shopId);
+    /* The photos stay in memory until they are sent or the next shop is started. */
+    if(photosOk)clearForm(true);put(DRAFT,null);drawToday();show("done");scrollTo(0,0)}
+  catch(err){console.error(err);const m=(err?.message||"")+" "+(err?.code||err?.statusCode||"");
+    say(/JWT|refresh token/i.test(m)?"انتهى دخولك. اضغط «خروج» ثم ادخل من جديد":/permission|policy|42501|403/i.test(m)?"لا توجد صلاحية بهذا الحساب. راجع المدير":/[\u0600-\u06FF]/.test(err?.message||"")?err.message
+      :/fetch|network|load/i.test(m)?"انقطع الإنترنت. ما كتبته محفوظ، اضغط «حفظ المحل» مرة أخرى":"تعذّر الحفظ. حاول مرة أخرى، وإن تكرر فأرسل صورة للمدير")}
+  finally{saving=false;$("save").disabled=false;if($("msg").textContent==="جارٍ الحفظ…")$("msg").textContent=""}};
+$("again").onclick=async()=>{$("again").disabled=true;try{await savePhotos();$("doneT").textContent="✓ رُفعت الصور";$("again").hidden=true;clearForm(true)}catch(e){console.error(e);$("doneT").textContent="لم تُرفع الصور بعد. تأكد من الإنترنت وحاول مرة أخرى"}$("again").disabled=false};
+$("clear").onclick=()=>{if($("name").value&&!confirm("مسح كل ما كتبته؟"))return;clearForm(true);put(DRAFT,null);scrollTo(0,0)};
+$("next").onclick=()=>{if(!$("again").hidden){if(!confirm("الصور لم تُرفع. هل تتركها؟"))return;clearForm(true);$("again").hidden=true}show("f");scrollTo(0,0);$("name").focus()};
+
+if(window.supabase){sb=window.supabase.createClient(SUPA.url,SUPA.key);enter()}
+else $("wait").textContent="تعذّر تحميل الصفحة. تأكد من الإنترنت ثم حدّثها.";
+</script>
+</body>
+</html>
