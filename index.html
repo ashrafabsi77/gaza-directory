@@ -1377,7 +1377,7 @@ const askMsg=(b,link)=>`السلام عليكم،
 محلكم «${b.name}» له صفحة في الدليل:
 https://daleel-gaza-2027.vercel.app/#b-${encodeURIComponent(b.id)}
 
-عرض الصور والاشتراك الكامل مجاني حتى 15/2/2027.
+عرض الصور والاشتراك الكامل مجاني حتى 15/1/2027.
 ${link?`لإضافة صور محلكم وتصحيح بياناته افتحوا هذا الرابط الخاص بكم:
 ${link}`:`لو سمحتم أرسلوا لنا هنا:
 1) صورة رئيسية للمحل، وحتى 10 صور لبضاعتكم
@@ -1560,7 +1560,7 @@ const dbErr=(e,fb)=>toast(/PGRST205|42P01|does not exist|schema cache/i.test((e?
 const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 let bizFor=null,bizNew=null,bizSrc=null;
 /* Preparation period: until this day every subscription is free and ends on this day. After it the buttons go back to 30 days and a price. */
-const FREE_UNTIL="2027-02-15",freeNow=()=>today()<=FREE_UNTIL;
+const FREE_UNTIL="2027-01-15",freeNow=()=>today()<=FREE_UNTIL;
 const isDate=v=>/^\d{4}-\d\d-\d\d$/.test(v||"");
 const syncPaid=()=>{const v=$("b_paid").value,full=$("b_plan").value==="full",n=full?"الكامل":"العادي";
   $("b_paidmsg").style.color=isDate(v)&&v>=today()?"var(--sea)":"#b3261e";$("b_price").hidden=!(isDate(v)&&v>=today()&&freeNow());$("b_price").textContent=`✓ الاشتراك ${n} مجاني حتى ${dmy(FREE_UNTIL)}، ولا يُسجَّل أي مبلغ. بعد أن تقبض فعلاً: افتح بطاقة المحل واضغط «تأكيد دفع».`;
@@ -2065,7 +2065,7 @@ const idTime=id=>{const m=/^n([a-z0-9]{8})[a-z0-9]{1,4}$/.exec(id);if(!m)return 
 async function openLog(){if(!canManage)return;LF={who:"",kind:"",q:""};$("logDlg").showModal();$("logBody").innerHTML="<p>جارٍ تحضير السجل…</p>";
   try{const[log,biz]=await Promise.all([allRows(()=>sb.from("directory_log").select("*").order("id")),allRows(()=>sb.from("directory_businesses").select("*").order("id")),STAFF.length?0:loadStaff()]);
     const B=new Map(biz.map(b=>[b.id,b])),ops={},rows=[],seen=new Set();log.forEach(l=>(ops[l.business_id]=ops[l.business_id]||[]).push(l));
-    const row=(id,at,by,name)=>{seen.add(id);const b=B.get(id);rows.push({id,at,...gz(at),by:by||GONE,name:b?.name||name||id,mk:b?.marketer||"",cat:b?.cat,sub:b?.sub||"",gov:b?.gov,phone:b?.phone||"",gone:!b||b.hidden,paid:b&&(b.paid_until||"")>=today()?b.plan:"",until:b?.paid_until||"",pics:(OVR[id]?1:0)+(EXTRA[id]||[]).length,ops:ops[id]||[]})};
+    const row=(id,at,by,name)=>{seen.add(id);const b=B.get(id);rows.push({id,at,...gz(at),by:b?.entered_by||by||GONE,name:b?.name||name||id,mk:b?.marketer||"",cat:b?.cat,sub:b?.sub||"",gov:b?.gov,phone:b?.phone||"",gone:!b||b.hidden,paid:b&&(b.paid_until||"")>=today()?b.plan:"",until:b?.paid_until||"",pics:(OVR[id]?1:0)+(EXTRA[id]||[]).length,ops:ops[id]||[]})};
     log.forEach(l=>{if(l.action==="add"&&!seen.has(l.business_id))row(l.business_id,l.at,l.staff,l.business_name)});
     biz.forEach(b=>{if(!seen.has(b.id)){const t=idTime(b.id);if(t)row(b.id,t,null,b.name)}});
     LOGR=rows.sort((a,b)=>b.at<a.at?-1:1);setPer("m")}
