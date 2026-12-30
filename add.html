@@ -103,6 +103,8 @@ ul{margin:0;padding-inline-start:20px}a{color:var(--sea)}
       </div>
     </details>
     <label>المسوق الذي جلب المحل<select id="mkt"></select></label>
+    <label class="row"><input type="checkbox" id="mktme"> أنا المسوق أيضاً</label>
+    <p class="note" id="entby"></p>
   </div>
 
   <div class="save">
@@ -185,7 +187,10 @@ async function enter(){
   const self=role.staff.find(x=>x.id===me);$("who").textContent=self?`${self.full_name} (${self.unique_code||""})`:"دليل قطاع غزة التجاري 2027";$("out").hidden=false;
   $("gov").innerHTML=GOVS.map(g=>`<option value="${esc(g.id)}">${esc(g.n)}</option>`).join("");
   $("mkt").innerHTML='<option value="">— بدون مسوق —</option>'+role.staff.map(x=>`<option value="${esc(x.id)}">${esc(x.full_name)}${x.unique_code?" ("+esc(x.unique_code)+")":""}</option>`).join("");
-  clearForm(false);restore();drawToday();show("f")}
+  $("entby").textContent=`مدخل البيانات: ${self?self.full_name:"أنت"} (يُسجَّل تلقائياً)`;
+  clearForm(false);restore();mktSync();drawToday();show("f")}
+const mktSync=()=>{$("mktme").checked=$("mkt").value===me};
+$("mktme").onchange=()=>{$("mkt").value=$("mktme").checked?me:"";draft()};$("mkt").addEventListener("change",mktSync);
 
 /* ---------- Draft: typed text stays on the device if the internet or the page drops ---------- */
 function draft(){if(!me)return;const d={uid:me,id:shopId,sent,sample:$("sample").checked};for(const k of new Set([...TEXT,...KEEP]))d[k]=$(k).value;put(DRAFT,d)}
@@ -196,7 +201,7 @@ function clearForm(keep){const k={};if(keep)for(const x of KEEP)k[x]=$(x).value;
   $("f").reset();shopId=newId();sent=null;main=null;extras=[];$("thumbs").replaceChildren();$("found").replaceChildren();
   for(const x of["dup","fbdup","msg","pmsg","locmsg"])$(x).textContent="";
   fillCats(k.cat,k.sub);$("gov").value=k.gov||"gaza";fillAreas();$("area").value=k.area||"";
-  $("mkt").value=keep?k.mkt:(role.marketing?me:"")}
+  $("mkt").value=keep?k.mkt:(role.marketing?me:"");mktSync()}
 
 /* ---------- Quick paste from Facebook ---------- */
 function fill(){const t=digits($("paste").value).trim();if(!t)return;const done=[];

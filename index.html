@@ -574,7 +574,8 @@ dialog{max-height:calc(100svh - 32px)}
  <label>المنطقة<input id="b_area" list="b_areas" maxlength="40" placeholder="مثلاً: الرمال"><datalist id="b_areas"></datalist></label>
  <label>الشارع والعنوان<input id="b_street" maxlength="120" placeholder="مثلاً: شارع عمر المختار، قرب البنك"></label>
  <label>رقم الهاتف أو الواتساب<input id="b_phone" dir="ltr" autocomplete="off" inputmode="tel" placeholder="0591234567"></label>
- <label>المسوق الذي جلب المحل<select id="b_mkt"><option value="">— بدون مسوق —</option></select></label>
+ <div style="display:grid;gap:6px;align-content:start"><label>المسوق الذي جلب المحل<select id="b_mkt"><option value="">— بدون مسوق —</option></select></label><label id="w_mktme" style="display:flex;flex-direction:row;align-items:center;gap:8px"><input id="b_mktme" type="checkbox" style="width:20px;height:20px;flex:none"> أنا المسوق أيضاً</label><small id="b_mktmsg" style="color:var(--mute)"></small></div>
+ <div class="wide" style="display:grid;gap:6px"><label id="w_ent">مدخل البيانات<select id="b_ent"><option value="">— غير محدد —</option></select></label><small id="b_entmsg" style="color:var(--mute);font-weight:700"></small></div>
  <div class="hrs"><span style="font-size:14px;color:var(--mute)">ساعات العمل</span><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label class="hh">من<select id="h_from"></select></label><label class="hh">إلى<select id="h_to"></select></label><label class="hh" style="flex-direction:row;display:flex;align-items:center;gap:6px"><input type="checkbox" id="h_24"> 24 ساعة</label></div></div>
  <label class="wide">الموقع على الخريطة<input id="b_loc" dir="ltr" autocomplete="off" placeholder="الصق رابط خرائط جوجل للمحل، أو اتركه فارغاً"></label>
  <div class="wide" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><button type="button" class="btn sea" id="b_pick" style="min-height:38px">اختر الموقع على الخريطة</button><button type="button" class="btn ghost" id="b_here" style="min-height:38px">استخدم موقعي الحالي (وأنا داخل المحل)</button><small id="b_locmsg" style="color:var(--mute)"></small></div>
@@ -952,7 +953,7 @@ function applyDb(){
   DBCATS.forEach(r=>{const c=cats.find(x=>x.id===r.id),v={n:r.name,c:/^#[0-9a-f]{6}$/i.test(r.color)?r.color:"#495057",hidden:r.hidden,sort:r.sort,...(Array.isArray(r.subs)?{subs:r.subs.map(String)}:{}),alias:r.sub_alias||{}};if(c)Object.assign(c,v);else cats.push({id:r.id,names:[],subs:[],...v})});
   CATS.length=0;CATS.push(...cats.filter(c=>!c.hidden));reindex();
   const data=S_DATA.map(b=>({...b})),byId=new Map(data.map(b=>[b.id,b])),put=b=>{data.push(b);byId.set(b.id,b)};
-  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:cleanPhone(r.phone),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
+  DBBIZ.forEach(r=>{const v={name:r.name,cat:r.cat,sub:r.sub||"",gov:r.gov,area:r.area||"",street:r.street||"",phone:cleanPhone(r.phone),hours:r.hours||"",lat:r.lat,lng:r.lng,fb:r.facebook,ig:r.instagram,tt:r.tiktok,tg:r.telegram,web:r.website||"",sample:r.sample,hidden:r.hidden,paidUntil:r.paid_until||"",plan:r.plan||"regular",marketer:r.marketer||"",enteredBy:r.entered_by||"",db:true,grp:r.example_group||null,...(r.platform_url?{afrah:r.platform_url,plat:r.platform_name||"أفراح غزة"}:{})};
     const g=govBy[v.gov];if(v.lat==null||v.lng==null){v.lat=g?g.ll[0][0]:31.5;v.lng=g?g.ll[0][1]:34.46}
     const b=byId.get(r.id);if(b)Object.assign(b,v);else put({id:r.id,...v})});
   AFRAH.forEach(a=>{const x=byId.get(a.id);if(!x)put({...a});else if(!x.afrah){x.img=a.img;x.imgs=a.imgs;x.afrah=a.afrah}});
@@ -1595,7 +1596,7 @@ function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;bizSrc=null;$(
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
   $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";syncPaid();fillPS(b);if(!b&&freeNow())add30("full");
-  fillMkt();$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_mkt").disabled=!!b&&!canManage;
+  whoTouched={};fillMkt();for(const[i,v]of[["b_mkt",b?.marketer],["b_ent",b?.enteredBy]])if(v&&![...$(i).options].some(o=>o.value===v))$(i).add(new Option(stName(v),v));$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_ent").value=b?(b.enteredBy||""):(canManage?adminId:"");whoSync(b);
   $("b_locmsg").textContent="";$("b_fbmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbqBox").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
 /* A new branch: a separate shop that starts as a copy (name, section, hours, links, photos). Only its place is filled in. */
@@ -1684,10 +1685,13 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
       sample:$("b_sample").checked,hidden:false,updated_at:new Date().toISOString()};
     if(bizSrc?.grp&&row.sample)row.example_group=bizSrc.grp;
     /* Only managers change a subscription; an employee's save leaves it as it was. */
-    const mkt=$("b_mkt").value||"";if((!old||canManage)&&mkt!==(old?.marketer||""))row.marketer=mkt||null;
+    const mkt=$("b_mkt").value||"";if((!old||canManage||!old.marketer)&&mkt!==(old?.marketer||"")&&(old?whoTouched.b_mkt:true))row.marketer=mkt||null;
+    if(canManage&&whoTouched.b_ent)row.entered_by=$("b_ent").value||null;
     if(canManage){if(($("b_paid").value||"")!==(old?.paidUntil||""))row.paid_until=$("b_paid").value||null;if($("b_plan").value!==(old?.plan||"regular"))row.plan=$("b_plan").value}
     let{error}=await sb.from("directory_businesses").upsert(row);
     if(error&&/website/.test(error.message||"")){delete row.website;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون رابط موقعه — شغّل ملف 028 في قاعدة البيانات أولاً")}
+    if(error&&/entered_by/.test(error.message||"")){delete row.entered_by;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون مدخل البيانات — شغّل ملف 046 في قاعدة البيانات")}
+    if(error&&old&&!canManage&&row.marketer&&/المسوق/.test(error.message||"")){delete row.marketer;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ التعديل دون المسوق — شغّل ملف 046 في قاعدة البيانات")}
     if(error&&/marketer/.test(error.message||"")&&!/لمدير/.test(error.message||"")){delete row.marketer;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون المسوق — شغّل أمر التقارير في Supabase")}
     if(error&&/paid_until|plan/.test(error.message||"")){toast("لم يُحفظ: شغّل أولاً أمر الاشتراكات في Supabase");return}
     if(error&&/sub/.test(error.message||"")){delete row.sub;({error}=await sb.from("directory_businesses").upsert(row));if(!error)toast("حُفظ المحل بدون القسم الفرعي — شغّل أمر قاعدة البيانات الجديد")}
@@ -1978,7 +1982,21 @@ const depNames=id=>depsOf(STAFF.find(s=>s.id===id)).map(d=>DEPN[d]||d).join(" + 
 const stName=id=>{const s=STAFF.find(x=>x.id===id);return s?`${s.full_name}${s.unique_code?" ("+s.unique_code+")":""}`:id?"موظف غير معروف":"—"};
 const DEPN={marketing:"التسويق",data_entry:"إدخال البيانات",programming:"البرمجة",design:"التصميم",social:"السوشيال ميديا",pages:"إدارة الصفحات",secretary:"السكرتارية"};
 async function loadStaff(){if(!sb)return;const r=await sb.rpc("directory_staff");STAFF=r.error?[]:(r.data||[]);fillMkt()}
-function fillMkt(){const el=$("b_mkt"),v=el.value;el.innerHTML='<option value="">— بدون مسوق —</option>'+STAFF.map(s=>`<option value="${esc(s.id)}">${esc(stName(s.id))}${depsOf(s).includes("marketing")?" — تسويق":""}</option>`).join("");el.value=v}
+/* Two separate credits on a shop: the marketer who convinced the merchant, and the employee who entered the data (set by the database). */
+let whoTouched={};
+function fillMkt(){const b=$("bizDlg").open&&bizFor?DATA.find(x=>x.id===bizFor):null;
+  for(const[id,none,keep]of[["b_mkt","— بدون مسوق —",b?.marketer],["b_ent","— غير محدد —",b?.enteredBy]]){const el=$(id),v=el.value||(!whoTouched[id]&&keep)||"";
+    el.innerHTML=`<option value="">${none}</option>`+STAFF.map(s=>`<option value="${esc(s.id)}">${esc(stName(s.id))}${id==="b_mkt"&&depsOf(s).includes("marketing")?" — تسويق":""}</option>`).join("");
+    if(v&&!STAFF.some(s=>s.id===v))el.add(new Option(stName(v),v));el.value=v}
+  if($("bizDlg").open)whoSync(b)}
+function whoSync(b){const el=$("b_mkt"),locked=!!b&&!canManage&&!!b.marketer;el.disabled=locked;
+  $("w_mktme").style.display=locked?"none":"flex";$("b_mktme").checked=!!adminId&&el.value===adminId;
+  $("b_mktmsg").textContent=locked?"المسوق مسجل، ولا يغيّره إلا المدير.":"";
+  $("w_ent").hidden=!canManage;const who=b?.enteredBy||(!b?adminId:"");
+  $("b_entmsg").textContent=canManage?"":who?`مدخل البيانات: ${stName(who)}${b?"":" (يُسجَّل تلقائياً)"}`:"مدخل البيانات: يُسجَّل باسمك إن غيّرت في بيانات المحل."}
+$("b_mktme").addEventListener("change",()=>{whoTouched.b_mkt=true;const el=$("b_mkt");if($("b_mktme").checked){if(![...el.options].some(o=>o.value===adminId))el.add(new Option(stName(adminId),adminId));el.value=adminId}else el.value=""});
+$("b_mkt").addEventListener("change",()=>{whoTouched.b_mkt=true;$("b_mktme").checked=$("b_mkt").value===adminId});
+$("b_ent").addEventListener("change",()=>{whoTouched.b_ent=true});
 async function allRows(q){let out=[];for(let f=0;;f+=1000){const{data,error}=await q().range(f,f+999);if(error)throw error;out=out.concat(data||[]);if(!data||data.length<1000)return out}}
 /* The database keeps world time (UTC). People read Gaza time: the day and the clock of each entry. */
 const GZF=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Gaza",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
