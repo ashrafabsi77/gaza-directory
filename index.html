@@ -1382,7 +1382,7 @@ const askMsg=(b,link)=>`السلام عليكم،
 محلكم «${b.name}» له صفحة في الدليل:
 https://daleel-gaza-2027.vercel.app/#b-${encodeURIComponent(b.id)}
 
-عرض الصور والاشتراك الكامل مجاني حتى 15/1/2027.
+عرض الإطلاق: ادفع اشتراكك الآن ويبدأ احتساب مدته من 15/1/2027.
 ${link?`لإضافة صور محلكم وتصحيح بياناته افتحوا هذا الرابط الخاص بكم:
 ${link}`:`لو سمحتم أرسلوا لنا هنا:
 1) صورة رئيسية للمحل، وحتى 10 صور لبضاعتكم
@@ -1600,7 +1600,7 @@ function openBiz(id){$("b_map").hidden=true;bizFor=id;bizNew=null;bizSrc=null;$(
     $("b_loc").value=hasLoc(b)?`${b.lat},${b.lng}`:"";$("b_fb").value=b.fb||"";$("b_ig").value=b.ig||"";$("b_tt").value=b.tt||"";$("b_tg").value=b.tg||"";$("b_web").value=b.web||"";$("b_sample").checked=!!b.sample}
   else{if(state.cat!=="all")$("b_cat").value=state.cat;fillSubs(state.sub);if(state.gov!=="all")$("b_gov").value=state.gov}
   if(!b)setHours("9:00 ص – 10:00 م");
-  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";syncPaid();fillPS(b);if(!b&&freeNow())add30("full");
+  $("w_paid").hidden=!canManage;$("b_paid").value=b?.paidUntil||"";$("b_plan").value=b?.plan||"regular";syncPaid();fillPS(b);
   whoTouched={};fillMkt();for(const[i,v]of[["b_mkt",b?.marketer],["b_ent",b?.enteredBy]])if(v&&![...$(i).options].some(o=>o.value===v))$(i).add(new Option(stName(v),v));$("b_mkt").value=b?(b.marketer||""):(myDept==="marketing"?adminId:"");$("b_ent").value=b?(b.enteredBy||""):(canManage?adminId:"");whoSync(b);
   $("b_locmsg").textContent="";$("b_fbmsg").textContent="";$("fbq_t").value="";$("fbq_msg").textContent="";$("fbqBox").hidden=!!b;syncAreas();if($("card").open)$("card").close();$("bizDlg").showModal()}
 $("openBizNew").addEventListener("click",()=>openBiz(null));
@@ -1681,7 +1681,7 @@ $("bizForm").addEventListener("submit",async e=>{e.preventDefault();if(!isAdmin)
   if(!bizFor){const nm=norm($("b_name").value),ph=cleanPhone($("b_phone").value),dup=DATA.find(x=>x.id!==bizNew&&x.gov===$("b_gov").value&&norm(x.name)===nm&&(!ph||!x.phone||x.phone===ph));
     if(dup&&!confirm(`«${dup.name}» موجود في الدليل مسبقاً في قسم «${catBy[dup.cat].n}». هل تضيفه مرة ثانية؟`))return}
   {const x=syncFbMsg();if(x){$("b_fb").scrollIntoView({block:"center"});$("b_fb").focus({preventScroll:true});return toast(fbWarn(x))}}
-  if(canManage&&freeNow()&&PS[0]&&(PS[0].url||PS[0].blob)&&!(isDate($("b_paid").value)&&$("b_paid").value>=today())&&!$("b_sample").checked&&confirm(`المحل بدون اشتراك، فلن تظهر صورته للزوار. هل تفعّل له الاشتراك الكامل المجاني حتى ${dmy(FREE_UNTIL)}؟`))add30("full");
+  
   $("b_save").disabled=true;
   try{const id=bizFor||(bizNew=bizNew||newId("n")),old=DATA.find(x=>x.id===id);
     const row={id,name:$("b_name").value.trim(),cat:$("b_cat").value,sub:$("b_sub").value||null,gov:$("b_gov").value,area:$("b_area").value.trim()||null,street:$("b_street").value.trim()||null,

@@ -262,7 +262,7 @@ async function compareView(){await loadSections();const id=encodeURIComponent(SH
     $("sub2").hidden=p==="free";$("sub2").textContent=p==="full"?"⭐ أريد الاشتراك الكامل":"أريد الاشتراك العادي";
     $("sub2").href=`https://wa.me/${OFFICE}?text=`+encodeURIComponent(`أريد الاشتراك ${names[p]} لمحل «${d.name}»:\n${location.origin}/#b-${encodeURIComponent(SHOP)}`)};
   document.querySelectorAll("input[name=p2]").forEach(x=>x.onchange=pick);
-  if(today()<=FREE_UNTIL){$("cmpOffer").hidden=false;$("cmpOffer").textContent="🎁 عرض الإطلاق: الاشتراك الكامل مجاناً لكل محل يُضاف الآن حتى 15/1/2027. اختر ما تريده بعدها."}
+  if(today()<=FREE_UNTIL){$("cmpOffer").hidden=false;$("cmpOffer").textContent="🎁 عرض الإطلاق: ادفع الآن، ويبدأ احتساب اشتراكك من 15/1/2027. الأيام حتى ذلك التاريخ إضافية لك."}
   $("back2").href="/#b-"+encodeURIComponent(SHOP);pick();show("cmp")}
 
 /* ---------- Photos ---------- */
@@ -413,8 +413,6 @@ async function enter(){const d=read();if(!check(d))return;
     const row={id,name:d.name,cat:d.cat,sub:nul(d.sub),gov:d.gov,area:nul(d.area),street:nul(d.street),phone:nul(d.phone),hours:nul(d.hours),lat:d.lat?+d.lat:null,lng:d.lng?+d.lng:null,
       facebook:nul(d.facebook),instagram:nul(d.instagram),tiktok:nul(d.tiktok),sample:false,hidden:false,updated_at:new Date().toISOString()};
     if($("mkt").value)row.marketer=$("mkt").value;
-    /* Managers: the same free full subscription the main form gives a new shop. Staff get it from the database itself. */
-    if(role.manager&&today()<=FREE_UNTIL){row.plan="full";row.paid_until=FREE_UNTIL}
     const ins=await sb.from("directory_businesses").insert(row);if(ins.error&&ins.error.code!=="23505")throw ins.error;
     if(pics.length){const urls=[];
       for(let i=0;i<pics.length;i++){say(`جارٍ نقل الصورة ${i+1} من ${pics.length}`,true);
@@ -425,10 +423,7 @@ async function enter(){const d=read();if(!check(d))return;
       const ph=await sb.from("directory_photos").upsert(rec);if(ph.error)throw ph.error}
     const done=await sb.from("directory_requests").update({status:"entered",business_id:id,reviewed_by:me,reviewed_at:new Date().toISOString()}).eq("id",req.id);if(done.error)throw done.error;
     if(req.files.length)await sb.storage.from(B).remove(req.files).catch(()=>{});
-    const paid=d.plan!=="free",free=today()<=FREE_UNTIL;
-    message(`✓ دخل «${d.name}» الدليل`,free
-      ?`يظهر بالاشتراك الكامل المجاني حتى 15/1/2027.${paid?` اختار التاجر «${PLANS[d.plan]}»: تابعه لتحصيل الاشتراك بعد هذا التاريخ.`:""}`
-      :paid?`دخل مجانياً الآن. اختار التاجر «${PLANS[d.plan]}»: يُفعَّل بعد أن يؤكد المدير الدفع من بطاقة المحل («تأكيد دفع»).`:"دخل بالاشتراك المجاني.",id);
+    message(`✓ دخل «${d.name}» الدليل`,d.plan!=="free"?`دخل مجانياً الآن. اختار التاجر «${PLANS[d.plan]}»: حصّل المبلغ، ثم يؤكد المدير الدفع من بطاقة المحل («تأكيد دفع»).${today()<FREE_UNTIL?" يبدأ احتساب المدة من 15/1/2027.":""}`:"دخل بالاشتراك المجاني.",id);
     $("wa").textContent="أرسل للتاجر محله ومقارنة الاشتراكات";$("wa").href=`https://wa.me/${/^0\d{9}$/.test(d.phone)?"970"+d.phone.slice(1):""}?text=`+encodeURIComponent(`محلك «${d.name}» صار في دليل قطاع غزة التجاري:\n${location.origin}/#b-${id}\n\nشاهد شكل محلك مع كل اشتراك واختر:\n${location.origin}/join.html#p-${id}`);$("wa").hidden=false}
   catch(err){console.error(err);const m=(err?.message||"")+" "+(err?.code||err?.statusCode||"");
     say(/JWT|refresh token/i.test(m)?"انتهى دخولك. ادخل من جديد من الدليل":/permission|policy|42501|403/i.test(m)?"لا توجد صلاحية بهذا الحساب. راجع المدير":/[\u0600-\u06FF]/.test(err?.message||"")?err.message:"تعذّر الإدخال. تأكد من الإنترنت واضغط الزر مرة أخرى")}
@@ -449,7 +444,7 @@ async function start(){
       if(reqId){$("doneT").textContent="✓ وصلتنا بطاقتك";$("doneP").textContent="سنراجعها ثم نضيف محلك إلى الدليل. يمكنك إغلاق هذه الصفحة.";$("staff").hidden=false;return show("done")}
       return show("login")}
     await loadSections();
-    if(today()<=FREE_UNTIL){$("offer").hidden=false;$("offer").textContent="🎁 عرض الإطلاق: الاشتراك الكامل مجاناً لكل محل يُضاف الآن حتى 15/1/2027. اختر الاشتراك الذي تريده بعدها.";$("planT").textContent="اشتراكك بعد 15/1/2027 *"}
+    if(today()<=FREE_UNTIL){$("offer").hidden=false;$("offer").textContent="🎁 عرض الإطلاق: ادفع الآن، ويبدأ احتساب اشتراكك من 15/1/2027. الأيام حتى ذلك التاريخ إضافية لك."}
     try{const d=JSON.parse(localStorage.getItem(DRAFT)||"null");if(d)fillForm(d,d.plan)}catch(e){}
     draw();show("f")}
   catch(e){console.error(e);$("wait").textContent="تعذّر فتح البطاقة. تأكد من الإنترنت ثم حدّث الصفحة.";show("wait")}}

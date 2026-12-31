@@ -275,8 +275,6 @@ $("f").onsubmit=async e=>{e.preventDefault();if(saving)return;const say=(t,id)=>
       facebook:v("fb"),instagram:v("ig"),tiktok:v("tt"),telegram:v("tg"),sample:$("sample").checked,hidden:false,updated_at:new Date().toISOString()};
     if(web)row.website=web;
     if($("mkt").value)row.marketer=$("mkt").value;
-    /* Managers: the same free full subscription the main form gives a new shop. Staff get it from the database itself. */
-    if(role.manager&&today()<=FREE_UNTIL){row.plan="full";row.paid_until=FREE_UNTIL}
     const{error}=await sb.from("directory_businesses").upsert(row);if(error)throw error;
     let photosOk=true;try{await savePhotos()}catch(x){console.error(x);photosOk=false}
     const t=get("dir-add-today"),list=(t&&t.day===today()&&t.uid===me?t.list:[]).filter(x=>x.id!==shopId);list.push({id:shopId,name});put("dir-add-today",{day:today(),uid:me,list});
