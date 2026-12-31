@@ -264,6 +264,8 @@ html{scroll-padding-top:calc(var(--bar) + 12px)!important}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:12px;font-weight:700;border:0;cursor:pointer;text-decoration:none}
 .btn.sea{background:var(--sea);color:#fff}
 .btn.gold{background:#c9971c;color:#2a1d00}
+.cover .addself{grid-column:1/-1;justify-self:start;background:#ffd45a;font-size:18px;min-height:52px;text-shadow:none;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+@media(max-width:700px){.cover .addself{justify-self:stretch}}
 .catrow{grid-template-columns:44px minmax(0,1fr) auto auto!important}
 .catrow input[type=color]{width:40px;height:36px;border:0;padding:0;background:none}
 .adform input[type=checkbox]{width:20px;height:20px}
@@ -425,6 +427,7 @@ dialog{max-height:calc(100svh - 32px)}
       <div class="sug" id="sug" role="listbox" aria-label="نتائج سريعة" hidden></div>
     </form>
     <div class="govs" id="govs" aria-label="المحافظة"></div>
+    <a class="btn gold addself" href="join.html">➕ أضف محلك بنفسك</a>
   </div>
 </header>
 
@@ -494,6 +497,7 @@ dialog{max-height:calc(100svh - 32px)}
       </div>
       <p class="fine">الاشتراك العادي 30 ₪ شهرياً (1 ₪ في اليوم)، والكامل 50 ₪ شهرياً، بدون عقود طويلة.</p>
       <a class="btn wa" href="https://wa.me/970567603375?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A5%D8%B6%D8%A7%D9%81%D8%A9%20%D9%86%D8%B4%D8%A7%D8%B7%D9%8A%20%D8%A5%D9%84%D9%89%20%D8%AF%D9%84%D9%8A%D9%84%20%D9%82%D8%B7%D8%A7%D8%B9%20%D8%BA%D8%B2%D8%A9%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%202027">احجز لمتجرك عبر واتساب</a>
+      <a class="btn gold" href="join.html">➕ أضف محلك بنفسك</a>
       <p class="fine">واتساب: <span class="phone">0567603375</span></p>
     </div>
   </div>
