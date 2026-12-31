@@ -30,9 +30,26 @@ input[type=checkbox],input[type=radio]{width:22px;height:22px;flex:none;margin:3
 .link{font:inherit;font-size:14px;background:none;border:0;color:var(--mute);text-decoration:underline;padding:10px;cursor:pointer;justify-self:center}
 .chips{display:flex;flex-wrap:wrap;gap:6px}.chips:empty{display:none}
 .chips button{font:inherit;font-size:15px;border:1px solid var(--sea);background:#e8f5f6;color:var(--navy);border-radius:999px;padding:6px 12px;cursor:pointer}
-.plan{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--rule);border-radius:12px;padding:12px;font-weight:400;cursor:pointer}
-.plan b{display:block}.plan span{font-size:15px;color:var(--mute)}
-.plan:has(input:checked){border-color:var(--sea);background:#eef8f8}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg label{display:grid;place-content:center;text-align:center;gap:0;min-height:66px;border:2px solid var(--rule);border-radius:12px;padding:6px 4px;cursor:pointer;background:#fff;line-height:1.35;position:relative}
+.seg input{position:absolute;opacity:0;pointer-events:none}.seg small{font-weight:400;font-size:14px;color:var(--mute)}
+.seg label:has(input:checked){border-color:var(--sea);background:var(--sea);color:#fff}.seg label:has(input:checked) small{color:#fff}
+.seg label:last-child{border-color:#d99a1f;background:#fff6d6}.seg label:last-child:has(input:checked){background:var(--gold);color:var(--navy)}.seg label:last-child:has(input:checked) small{color:var(--navy)}
+.seg label:has(input:focus-visible){outline:3px solid #f26b1d;outline-offset:2px}
+.pv{display:grid;gap:8px}.pv h3{font-size:14px;margin:6px 0 0;color:var(--mute)}
+.row1{display:flex;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:12px;padding:10px}.row1 b{display:block;line-height:1.35}.row1 span{font-size:14px;color:var(--mute);display:block;overflow-wrap:anywhere}
+.th{flex:none;width:96px;height:72px;border-radius:12px;padding:3px;background:linear-gradient(135deg,#8c5a0c,#ffe08a 28%,#c8901c 52%,#fff0b8 74%,#8c5a0c);position:relative}
+.th>*{width:100%;height:100%;border-radius:9px;object-fit:cover;display:grid;place-items:center}
+.art{background:color-mix(in srgb,var(--c) 16%,#fff);color:var(--c);text-align:center;font-size:13px;font-weight:700;align-content:center;position:relative}
+.page{border:1px solid var(--rule);border-radius:12px;overflow:hidden;display:grid;gap:8px;padding-bottom:10px}
+.shot{height:170px;width:100%;object-fit:cover;display:grid;place-items:center}
+.page>:not(.shot){margin-inline:10px}
+.page b.n{font-size:19px;color:var(--navy)}
+.gal{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}.gal>*{aspect-ratio:1;width:100%;border-radius:8px;object-fit:cover}
+.gal i{border:2px dashed #c9c2b4;display:grid;place-items:center;font-style:normal;font-size:12px;color:var(--mute)}
+.box{border:2px solid #c9971c;background:#fff8e6;border-radius:10px;padding:8px 10px;font-size:14px}
+.pill{display:inline-block;border:1px solid var(--sea);color:var(--sea);border-radius:999px;padding:1px 12px;font-size:14px;margin-inline-end:6px}
+.gain{border-radius:12px;padding:10px 12px;font-size:15px;background:#fdecea;border:1px solid #e2a29d}.gain.best{background:#e7f6ec;border-color:#8ac7a0}
 .offer{background:#fff6d6;border:1px solid #d99a1f;border-radius:10px;padding:10px 12px;font-weight:700}
 .note{font-size:14px;color:var(--mute);font-weight:400}.msg{color:var(--bad);font-weight:700}.msg.info{color:var(--navy)}.msg:empty{display:none}
 .ok{display:flex;gap:10px;align-items:flex-start;font-weight:400}
@@ -105,9 +122,13 @@ a{color:var(--sea)}
   <div class="card">
     <h2 id="planT">نوع الاشتراك *</h2>
     <p class="offer" id="offer" hidden></p>
-    <label class="plan"><input type="radio" name="plan" value="free"><span><b>مجاني</b><span>اسم المحل ورقمه وعنوانه في الدليل والبحث، بدون صور.</span></span></label>
-    <label class="plan"><input type="radio" name="plan" value="regular"><span><b>عادي — 30 ₪ شهرياً</b><span>الصورة الرئيسية، الموقع على الخريطة، ساعات العمل، روابط صفحاتك.</span></span></label>
-    <label class="plan"><input type="radio" name="plan" value="full"><span><b>كامل — 50 ₪ شهرياً</b><span>كل ما في العادي، ومعرض 10 صور إضافية، وعروضك للزبائن المتابعين لمحلك.</span></span></label>
+    <p class="note">اضغط على كل زر لترى شكل محلك في الدليل، ثم اختر.</p>
+    <div class="seg" role="radiogroup" aria-label="نوع الاشتراك">
+      <label><input type="radio" name="plan" value="free"><b>مجاني</b><small>بدون صور</small></label>
+      <label><input type="radio" name="plan" value="regular"><b>عادي</b><small>30 ₪ شهرياً</small></label>
+      <label><input type="radio" name="plan" value="full"><b>⭐ كامل</b><small>50 ₪ شهرياً</small></label>
+    </div>
+    <div class="pv" id="pv" aria-live="polite"></div>
   </div>
 
   <div class="card" id="noteBox">
@@ -125,6 +146,20 @@ a{color:var(--sea)}
   <button class="btn alt" id="rej" type="button" hidden>رفض البطاقة</button>
   <a class="link" id="back" href="#list" hidden>كل بطاقات التجار</a>
 </form>
+
+<section id="cmp" class="card" hidden>
+  <h1>اختر اشتراك محلك</h1>
+  <p class="offer" id="cmpOffer" hidden></p>
+  <p class="note">اضغط على كل زر لترى الفرق على محلك.</p>
+  <div class="seg" role="radiogroup" aria-label="نوع الاشتراك">
+      <label><input type="radio" name="p2" value="free"><b>مجاني</b><small>بدون صور</small></label>
+      <label><input type="radio" name="p2" value="regular"><b>عادي</b><small>30 ₪ شهرياً</small></label>
+      <label><input type="radio" name="p2" value="full" checked><b>⭐ كامل</b><small>50 ₪ شهرياً</small></label>
+    </div>
+  <div class="pv" id="pv2" aria-live="polite"></div>
+  <a class="btn wa" id="sub2" target="_blank" rel="noopener"></a>
+  <a class="link" id="back2" href="/">العودة إلى الدليل</a>
+</section>
 
 <section id="done" class="card" hidden>
   <h1 id="doneT"></h1>
@@ -175,10 +210,10 @@ const parseLoc=v=>{const m=String(v).match(/!3d(-?\d+\.\d+)!4d(-?\d+\.\d+)/)||St
 const inGaza=l=>l&&l[0]>=31.2&&l[0]<=31.62&&l[1]>=34.2&&l[1]<=34.6;
 /* A pasted share text keeps only its link, and "facebook.com/x" gets its https. */
 const social=v=>{const t=String(v||"").trim(),u=(t.match(/https?:\/\/[^\s<>"'،]+/i)||[])[0];if(u)return u;return/^([a-z]+\.)?(facebook\.com|fb\.com|fb\.me|instagram\.com|tiktok\.com)\//i.test(t)?"https://"+t:t};
-const hash=location.hash.slice(1),reqId=(hash.match(/^r-([0-9a-f]{32})$/)||[])[1],REF=(hash.match(/^m-([0-9a-f-]{36})$/)||[])[1]||null;
+const hash=location.hash.slice(1),reqId=(hash.match(/^r-([0-9a-f]{32})$/)||[])[1],REF=(hash.match(/^m-([0-9a-f-]{36})$/)||[])[1]||null,SHOP=(hash.match(/^p-([\w-]{1,60})$/)||[])[1]||null;
 let CATS=[],GOVS=[],pics=[],busy=false,draftId=null,sb=null,me=null,role=null,req=null;
 
-function show(id){for(const x of["wait","f","done","login","list"])$(x).hidden=x!==id;scrollTo(0,0)}
+function show(id){for(const x of["wait","f","done","login","list","cmp"])$(x).hidden=x!==id;scrollTo(0,0)}
 function say(t,info){$("m").textContent=t;$("m").className="msg"+(info?" info":"")}
 const rest=async(path,opt)=>{const r=await fetch(SUPA.url+path,opt);const t=await r.text();let j=null;try{j=t?JSON.parse(t):null}catch(e){}if(!r.ok){const e=new Error(j&&j.message||"");e.status=r.status;throw e}return j};
 const rpc=(fn,a)=>rest("/rest/v1/rpc/"+fn,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify(a||{})});
@@ -187,7 +222,7 @@ const rpc=(fn,a)=>rest("/rest/v1/rpc/"+fn,{method:"POST",headers:{...H,"Content-
 async function loadSections(){
   const h=await (await fetch("/",{cache:"no-cache"})).text();
   const pick=n=>{const m=h.match(new RegExp("\\nconst "+n+"=(\\[[\\s\\S]*?\\n\\]);"));if(!m)throw new Error("sections");return Function("return "+m[1])()};
-  const cats=pick("CATS").map(c=>({id:c.id,n:c.n,subs:c.subs||[]}));GOVS=pick("GOVS").map(g=>({id:g.id,n:g.n,areas:g.areas}));
+  const cats=pick("CATS").map(c=>({id:c.id,n:c.n,c:c.c,subs:c.subs||[]}));GOVS=pick("GOVS").map(g=>({id:g.id,n:g.n,areas:g.areas}));
   let extra=[];try{extra=await rest("/rest/v1/directory_categories?select=*&order=sort",{headers:H})||[]}catch(e){}
   extra.forEach(d=>{let c=cats.find(x=>x.id===d.id);if(!c)cats.push(c={id:d.id,n:d.name,subs:[]});c.n=d.name;c.hidden=d.hidden;if(Array.isArray(d.subs))c.subs=d.subs.map(String)});
   CATS=cats.filter(c=>!c.hidden);
@@ -203,6 +238,33 @@ $("find").oninput=()=>{const q=norm($("find").value).replace(/^ال/,""),out=[];
 $("here").onclick=()=>{if(!navigator.geolocation)return $("locmsg").textContent="الجهاز لا يدعم تحديد الموقع";$("locmsg").textContent="جارٍ تحديد الموقع…";
   navigator.geolocation.getCurrentPosition(p=>{$("loc").value=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);$("locmsg").textContent="تم تسجيل الموقع ✓";keep()},()=>{$("locmsg").textContent="تعذّر تحديد الموقع. اسمح للمتصفح بالموقع، أو اتركه فارغاً"},{enableHighAccuracy:true,timeout:15000})};
 
+/* ---------- How the shop looks in the directory with each subscription ---------- */
+function preview(d,plan,urls){const c=CATS.find(x=>x.id===d.cat),paid=plan!=="free",full=plan==="full";
+  const name=esc(d.name||"اسم محلك"),sec=esc((c?.n||"القسم")+(d.sub?" · "+d.sub:"")),where=esc([d.street,d.area,GOVS.find(g=>g.id===d.gov)?.n].filter(Boolean).join("، ")||"العنوان"),ph=esc(d.phone||"05XXXXXXXX");
+  const col=`style="--c:${esc(c?.c||"#495057")}"`,art=cls=>`<span class="art ${cls}" ${col}>${cls?"🏬<br>رسمة القسم":"🏬"}</span>`,empty=cls=>`<span class="art ${cls}" ${col}>📷<br>صورة محلك هنا</span>`;
+  const img=cls=>urls[0]?`<img class="${cls}" alt="صورة المحل" src="${esc(urls[0])}">`:empty(cls);
+  const social=[["واتساب",1],["فيسبوك",d.facebook],["إنستغرام",d.instagram],["تيك توك",d.tiktok]].filter(x=>x[1]).map(x=>`<span class="pill">${x[0]}</span>`).join("");
+  const gal=Array.from({length:10},(_,i)=>urls[i+1]?`<img alt="" src="${esc(urls[i+1])}">`:"<i>صورة</i>").join("");
+  return`<h3>في قائمة الدليل:</h3><div class="row1">${paid?`<span class="th">${img("")}</span>`:`<span class="th" style="background:#eee">${art("")}</span>`}<div><b>${name}</b><span>${sec}</span><span>${where}</span><span dir="ltr" style="text-align:right">${ph}</span></div></div>
+  <h3>عندما يضغط الزبون على محلك:</h3><div class="page">${paid?img("shot"):art("shot")}${full?`<div class="gal">${gal}</div>`:""}<b class="n">${name}</b><span>📍 ${where}</span><span>📞 <bdi dir="ltr">${ph}</bdi></span>
+  ${paid?`<span>🕒 ${esc(d.hours||"ساعات العمل")}</span><span>🗺️ موقعك على الخريطة</span><div>${social}</div>`:""}
+  ${full?'<div class="box"><b>عرض (مثال):</b> هنا يظهر عرضك الحالي للزبائن.</div><div class="box"><b>تابع عروض هذا المحل</b><br>الزبون يترك رقمه لتصله عروضك.</div>':""}</div>
+  <div class="gain${full?" best":""}">${full?"✓ <b>أفضل ظهور:</b> صورتك، ومعرض 10 صور إضافية، وموقعك وروابطك، وعروضك تصل لمتابعيك.":plan==="regular"?"<b>ينقصك:</b> معرض 10 صور لبضاعتك، وظهور عروضك، ومتابعة الزبائن لمحلك. الفرق مع الكامل 20 ₪ شهرياً.":"<b>ينقصك:</b> صورة محلك، وموقعك على الخريطة، وساعات العمل، وروابط صفحاتك."}</div>`}
+function redraw(){if(!$("pv"))return;const p=planValue();$("pv").innerHTML=preview(read(),p||"full",pics.map(x=>x.url))}
+
+/* A shop already in the directory: join.html#p-<shop> compares the subscriptions on its own data. */
+async function compareView(){await loadSections();const id=encodeURIComponent(SHOP);
+  const[b,ph]=await Promise.all([rest(`/rest/v1/directory_businesses?id=eq.${id}&hidden=eq.false&select=*`,{headers:H}),rest(`/rest/v1/directory_photos?business_id=eq.${id}&select=*`,{headers:H}).catch(()=>[])]);
+  if(!b?.length){$("wait").textContent="هذا المحل غير موجود في الدليل.";return show("wait")}
+  const d=b[0],urls=ph?.[0]?[ph[0].url,...(ph[0].extra||[])].filter(u=>/^https:\/\//i.test(u||"")):[];
+  const names={free:"المجاني",regular:"العادي (30 ₪ شهرياً)",full:"الكامل (50 ₪ شهرياً)"};
+  const pick=()=>{const p=document.querySelector("input[name=p2]:checked").value;$("pv2").innerHTML=preview(d,p,urls);
+    $("sub2").hidden=p==="free";$("sub2").textContent=p==="full"?"⭐ أريد الاشتراك الكامل":"أريد الاشتراك العادي";
+    $("sub2").href=`https://wa.me/${OFFICE}?text=`+encodeURIComponent(`أريد الاشتراك ${names[p]} لمحل «${d.name}»:\n${location.origin}/#b-${encodeURIComponent(SHOP)}`)};
+  document.querySelectorAll("input[name=p2]").forEach(x=>x.onchange=pick);
+  if(today()<=FREE_UNTIL){$("cmpOffer").hidden=false;$("cmpOffer").textContent="🎁 عرض الإطلاق: الاشتراك الكامل مجاناً لكل محل يُضاف الآن حتى 15/1/2027. اختر ما تريده بعدها."}
+  $("back2").href="/#b-"+encodeURIComponent(SHOP);pick();show("cmp")}
+
 /* ---------- Photos ---------- */
 /* Photos are made smaller on the phone, so they go up quickly on a weak connection. */
 async function small(file){let im;const u=URL.createObjectURL(file);
@@ -216,7 +278,7 @@ function draw(){$("g").replaceChildren(...pics.map((p,i)=>{const li=document.cre
     if(i){const mk=document.createElement("button");mk.type="button";mk.className="mk";mk.textContent="اجعلها الرئيسية";mk.onclick=()=>{if(busy)return;pics.unshift(pics.splice(i,1)[0]);draw()};li.append(mk)}
     else{const t=document.createElement("span");t.className="tag";t.textContent="الصورة الرئيسية";li.append(t)}return li}));
   $("cnt").textContent=req?(pics.length?`${pics.length} من الصور. الأولى هي الرئيسية.`:"لم يرسل التاجر صوراً."):pics.length?`اخترت ${pics.length} من ${MAX}. الأولى هي الرئيسية.`:"حتى 11 صورة: واجهة المحل ثم بضاعتك.";
-  $("pick").textContent=pics.length?"＋ أضف صوراً أخرى":"＋ اختر الصور من جوالك";$("pick").disabled=pics.length>=MAX}
+  $("pick").textContent=pics.length?"＋ أضف صوراً أخرى":"＋ اختر الصور من جوالك";$("pick").disabled=pics.length>=MAX;redraw()}
 $("pick").onclick=()=>{const i=document.createElement("input");i.type="file";i.accept="image/*";i.multiple=true;i.hidden=true;document.body.append(i);i.onchange=async()=>{const fs=[...i.files];i.remove();if(!fs.length)return;
     $("pick").disabled=$("go").disabled=true;let bad=0;const over=Math.max(0,fs.length-(MAX-pics.length));
     for(const f of fs.slice(0,MAX-pics.length)){say("جارٍ تجهيز الصور…",true);try{const b=await small(f);pics.push({b,url:URL.createObjectURL(b)});draw();$("pick").disabled=true}catch(e){bad++}}
@@ -229,7 +291,7 @@ const planValue=()=>document.querySelector("input[name=plan]:checked")?.value||"
 function keep(){if(reqId)return;const d={plan:planValue()};for(const k of[...TEXT,"cat","sub","gov"])d[k]=$(k).value;try{localStorage.setItem(DRAFT,JSON.stringify(d))}catch(e){}}
 function fillForm(d,plan){$("cat").value=d.cat||"";fillSubs(d.sub);$("gov").value=d.gov||"";fillAreas();for(const k of TEXT)$(k).value=d[k]||"";
   const r=document.querySelector(`input[name=plan][value="${PLANS[plan]?plan:""}"]`);if(r)r.checked=true}
-$("f").addEventListener("input",keep);$("f").addEventListener("change",keep);
+$("f").addEventListener("input",keep);$("f").addEventListener("change",keep);$("f").addEventListener("input",redraw);$("f").addEventListener("change",redraw);
 function read(){const v=k=>$(k).value.trim(),loc=v("loc"),ll=loc?parseLoc(loc):null,good=inGaza(ll);
   return{name:v("name"),phone:cleanPhone($("phone").value),cat:$("cat").value,sub:$("sub").value,gov:$("gov").value,area:v("area"),street:v("street"),hours:v("hours"),
     lat:good?ll[0].toFixed(6):"",lng:good?ll[1].toFixed(6):"",facebook:social(v("fb")),instagram:social(v("ig")),tiktok:social(v("tt")),note:v("note"),plan:planValue(),badLoc:loc&&!good?loc:""}}
@@ -366,7 +428,8 @@ async function enter(){const d=read();if(!check(d))return;
     const paid=d.plan!=="free",free=today()<=FREE_UNTIL;
     message(`✓ دخل «${d.name}» الدليل`,free
       ?`يظهر بالاشتراك الكامل المجاني حتى 15/1/2027.${paid?` اختار التاجر «${PLANS[d.plan]}»: تابعه لتحصيل الاشتراك بعد هذا التاريخ.`:""}`
-      :paid?`دخل مجانياً الآن. اختار التاجر «${PLANS[d.plan]}»: يُفعَّل بعد أن يؤكد المدير الدفع من بطاقة المحل («تأكيد دفع»).`:"دخل بالاشتراك المجاني.",id)}
+      :paid?`دخل مجانياً الآن. اختار التاجر «${PLANS[d.plan]}»: يُفعَّل بعد أن يؤكد المدير الدفع من بطاقة المحل («تأكيد دفع»).`:"دخل بالاشتراك المجاني.",id);
+    $("wa").textContent="أرسل للتاجر محله ومقارنة الاشتراكات";$("wa").href=`https://wa.me/${/^0\d{9}$/.test(d.phone)?"970"+d.phone.slice(1):""}?text=`+encodeURIComponent(`محلك «${d.name}» صار في دليل قطاع غزة التجاري:\n${location.origin}/#b-${id}\n\nشاهد شكل محلك مع كل اشتراك واختر:\n${location.origin}/join.html#p-${id}`);$("wa").hidden=false}
   catch(err){console.error(err);const m=(err?.message||"")+" "+(err?.code||err?.statusCode||"");
     say(/JWT|refresh token/i.test(m)?"انتهى دخولك. ادخل من جديد من الدليل":/permission|policy|42501|403/i.test(m)?"لا توجد صلاحية بهذا الحساب. راجع المدير":/[\u0600-\u06FF]/.test(err?.message||"")?err.message:"تعذّر الإدخال. تأكد من الإنترنت واضغط الزر مرة أخرى")}
   finally{busy=false;$("go").disabled=$("rej").disabled=false}}
@@ -380,6 +443,7 @@ const staffView=()=>reqId?cardView():listView();
 
 async function start(){
   try{
+    if(SHOP)return await compareView();
     if(reqId||hash==="list"){
       if(await signedIn())return await staffView();
       if(reqId){$("doneT").textContent="✓ وصلتنا بطاقتك";$("doneP").textContent="سنراجعها ثم نضيف محلك إلى الدليل. يمكنك إغلاق هذه الصفحة.";$("staff").hidden=false;return show("done")}
