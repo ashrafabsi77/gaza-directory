@@ -1153,6 +1153,9 @@ function render(){queueMicrotask(()=>{try{drawShowcase()}catch(e){}const n=$("sa
   $("pageMeta").textContent=`${rows.length} ${rows.length===1?"نشاط":"نشاطاً"}${state.gov!=="all"&&!found?.away?" في "+govBy[state.gov].n:""}${state.q?" لـ«"+state.q+"»":""}${state.sq?" في "+sqName(SQ.find(q=>q.id===state.sq)):""}`+(state.sq?" ":"");
   if(state.sq)$("pageMeta").insertAdjacentHTML("beforeend",`<button type="button" class="subchip" style="--c:#141210" data-sqclear>إلغاء المربع ✕</button>`);
   {const on=isAdmin&&!!cat,nm=state.sub||cat?.n;$("secTools").hidden=!on;$("secTools").innerHTML=on?`<button type="button" class="btn sea" data-secadd>＋ إضافة محل في «${esc(nm)}»</button>${canManage?`<button type="button" class="btn ghost" data-secedit>تعديل القسم وأقسامه الفرعية</button>`:""}`:""}
+  /* Order of appearance: paying full, then paying regular, then everyone on the free listing. The free launch period
+     (paid until FREE_UNTIL) and example shops count as free. A search keeps its own order, best match first. */
+  if(!found){const rank=b=>!b.paid||b.sample||b.paidUntil===FREE_UNTIL?2:b.full?0:1;rows.sort((a,b)=>rank(a)-rank(b))}
   const rest=rows;lastRows=rows;
   $("listView").hidden=state.view!=="list";$("mapView").hidden=state.view!=="map";
   document.querySelectorAll("[data-view]").forEach(x=>x.setAttribute("aria-pressed",x.dataset.view===state.view));

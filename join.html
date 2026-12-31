@@ -249,7 +249,7 @@ function preview(d,plan,urls){const c=CATS.find(x=>x.id===d.cat),paid=plan!=="fr
   <h3>عندما يضغط الزبون على محلك:</h3><div class="page">${paid?img("shot"):art("shot")}${full?`<div class="gal">${gal}</div>`:""}<b class="n">${name}</b><span>📍 ${where}</span><span>📞 <bdi dir="ltr">${ph}</bdi></span>
   ${paid?`<span>🕒 ${esc(d.hours||"ساعات العمل")}</span><span>🗺️ موقعك على الخريطة</span><div>${social}</div>`:""}
   ${full?'<div class="box"><b>عرض (مثال):</b> هنا يظهر عرضك الحالي للزبائن.</div><div class="box"><b>تابع عروض هذا المحل</b><br>الزبون يترك رقمه لتصله عروضك.</div>':""}</div>
-  <div class="gain${full?" best":""}">${full?"✓ <b>أفضل ظهور:</b> صورتك، ومعرض 10 صور إضافية، وموقعك وروابطك، وعروضك تصل لمتابعيك.":plan==="regular"?"<b>ينقصك:</b> معرض 10 صور لبضاعتك، وظهور عروضك، ومتابعة الزبائن لمحلك. الفرق مع الكامل 20 ₪ شهرياً.":"<b>ينقصك:</b> صورة محلك، وموقعك على الخريطة، وساعات العمل، وروابط صفحاتك."}</div>`}
+  <div class="gain${full?" best":""}">${full?"✓ <b>أفضل ظهور:</b> محلك أول القائمة في قسمه، وصورتك، ومعرض 10 صور إضافية، وموقعك وروابطك، وعروضك تصل لمتابعيك.":plan==="regular"?"تظهر قبل المحلات المجانية. <b>ينقصك:</b> الظهور في أول القائمة، ومعرض 10 صور لبضاعتك، وظهور عروضك، ومتابعة الزبائن لمحلك. الفرق مع الكامل 20 ₪ شهرياً.":"<b>ينقصك:</b> صورة محلك، وموقعك على الخريطة، وساعات العمل، وروابط صفحاتك."}</div>`}
 function redraw(){if(!$("pv"))return;const p=planValue();$("pv").innerHTML=preview(read(),p||"full",pics.map(x=>x.url))}
 
 /* A shop already in the directory: join.html#p-<shop> compares the subscriptions on its own data. */
