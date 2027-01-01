@@ -184,6 +184,7 @@ a{color:var(--sea)}
     <h1>أرسل البطاقة لتاجر</h1>
     <label>رقم واتساب التاجر (اختياري)<input id="to" type="tel" dir="ltr" placeholder="0591234567"></label>
     <a class="btn wa" id="send" target="_blank" rel="noopener">إرسال على واتساب</a>
+    <a class="btn alt" id="send2" target="_blank" rel="noopener" hidden></a>
     <button type="button" class="btn alt" id="copy">نسخ رابط البطاقة</button>
     <p class="note">من يعبئ البطاقة من رابطك تُسجَّل أنت مسوقه.</p>
     <p class="msg info" id="copied" role="status"></p>
@@ -353,7 +354,9 @@ const when=t=>t?new Date(t).toLocaleString("ar-EG-u-nu-latn",{day:"numeric",mont
 async function listView(){
   const link=`${location.origin}/join.html#m-${me}`;
   const text=`مرحباً، هذه بطاقة التاجر في دليل قطاع غزة التجاري 2027. عبّئ بيانات محلك وأضف صوره ثم اضغط إرسال:\n${link}`;
-  const setSend=()=>{const p=cleanPhone($("to").value);$("send").href=`https://wa.me/${/^0\d{9}$/.test(p)?"970"+p.slice(1):""}?text=`+encodeURIComponent(text)};
+  /* A Gaza number is on WhatsApp under 970 or 972: keep the one that was pasted, and offer the other. */
+  const setSend=()=>{const raw=digits($("to").value).replace(/\D/g,"").replace(/^00/,""),p=cleanPhone($("to").value),ok=/^0\d{9}$/.test(p),code=raw.startsWith("972")?"972":"970",other=code==="972"?"970":"972",url=c=>`https://wa.me/${ok?c+p.slice(1):""}?text=`+encodeURIComponent(text);
+    $("send").href=url(code);$("send2").hidden=!ok;$("send2").href=url(other);$("send2").textContent=`ظهر «غير موجود على واتساب»؟ أرسل على ${other}+`};
   $("to").oninput=setSend;setSend();
   $("copy").onclick=async()=>{try{await navigator.clipboard.writeText(link);$("copied").textContent="تم نسخ الرابط ✓"}catch(e){$("copied").textContent=link}};
   const q=s=>sb.from("directory_requests").select("id,status,data,files,marketer,sent_at,business_id,reviewed_at").eq("status",s);
