@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>حسابات المسوقين — دليل قطاع غزة التجاري 2027</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0c2a45">
+<link rel="icon" type="image/png" sizes="48x48" href="/app/favicon-48.png">
+<style>
+:root{color-scheme:light;--ink:#141210;--mute:#5c564e;--rule:#e0dace;--sea:#0b7a83;--navy:#0c2a45;--gold:#ffd45a;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:#fbfaf7;color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif}
+header{background:var(--navy);color:#fff;padding:12px 16px}header>div,main{max-width:640px;margin:0 auto}
+header>div{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header b{color:var(--gold);font-size:19px;display:block}header small{display:block}
+header button{font:inherit;font-size:14px;background:none;border:1px solid #ffffff80;color:#fff;border-radius:10px;padding:6px 12px;cursor:pointer}
+main{padding:16px 14px 40px}
+form,.stack{display:grid;gap:14px}
+.card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px;display:grid;gap:12px}
+h1,h2{margin:0;font-size:20px}h2{font-size:17px;color:var(--navy)}p{margin:0}
+label{display:grid;gap:4px;font-weight:700;font-size:16px}
+input,select,textarea{font:inherit;font-weight:400;border:1px solid #9c958a;border-radius:10px;padding:11px;background:#fff;color:var(--ink);width:100%}
+input[type=file]{padding:8px}input[type=checkbox]{width:22px;height:22px;flex:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.btn{font:inherit;font-weight:700;min-height:50px;border-radius:12px;border:2px solid var(--sea);background:var(--sea);color:#fff;padding:9px 16px;cursor:pointer;width:100%;text-align:center;text-decoration:none;display:block}
+.btn.alt{background:#fff;color:var(--sea)}.btn:disabled{opacity:.55;cursor:default}
+.save{position:sticky;bottom:0;background:#fbfaf7;padding:8px 0;display:grid;gap:6px}
+.save .btn{background:var(--gold);border-color:#d99a1f;color:var(--navy);font-size:20px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips:empty{display:none}
+.chips button{font:inherit;font-size:15px;border:1px solid var(--sea);background:#e8f5f6;color:var(--navy);border-radius:999px;padding:6px 12px;cursor:pointer}
+.note{font-size:14px;color:var(--mute);font-weight:400}.warn{color:var(--bad);font-weight:700;font-size:15px}.warn:empty{display:none}
+.ok{color:#14532d;font-weight:700}
+.row{display:flex;gap:8px;align-items:center;font-weight:400}
+details summary{cursor:pointer;font-weight:700;color:var(--sea);padding:6px 0}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}.thumbs:empty{display:none}
+.thumbs img{width:76px;height:76px;object-fit:contain;background:#eee;border-radius:10px;border:1px solid var(--rule)}
+ul{margin:0;padding-inline-start:20px}a{color:var(--sea)}
+:focus-visible{outline:3px solid #f26b1d;outline-offset:2px}
+
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.nums div{background:#e8f5f6;border-radius:10px;padding:8px;text-align:center;font-size:14px}
+.nums b{display:block;font-size:20px;color:var(--navy)}
+.item{border:1px solid var(--rule);border-radius:10px;padding:10px;display:grid;gap:4px}
+.item .btn{min-height:40px}
+#qr{display:grid;justify-items:center}#qr img{width:min(220px,60vw);height:auto}
+.link{direction:ltr;word-break:break-all;font-size:14px}
+</style>
+</head>
+<body>
+<header><div><span><b>💼 حسابات المسوقين</b><small id="who">دليل قطاع غزة التجاري 2027</small></span><button type="button" id="out" hidden>خروج</button></div></header>
+<main>
+<p id="wait" role="status">جارٍ التجهيز…</p>
+<form id="login" class="card" hidden>
+  <h1>دخول الموظف</h1>
+  <p class="note">نفس كودك وكلمة سرك. تدخل مرة واحدة على هذا الجهاز.</p>
+  <label>الكود<input id="code" autocomplete="username" autocapitalize="off" dir="ltr" required></label>
+  <label>كلمة السر<input id="pass" type="password" autocomplete="current-password" required></label>
+  <p class="warn" id="lerr" role="alert"></p>
+  <button class="btn" type="submit" id="lgo">دخول</button>
+</form>
+
+<div id="all" class="stack" hidden>
+  <div class="card">
+    <h2>العمولة الافتراضية</h2>
+    <p class="note">تُحسب للمسوق مرة واحدة عن أول دفعة لكل محل. تغييرها لا يغيّر العمولات المحسوبة سابقاً.</p>
+    <div class="two"><label>بالشيكل<input id="dfee" type="number" min="0" step="0.5" inputmode="decimal"></label><button type="button" class="btn alt" id="dsave" style="align-self:end">حفظ</button></div>
+  </div>
+  <div class="card"><h2>المسوقون</h2><p class="note">لإضافة مسوق جديد: أفراح غزة ← «الموظفون والصلاحيات»، القسم «التسويق»، الموقع «دليل غزة».</p><div id="list" class="stack"></div></div>
+</div>
+
+<div id="one" class="stack" hidden>
+  <button type="button" class="btn alt" id="back" hidden>→ كل المسوقين</button>
+  <div class="card">
+    <h2 id="name"></h2>
+    <div class="nums"><div>له من العمولات<b id="earned"></b></div><div>استلم<b id="paid"></b></div><div>رصيده الباقي<b id="bal"></b></div></div>
+    <p class="note" id="rule"></p>
+  </div>
+  <div class="card" id="mgr" hidden>
+    <h2>تحكم المدير</h2>
+    <div class="two"><label>عمولة هذا المسوق ₪<input id="fee" type="number" min="0" step="0.5" inputmode="decimal"></label><button type="button" class="btn alt" id="fsave" style="align-self:end">حفظ</button></div>
+    <button type="button" class="btn alt" id="fdef">إرجاعه للعمولة الافتراضية</button>
+    <div class="two"><label>مبلغ سلّمته له ₪<input id="amt" type="number" step="0.5" inputmode="decimal"></label><label>ملاحظة<input id="pnote" maxlength="100" placeholder="نقداً، جوال باي…"></label></div>
+    <button type="button" class="btn" id="pay">سجّل أنه استلم</button>
+    <p class="note">لتصحيح دفعة خاطئة سجّل المبلغ نفسه بالسالب.</p>
+  </div>
+  <div class="card">
+    <h2>رابط المسوق الخاص</h2>
+    <p class="note">أي تاجر يعبئ بطاقته من هذا الرابط يُسجَّل زبوناً لهذا المسوق.</p>
+    <p class="link" id="link"></p>
+    <div id="qr"></div>
+    <button type="button" class="btn" id="copy">نسخ الرابط</button>
+    <a class="btn alt" id="wa" target="_blank" rel="noopener">إرسال عبر واتساب</a>
+    <a class="btn alt" id="addp" href="/add.html">⚡ إدخال محل بنفسي</a>
+  </div>
+  <div class="card"><h2 id="shopsT"></h2><p class="note" id="pend"></p><div id="shops" class="stack"></div></div>
+  <div class="card"><h2>ما استلمه</h2><div id="payouts" class="stack"></div></div>
+</div>
+<p class="warn" id="msg" role="alert"></p>
+<p class="ok" id="okm" role="status"></p>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const SUPA={url:"https://vckcqwavwwahvuqxsxfl.supabase.co",key:"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZja2Nxd2F2d3dhaHZ1cXhzeGZsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMwMjQwNzQsImV4cCI6MjEwODYwMDA3NH0.uivjdGlBuaoWGijaE7tV1Z6MRxZX6Iddo9uLh5ku_JU"};
+const SITE="gaza-directory";
+const $=i=>document.getElementById(i);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get=k=>{try{return JSON.parse(localStorage.getItem(k)||"null")}catch(e){return null}};
+const put=(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const digits=v=>String(v||"").replace(/[٠-٩]/g,d=>"٠١٢٣٤٥٦٧٨٩".indexOf(d)).replace(/[۰-۹]/g,d=>"۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+let sb,me=null,manager=false,cur=null,accounts=[],payRef=null;
+const money=v=>(Math.round(+v*100)/100)+" ₪";
+const dmy=v=>v?new Date(v).toLocaleDateString("en-GB",{timeZone:"Asia/Gaza"}):"";
+function show(id){for(const x of["wait","login","all","one"])$(x).hidden=x!==id;$("msg").textContent=$("okm").textContent=""}
+const fail=e=>{console.error(e);const m=e?.message||"";$("okm").textContent="";$("msg").textContent=/does not exist|schema cache/i.test(m)?"هذه الصفحة تحتاج تشغيل ملف 051 في Supabase أولاً":/[\u0600-\u06FF]/.test(m)?m:/JWT|refresh token/i.test(m)?"انتهى دخولك. اضغط «خروج» ثم ادخل من جديد":"تعذّر الاتصال. حاول مرة أخرى"};
+const rpc=async(f,a)=>{const r=await sb.rpc(f,a);if(r.error)throw r.error;return r.data};
+$("login").onsubmit=async e=>{e.preventDefault();$("lerr").textContent="";$("lgo").disabled=true;
+  const code=digits($("code").value).replace(/\s+/g,"").toLowerCase();
+  const{error}=await sb.auth.signInWithPassword({email:code+"@users.ronaq.app",password:$("pass").value});
+  $("lgo").disabled=false;if(error){$("lerr").textContent=/fetch|network/i.test(error.message)?"لا يوجد اتصال. حاول مرة أخرى":"الكود أو كلمة السر غير صحيحة";return}
+  $("pass").value="";enter()};
+$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+
+async function enter(){
+  show("wait");
+  const{data}=await sb.auth.getSession();if(!data.session){show("login");return}
+  me=data.session.user.id;$("out").hidden=false;
+  try{
+    const r=(await rpc("my_staff_role")||[])[0];let lv=r?.level??99;
+    if(!r){const{data:p}=await sb.from("profiles").select("role").eq("id",me).maybeSingle();if(p?.role==="ADMIN")lv=1}
+    manager=lv<=3||(lv===4&&(r.all_sites||(r.sites||[]).includes(SITE)));
+    if(manager)await openAll();else await openOne(me);
+  }catch(e){fail(e);$("wait").textContent="لم تُفتح الصفحة."}
+}
+async function openAll(){
+  const d=await rpc("directory_marketer_accounts");accounts=d.list;cur=null;
+  $("dfee").value=d.default_fee;
+  $("list").innerHTML=accounts.map(m=>`<div class="item"><b>${esc(m.name)}${m.code?" ("+esc(m.code)+")":""}</b>
+    <span class="note">محلاته ${m.shops} · دفع منها ${m.paid_shops} · عمولته ${money(m.own_fee??d.default_fee)}${m.own_fee==null?"":" (خاصة)"}</span>
+    <span>له ${money(m.earned)} · استلم ${money(m.paid)} · <b>الباقي ${money(m.balance)}</b></span>
+    <button type="button" class="btn alt" data-m="${esc(m.id)}">فتح حسابه</button></div>`).join("")||'<p class="note">لا يوجد مسوقون بعد.</p>';
+  show("all")}
+async function openOne(id){
+  const a=await rpc("directory_marketer_account",{p_marketer:id});cur=id;payRef=null;
+  const m=accounts.find(x=>x.id===id);
+  $("name").textContent=m?m.name:"حسابي";
+  $("earned").textContent=money(a.earned);$("paid").textContent=money(a.paid);$("bal").textContent=money(a.balance);
+  $("rule").textContent=`العمولة ${money(a.fee)} عن كل محل، مرة واحدة عند أول دفعة تؤكدها الإدارة. المسوق لا يقبض من التاجر.`;
+  $("mgr").hidden=!manager;$("back").hidden=!manager;$("fee").value=a.fee;$("amt").value=$("pnote").value="";
+  const link=`${location.origin}/join.html#m-${id}`;
+  $("link").textContent=link;$("addp").hidden=id!==me;
+  $("wa").href="https://wa.me/?text="+encodeURIComponent("أضف محلك إلى دليل قطاع غزة التجاري 2027. عبئ بطاقتك من هنا:\n"+link);
+  drawQr(link);
+  $("shopsT").textContent=`الزبائن (${a.shops.length})`;
+  $("pend").textContent=a.pending_cards?`بطاقات أرسلها تجار من الرابط وتنتظر الإدخال: ${a.pending_cards}`:"";
+  const today=new Date().toLocaleDateString("en-CA",{timeZone:"Asia/Gaza"});
+  $("shops").innerHTML=a.shops.map(s=>{const on=s.paid_until&&s.paid_until>=today;
+    const state=s.payments?`${on?"مشترك":"انتهى اشتراكه"} ${s.plan==="full"?"كامل":"عادي"} حتى ${dmy(s.paid_until)}`:"لم يدفع بعد";
+    return `<div class="item"><a href="/#b-${encodeURIComponent(s.id)}" target="_blank" rel="noopener"><b>${esc(s.name)}</b></a>
+      <span class="note">${esc([s.area,s.phone].filter(Boolean).join(" · "))}</span><span>${state}${+s.commission?` — <b class="ok">العمولة ${money(s.commission)}</b>`:""}</span></div>`}).join("")||'<p class="note">لا زبائن بعد. أرسل رابطك للتجار.</p>';
+  $("payouts").innerHTML=a.payouts.map(p=>`<div class="item"><b>${money(p.amount)}</b><span class="note">${esc(dmy(p.at))}${p.note?" — "+esc(p.note):""}</span></div>`).join("")||'<p class="note">لم يستلم شيئاً بعد.</p>';
+  show("one");scrollTo(0,0)}
+let qrLib=null;
+const loadQr=()=>qrLib||(qrLib=new Promise((ok,no)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";s.integrity="sha384-8FWZA6BGMXhsfO+BLtrJK0We6gg5o1JyO8xQm6peWDEUs17ACA5ziE/NIAkl9z2k";s.crossOrigin="anonymous";s.onload=ok;s.onerror=()=>{qrLib=null;no()};document.head.append(s)}));
+async function drawQr(link){$("qr").replaceChildren();try{await loadQr();const q=qrcode(0,"M");q.addData(link);q.make();if($("link").textContent!==link)return;const i=new Image();i.src=q.createDataURL(8,16);i.alt="رمز QR لرابط المسوق";$("qr").replaceChildren(i)}catch(e){}}
+
+async function act(btn,fn,done){btn.disabled=true;$("msg").textContent=$("okm").textContent="";try{await fn();$("okm").textContent=done}catch(e){fail(e)}finally{btn.disabled=false}}
+const reopen=async()=>{const id=cur,d=await rpc("directory_marketer_accounts");accounts=d.list;await openOne(id)};
+$("list").onclick=e=>{const b=e.target.closest("[data-m]");if(b)openOne(b.dataset.m).catch(fail)};
+$("back").onclick=()=>openAll().catch(fail);
+$("dsave").onclick=()=>{const v=$("dfee").value;if(v==="")return;act($("dsave"),async()=>{await rpc("directory_set_marketer_fee",{p_marketer:null,p_fee:+v});await openAll()},"حُفظت العمولة الافتراضية ✓")};
+$("fsave").onclick=()=>{const v=$("fee").value;if(v==="")return;act($("fsave"),async()=>{await rpc("directory_set_marketer_fee",{p_marketer:cur,p_fee:+v});await reopen()},"حُفظت عمولته ✓")};
+$("fdef").onclick=()=>act($("fdef"),async()=>{await rpc("directory_set_marketer_fee",{p_marketer:cur,p_fee:null});await reopen()},"رجع للعمولة الافتراضية ✓");
+$("pay").onclick=()=>{const v=+$("amt").value;if(!v)return fail({message:"اكتب المبلغ"});if(!confirm(`تسجيل أن «${$("name").textContent}» استلم ${money(v)}؟`))return;
+  /* The same reference is kept until it succeeds, so a retry on a weak connection is not recorded twice. */
+  const key=cur+"|"+v;if(!payRef||payRef.key!==key)payRef={key,ref:crypto.randomUUID()};
+  act($("pay"),async()=>{await rpc("directory_add_payout",{p_marketer:cur,p_amount:v,p_note:$("pnote").value,p_ref:payRef.ref});await reopen()},"سُجّلت الدفعة ✓")};
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("link").textContent);$("okm").textContent="نُسخ الرابط ✓"}catch(e){fail({message:"لم يُنسخ. انسخه بالضغط المطوّل"})}};
+
+if(window.supabase){sb=window.supabase.createClient(SUPA.url,SUPA.key);enter()}
+else $("wait").textContent="تعذّر تحميل الصفحة. تأكد من الإنترنت ثم حدّثها.";
+</script>
+</body>
+</html>
